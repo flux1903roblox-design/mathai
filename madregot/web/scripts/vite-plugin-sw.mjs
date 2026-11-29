@@ -43,7 +43,8 @@ export const KATEX_UNUSED_COMMANDS = /\\(mathcal|mathfrak|mathsf|mathscr|mathtt|
  * public files (store screenshots, _headers). Not the Arabic files either (COUNCIL2-34): Rubik's Arabic part and the
  * Arabic words (locales/*.ar.json, content *.ar.*, built as <name>.ar-<hash>.js), so a Hebrew device keeps nothing it
  * never shows. An Arabic device keeps them as it first uses them (sw.js saves every /assets/ file it fetches). Not the
- * demo class's data either (teacherDemo): only a visitor trying the demo online opens it.
+ * demo class's data either (teacherDemo): only a visitor trying the demo online opens it. Nor the teacher's way in
+ * (TeacherStart): all it does needs the internet, and only a teacher opens it.
  */
 export function precacheFilter(file) {
   const f = plain(file);
@@ -57,6 +58,12 @@ export function precacheFilter(file) {
   // the demo class's data (lib/teacherDemo.js): a visitor tries the demo online, from the site; a student's device never
   // opens it, so it is not kept for offline use (it loads, and sw.js keeps it, the first time a demo opens)
   if (/^teacherDemo-[\w-]+\.js$/.test(name)) return false;
+  // the teacher's way in (screens/teacher/TeacherStart.jsx, loaded only by Welcome.jsx when someone taps "אני מורה" or
+  // follows a ?start=teacher link): every way through it needs the internet (an email code, a class key checked by the
+  // server, the demo class above, or the public site's page pointing to the teacher app), and a student never opens
+  // it. It loads, and sw.js keeps it, the first time a teacher opens it online. The teacher's board (teacher-*.js) stays
+  // kept: a teacher with a class opens it from the home screen
+  if (/^TeacherStart-[\w-]+\.js$/.test(name)) return false;
   if (/\.(js|css)$/.test(name)) return true;
   const font = /^(.+)\.woff2$/.exec(name);
   if (!font) return false;
