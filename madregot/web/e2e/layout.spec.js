@@ -617,13 +617,38 @@ test('a worked example\'s drawing stays pinned while its steps come in (pyth:4, 
     await expectNoSidewaysScroll(page);
   }
 });
-test('a worked example with no drawing shows no empty box before its first step (ratio:1)', async ({ page }) => {
-  await open(page, '#/learn/ratio/1/B', student('7'));
-  await expect(page.getByRole('button', { name: 'מתחילים', exact: true })).toBeVisible();
-  await expect(page.locator('.worked .lm-canvas')).toHaveCount(0);
-  await page.getByRole('button', { name: 'מתחילים', exact: true }).click();
-  await expect(page.locator('.worked .lm-canvas .worked-step')).toHaveCount(1);
-  await expect(page.locator('.worked .lm-pin')).toHaveCount(0);
+// Every worked example is drawn now (learn/figures.test.ts), some only from a step on: line:2's candle opens on its table
+// line alone and draws the graph at its second step. No box on screen is ever empty (WorkedExample.test.jsx keeps the
+// case of no drawing and no line at all), and the step's drawing comes in pinned, whole, under the header.
+test('a worked example whose drawing comes with a step: no empty box before it, then the drawing pinned (line:2, the candle)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'one run checks the two short phones');
+  const learn = { skills: { 'line:2': { attempts: [], pos: { B: 1 } } }, miscon: {}, exam: null, missions: {}, events: [] };
+  const empty = () => page.locator('.worked :is(.lm-canvas, .lm-pin)').evaluateAll((els) => els.filter((el) => !el.textContent.trim() && !el.querySelector('svg, table, .katex')).length);
+  for (const [width, height] of [[375, 667], [320, 568]]) {
+    await page.setViewportSize({ width, height });
+    await open(page, '#/learn/line/2/B', student('8', { learn }));
+    await expect(page.getByRole('progressbar', { name: 'דוגמה 2 מתוך 2' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'מתחילים', exact: true })).toBeVisible();
+    // before the first step: the problem's table line in its box, and no drawing yet
+    await expect(page.locator('.worked .lm-pin .lm-expr')).toBeVisible();
+    await expect(page.locator('.worked .lm-fig')).toHaveCount(0);
+    expect(await empty(), `${width}x${height}: an empty box before the first step`).toBe(0);
+    await page.getByRole('button', { name: 'מתחילים', exact: true }).click();
+    await expect(page.locator('.worked .lm-canvas .worked-step')).toHaveCount(1);
+    await expect(page.locator('.worked .lm-fig')).toHaveCount(0);
+    // the second step draws the graph: it comes in the pinned box, whole under the header, above the bottom bar
+    await page.getByRole('button', { name: 'הצעד הבא', exact: true }).click();
+    await expect(page.locator('.worked .lm-pin .lm-fig svg')).toBeVisible();
+    await page.waitForTimeout(400);
+    const m = await where(page, '.worked-step');
+    expect(await page.locator('.lm-pin').evaluate((el) => getComputedStyle(el).position), `${width}x${height}`).toBe('sticky');
+    expect(m.fig.top, `${width}x${height}: the drawing went under the header`).toBeGreaterThanOrEqual(m.head.bottom - 1);
+    expect(m.pin.bottom, `${width}x${height}: the drawing reaches the bottom bar`).toBeLessThanOrEqual(m.foot.top + 1);
+    expect(m.steps.at(-1).top, `${width}x${height}: the new step starts under the drawing`).toBeGreaterThanOrEqual(m.pin.bottom - 1);
+    expect(m.steps.at(-1).top, `${width}x${height}: the new step starts under the bottom bar`).toBeLessThan(m.foot.top - 24);
+    expect(await empty(), `${width}x${height}: an empty box`).toBe(0);
+    await expectNoSidewaysScroll(page);
+  }
 });
 test('a problem\'s drawing stays pinned while it is solved together, and lets go for the typed last step (pyth:4)', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'one run checks the three phones');

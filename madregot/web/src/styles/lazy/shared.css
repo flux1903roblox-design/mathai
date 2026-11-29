@@ -338,7 +338,7 @@
 /* a worked example's drawing, and a problem's solved together, stay pinned under the lesson's header while the steps
    come in (council round 4, fix 3), about a third of the screen; the typed last step lets go (its keypad needs the room),
    and a step that comes in is scrolled to sit under it (StepPlayer.jsx revealStep) */
-.worked .lm-pin { width: 100%; display: grid; gap: var(--s3); padding-block: var(--s2); background: var(--ground); }
+.worked .lm-pin { width: 100%; display: flex; flex-direction: column; gap: var(--s3); padding-block: var(--s2); background: var(--ground); }
 .teach-main > :where(.worked, .together:not(.is-final)) .lm-pin { position: sticky; top: calc(60px + env(safe-area-inset-top, 0px)); z-index: 1; }
 :is(.worked, .together) .lm-fig .figure { max-height: 32dvh; }
 /* on a short screen (curriculum stage 4's review, SK-STUDENT-1) the drawing shrinks, so the next worked step, or the
@@ -348,6 +348,7 @@
   .worked .lm-fig .figure { max-height: 34dvh; }
   .together .lm-fig .figure { max-height: 26dvh; }
   .together .lm-pin { padding: var(--s3); }
+  .lm-pin:has(.lm-expr) .figure { max-height: 22dvh; } /* a line and a drawing pinned together stay about a third */
   .worked.is-all .lm-pin { position: static; }
 }
 @media (max-height: 600px) {
