@@ -61,4 +61,22 @@ describe('the AI tab for a child practising alone', () => {
     expect(out).not.toMatch(/<textarea[^>]*disabled/);
     expect(text(out)).toContain('צריכים לדבר עם מישהו?');
   });
+
+  it('with a server whose tutor has not passed its evaluation yet (worker/src/tutorGate.js): "בקרוב" in Madi\'s bubble, no tools, an open input', () => {
+    useApp.setState((s) => ({ ai: { ...s.ai, apiUrl: 'https://api.madregot.test' } }));
+    useAIStatus.setState({ status: { paywall: false, tier: 'open', kinds: ['explain', 'chat', 'check', 'generate', 'exam'], groups: { all: { left: 40, limit: 40 } }, aiReady: false } });
+    const out = html();
+    expect(out).not.toMatch(LOCKED);
+    expect(out).toMatch(/<h2[^>]*>העוזר החכם יגיע בקרוב<\/h2>/);
+    expect(text(out)).toContain('לפני שהוא נפתח, בודקים שההסברים שלו נכונים.');
+    // nothing that would be refused: no starters, no photo check, no new exercises, and no count of questions left
+    for (const w of ['בדיקת פתרון מצולם', 'תרגילים חדשים', 'שאלות', 'שאלו כל שאלה']) expect(text(out)).not.toContain(w);
+    // the calm card in the dock leads on (its line is the bubble's, said once), and the input stays usable (a message
+    // that reads as distress still gets the card)
+    expect(out.match(/העוזר החכם יגיע בקרוב/g)).toHaveLength(2); // the bubble's title and the input's placeholder
+    expect(text(out)).toContain('להמשיך לתרגל');
+    expect(out).toMatch(/<textarea[^>]*placeholder="העוזר החכם יגיע בקרוב."/);
+    expect(out).not.toMatch(/<textarea[^>]*disabled/);
+    expect(text(out)).toContain('צריכים לדבר עם מישהו?');
+  });
 });

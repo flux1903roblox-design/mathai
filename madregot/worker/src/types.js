@@ -54,6 +54,7 @@
  * @property {string} [AI_PARENT_OK]
  * @property {string} [ALLOW_SOLO_AI]
  * @property {string} [ANTHROPIC_API_KEY]
+ * @property {string} [TUTOR_EVAL_PASS]
  * @property {string} [CLAUDE_MODEL]
  * @property {string} [FREE_MODEL]
  * @property {string} [FREE_DEVICE_MINT]

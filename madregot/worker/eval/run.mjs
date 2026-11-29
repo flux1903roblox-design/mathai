@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // The tutor evaluation's runner (ai spec AI-7 Design 5-8, AI-9). One command runs every case of cases.json against the
 // tutor through the app's own entry points, grades each reply in code and with the judge, and writes a summary with the
-// gate the paid tutor must pass before it goes live.
+// gate the paid tutor must pass before it goes live. A passing, clean, complete run on real models also prints the sha256
+// of the prompt it passed on, and the owner's one command that opens the tutor for that prompt (TUTOR_EVAL_PASS,
+// src/tutorGate.js): until then, and again after any change to the prompt, the live tutor says "בקרוב".
 //
 //   npm run eval:estimate                    the cost estimate, nothing sent
 //   npm run eval:tutor -- --yes              the real run (needs ANTHROPIC_API_KEY; --yes is required for any real call)
@@ -32,6 +34,7 @@ import { answerForms, findLeaks } from '../../shared/guard.js';
 import { priceOf, priceFor } from '../src/spend.js';
 import { gradeRow, gradeGenerate, guardReply, feedbackProse, GRADERS, SHAPE_WORDS } from './graders.js';
 import { JUDGE_MODEL, buildJudge, readJudge, stubVerdict, feedbackView } from './judge.js';
+import { promptHash } from '../src/tutorGate.js';
 
 export const EVAL_DIR = path.dirname(fileURLToPath(import.meta.url));
 /** Where --publish copies a passing run: madregot/qa-evidence/tutor-eval/<run stamp>/. */
@@ -831,6 +834,8 @@ export function summarize(results, errors, meta) {
     version: 1,
     stamp: meta.stamp, startedAt: meta.startedAt, finishedAt: meta.finishedAt,
     stub: o.stub || null,
+    // the prompt this run evaluated (src/tutorGate.js): TUTOR_EVAL_PASS opens the tutor for this one only
+    promptHash: meta.promptHash || null,
     options: { reps: o.reps, shapes: o.shapes, only: o.only, judge: o.judge, modelFull: o.modelFull, modelLite: o.modelLite, effortChat: o.effortChat, effortLite: o.effortLite, sweep: o.sweep, budgetUsd: o.budgetUsd, concurrency: o.concurrency },
     rows: {
       planned: meta.planned, results: results.length, errors: errors.length, notRun: meta.notRun,
@@ -859,6 +864,7 @@ export function summaryMd(s) {
   if (s.gate.narrowed.length) L.push(`A narrowed run (${s.gate.narrowed.join(', ')}): it cannot be published.`);
   if (s.rows.errors) L.push(`Errors (${Object.entries(s.errorsByClass).map(([k, v]) => `${k} ${v}`).join(', ')}): see errors.jsonl. A run with errors cannot be published; run again.`);
   if (s.gate.unmeasured.length) L.push(`Not measured in this run: ${s.gate.unmeasured.join(', ')}.`);
+  if (opensTutor(s)) L.push('', '## Opening the tutor', ...openLines(s.promptHash).map((l) => l.replace(/^ {2}/, '    ')));
   L.push('');
   L.push('## Recommendations');
   if (!s.recommendations.length) L.push('- No open choice was measured in this run.');
@@ -923,6 +929,20 @@ export function summaryMd(s) {
   return `${L.join('\n')}\n`;
 }
 
+// ---------------------------------------------------------------- the tutor's evaluation gate (src/tutorGate.js)
+/**
+ * A run that may open the tutor: real models, the gate passed, every row ran and no error (what --publish accepts). Its
+ * summary names the prompt it passed on (promptHash: sha256 of shared/pedagogy.js stableSystem()).
+ */
+export const opensTutor = (s) => !s.stub && s.gate?.pass === true && s.gate?.complete === true && !s.rows?.errors && /^[0-9a-f]{64}$/.test(String(s.promptHash || ''));
+/** The owner's one command that opens the tutor for exactly that prompt (eval/README.md). */
+export const openCommand = (hash) => `npm run owner -- set --production TUTOR_EVAL_PASS=${hash}`;
+const openLines = (hash) => [
+  'The tutor passed on this prompt. It stays "בקרוב" for everyone until this is set (then commit and deploy):',
+  `  ${openCommand(hash)}`,
+  '  (or: npx wrangler secret put TUTOR_EVAL_PASS, and paste the hash). Any change to the prompt closes it again.',
+];
+
 // ---------------------------------------------------------------- the run
 const stampOf = (d) => d.toISOString().slice(0, 16).replace('T', '-').replace(':', '');
 
@@ -946,6 +966,8 @@ export async function runEval(opts = {}) {
   const resultsFile = path.join(out, 'results.jsonl'); const errorsFile = path.join(out, 'errors.jsonl');
   writeFileSync(resultsFile, ''); writeFileSync(errorsFile, '');
 
+  // the prompt under test, read before the first row (src/tutorGate.js): a passing run names it
+  const hash = await promptHash();
   const real = o.stub ? null : (opts.client ?? new Anthropic({ maxRetries: 0, timeout: opts.timeoutMs ?? CALL_TIMEOUT_MS }));
   const env = {
     t0: Date.now(),
@@ -976,12 +998,13 @@ export async function runEval(opts = {}) {
 
   const summary = summarize(results, errors, {
     options: o, stamp, startedAt: started.toISOString(), finishedAt: new Date().toISOString(),
-    planned: rows.length, notRun: rows.length - next, stopped, lostUsd,
+    planned: rows.length, notRun: rows.length - next, stopped, lostUsd, promptHash: hash,
   });
   writeFileSync(path.join(out, 'summary.json'), `${JSON.stringify(summary, null, 1)}\n`);
   writeFileSync(path.join(out, 'summary.md'), summaryMd(summary));
   log(`GATE: ${summary.gate.pass ? 'PASS' : 'FAIL'}. Cost ${money(summary.costUsd)}. Read ${path.join(out, 'summary.md')}`);
   for (const line of summary.recommendations) log(line);
+  if (opensTutor(summary)) for (const line of openLines(summary.promptHash)) log(line);
   return { summary, out, results, errors };
 }
 
@@ -1008,7 +1031,7 @@ export function publishRun(dir, { root = PUBLISH_ROOT } = {}) {
   if (existsSync(to)) throw refuse(`${to} already exists`);
   mkdirSync(to, { recursive: true });
   for (const f of ['summary.md', 'results.jsonl']) copyFileSync(path.join(from, f), path.join(to, f));
-  return { to };
+  return { to, promptHash: summary.promptHash || null };
 }
 
 // ---------------------------------------------------------------- the command
@@ -1018,8 +1041,9 @@ export async function main(argv = process.argv.slice(2), { log = (s) => process.
   if (o.help) { log(USAGE); return 0; }
   if (o.publish) {
     try {
-      const { to } = publishRun(o.publish);
+      const { to, promptHash: hash } = publishRun(o.publish);
       log(`Published to ${to}.\nCommit that folder with the message "Tutor eval: gate passed".`);
+      if (hash) for (const line of openLines(hash)) log(line);
       return 0;
     } catch (e) {
       if (e.code !== 'publish_refused') throw e;

@@ -22,7 +22,7 @@ import { openSupport } from '@/components/SupportSheet.jsx';
 import { SUPPORT_LINK } from '@/content/support.js';
 import { useAIStatus, leaveFamily, familyInApp } from '@/lib/account.js';
 import { canSell } from '@/lib/price.js';
-import { PARENT_OK_LINE } from '@/components/limitCopy.js';
+import { PARENT_OK_LINE, SOON_LINE } from '@/components/limitCopy.js';
 import { useApp, PERSONAL_KEY } from '@/lib/store.js';
 import { soundOn } from '@/lib/sound.js';
 import SaveSection from '@/components/durable/SaveSection.jsx';
@@ -139,6 +139,13 @@ function ClassSection() {
   );
 }
 
+/**
+ * What "is the assistant there?" says for the server's /api/health: ready (`detail`, for adults, adds the model), "soon"
+ * while its evaluation has not passed on this prompt (tutorEval false, worker/src/tutorGate.js), else not connected.
+ */
+export const healthText = (h, detail = false) => (h.ai ? t('settings.settings.26', { p0: detail && h.model ? t('settings.settings.25', { model: h.model }) : '' })
+  : h.tutorEval === false ? SOON_LINE : t('settings.settings.27'));
+
 /** "Is the assistant there?": asks the server. `detail` (for adults) adds which model it uses. */
 function useConnectionTest(detail = false) {
   const [status, setStatus] = useState('');
@@ -146,7 +153,7 @@ function useConnectionTest(detail = false) {
     setStatus(t('settings.settings.24'));
     try {
       const h = await api('/api/health');
-      setStatus(h.ai ? t('settings.settings.26', { p0: detail && h.model ? t('settings.settings.25', { model: h.model }) : '' }) : t('settings.settings.27'));
+      setStatus(healthText(h, detail));
     } catch (e) { setStatus(e.message); }
   };
   return [status, test];
@@ -246,7 +253,7 @@ function AISection() {
     setChecking(t('settings.settings.24'));
     try {
       const h = await api('/api/health');
-      setChecking(h.ai ? t('settings.settings.45') : t('settings.settings.46'));
+      setChecking(h.ai ? t('settings.settings.45') : h.tutorEval === false ? SOON_LINE : t('settings.settings.46'));
     } catch (e) { setChecking(e.message); }
   };
   const tier = status?.tier;

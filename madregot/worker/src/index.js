@@ -13,6 +13,7 @@ import {
   limitOrThrow, hmacHex, cleanName, resetsAt, release, safeEqual,
 } from './util.js';
 import { withBlankVars } from './blankVars.js';
+import { evalPassed, tutorOpen, tutorSoon } from './tutorGate.js';
 import { meterDbSize } from './dbsize.js';
 import { takeWrites, WRITE_BUDGET } from './writes.js';
 import { CLASS_MAX_STUDENTS, NEW_NAMES_PER_NET, MAX_LEVEL, HELP_IMAGE_MAX } from './caps.js';
@@ -344,6 +345,8 @@ async function answerAI(kind, req, env, ctx, cors, track) {
     // nothing is counted. The counters are taken only after the read. The question typed beside a check's photo is
     // still read for distress, and a hit gets the care answer (never counted), as in the text kinds.
     if (!env.ANTHROPIC_API_KEY) throw new HttpError(503, 'ai_not_configured');
+    // the tutor's evaluation gate (src/tutorGate.js): closed until TUTOR_EVAL_PASS names this prompt
+    if (!(await evalPassed(env))) throw tutorSoon();
     const pre = await precheck(req, env, kind);
     input = await body(req, max);
     // a PDF never reaches Claude, and nothing is counted for it
@@ -358,6 +361,8 @@ async function answerAI(kind, req, env, ctx, cors, track) {
     input = await body(req, max);
     hit = detectDistress(freeText(kind, input));
     if (!hit.flag && !env.ANTHROPIC_API_KEY) throw new HttpError(503, 'ai_not_configured');
+    // the evaluation gate (src/tutorGate.js): a prompt no passing run named is not sent; distress still gets its reply
+    if (!hit.flag && !(await evalPassed(env))) throw tutorSoon();
     r = hit.flag ? await resolveCare(req, env, kind, input) : await resolve(req, env, kind, input);
     // The optional second reader (COUNCIL2-9, MODERATION = "on", src/moderation.js): a message the word list let
     // through is classified once the request is allowed, so it costs nothing to a caller who could not ask. A flag
@@ -1277,7 +1282,8 @@ async function resetPin(id, req, env, cors) {
 async function health(env) {
   const provider = currentProvider(env);
   return {
-    ok: true, ai: !!env.ANTHROPIC_API_KEY, model: env.CLAUDE_MODEL || null, freeModel: env.FREE_MODEL || LITE_MODEL,
+    // ai: the tutor answers (a key, and TUTOR_EVAL_PASS names this prompt: src/tutorGate.js); tutorEval: the second alone
+    ok: true, ai: await tutorOpen(env), tutorEval: await evalPassed(env), model: env.CLAUDE_MODEL || null, freeModel: env.FREE_MODEL || LITE_MODEL,
     soloAI: String(env.ALLOW_SOLO_AI) !== 'false', paywall: paywallOn(env), email: emailReady(env), checkout: onlineCheckout(env),
     billing: provider?.id || 'none', mode: env.BILLING_MODE === 'test' ? 'test' : 'live',
     deviceMint: String(env.FREE_DEVICE_MINT || 'off') === 'turnstile' ? 'turnstile' : 'off', turnstileSiteKey: env.TURNSTILE_SITE_KEY || null,
@@ -1350,7 +1356,8 @@ async function route(req, env, ctx, cors) {
   if (M === 'GET' && p === '/api/account/export') return accountExport(req, env, cors);
   if (M === 'POST' && p === '/api/account/delete') return deleteAccount(req, env, ctx, cors);
   // billing
-  if (M === 'GET' && p === '/api/billing/plans') return json(plansView(env), 200, cors);
+  // aiReady: the tutor answers (src/tutorGate.js), so the parents' page says "soon" while it is closed
+  if (M === 'GET' && p === '/api/billing/plans') return json({ ...plansView(env), aiReady: await tutorOpen(env) }, 200, cors);
   if (M === 'POST' && p === '/api/billing/checkout') return checkout(req, env, cors);
   if (M === 'GET' && (m = p.match(/^\/api\/billing\/orders\/([a-f0-9]{16})$/))) return orderStatus(m[1], req, env, cors);
   if (M === 'POST' && p === '/api/billing/cancel') return cancel(req, env, ctx, cors);

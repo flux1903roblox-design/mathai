@@ -189,3 +189,26 @@ describe('prep_only: a school class\'s teacher before the approval', () => {
     }
   });
 });
+
+describe('the tutor before its evaluation passed (worker/src/tutorGate.js)', () => {
+  it('the sheet says "בקרוב", with no price, no parents link and no way round it; Madi and practice are the way on', () => {
+    for (const role of ['student', 'teacher']) {
+      for (const store of [false, true]) {
+        const v = limitVariant({ reason: 'tutor_soon', role, store });
+        expect(v.title).toBe('העוזר החכם יגיע בקרוב');
+        expect(v.text).toEqual(['לפני שהוא נפתח, בודקים שההסברים שלו נכונים.', 'מדי, השיעורים והתרגול פתוחים כמו תמיד.']);
+        expect(v.actions).toEqual(['madi', 'practice']);
+        expect(v.parents).toBe(false);
+        for (const w of FORBIDDEN) expect(words(v)).not.toContain(w);
+      }
+    }
+  });
+  it('the allowance line and the tools say it in one line', () => {
+    expect(allowanceText({ state: 'soon', left: null, tier: null })).toBe('העוזר החכם יגיע בקרוב.');
+    for (const kind of ['check', 'generate', 'exam']) {
+      const t = lockedText(kind, { state: 'soon', inClass: true });
+      expect(t.lines[0]).toBe('העוזר החכם יגיע בקרוב.');
+      expect(t.parents).toBe(false); expect(t.teacher).toBe(false);
+    }
+  });
+});

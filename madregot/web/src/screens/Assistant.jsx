@@ -480,7 +480,7 @@ export default function Assistant({ head = null, lead = null, className }) {
   const profile = useApp((s) => s.profile);
   const ready = aiReady();
   const status = useAIStatus((x) => x.status); // the tools follow what the server says
-  const lockOf = (kind) => { const st = aiAccess(kind, status).state; return ['locked', 'economy', 'class_off', 'parent_ok_needed', 'prep_only'].includes(st) ? st : null; };
+  const lockOf = (kind) => { const st = aiAccess(kind, status).state; return ['locked', 'economy', 'class_off', 'parent_ok_needed', 'prep_only', 'soon'].includes(st) ? st : null; };
   // the class has the tutor off under the Ministry's rules (TRUST-11 §6), or no parent has approved the tutor on this
   // device yet (TRUST-9 §4): Madi's bubble says so calmly, with no tools, and the card under it leads on (for a parent's
   // OK, to the screen for the parents); the input stays usable, so a message that reads as distress still shows the
@@ -492,7 +492,8 @@ export default function Assistant({ head = null, lead = null, className }) {
   const classOff = chatState === 'class_off';
   const waiting = chatState === 'parent_ok_needed';
   const role = useApp((x) => x.profile?.role);
-  const off = classOff ? limitVariant({ reason: 'class_ai_off' }) : waiting ? limitVariant({ reason: 'parent_ok_needed', role }) : null;
+  // before the tutor's evaluation passed (worker/src/tutorGate.js): "בקרוב" in Madi's bubble, the same calm way
+  const off = classOff ? limitVariant({ reason: 'class_ai_off' }) : waiting ? limitVariant({ reason: 'parent_ok_needed', role }) : chatState === 'soon' ? limitVariant({ reason: 'tutor_soon' }) : null;
   useEffect(() => { if (wants) { setLocked(lockOf('generate')); setTool('generate'); } }, [wants]); // eslint-disable-line react-hooks/exhaustive-deps
   const close = () => { setTool(null); setLocked(null); if (wants) setParams({}, { replace: true }); };
   const open = (kind, name) => {

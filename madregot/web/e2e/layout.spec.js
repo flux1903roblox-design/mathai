@@ -551,3 +551,113 @@ for (const [what, route, state] of BIG) {
     }
   });
 }
+
+// ---- the teaching figures stay in view (council round 4, fix 3): a worked example's drawing (stage B) and a problem's
+// drawing solved together (stage C) are pinned under the lesson's header while the steps come in, about a third of the
+// screen (less on a short phone); the step that just came in starts below the drawing, the first step can always be
+// scrolled back to, and the buttons stay on screen. On a short phone the drawing lets go once every worked step is shown
+// (the answer's sheet needs the room), and below 600 px a move's choices need it, so a problem solved together is not
+// pinned there. An example with no drawing shows no empty box.
+const PHONES = [[390, 844], [375, 667], [320, 568]];
+const NEXT_STEP = /^(מתחילים|הצעד הבא)$/;
+/** Where things are on screen: the header's bottom, the pinned drawing, the bottom bar's top, the steps (px). */
+const where = (page, steps) => page.evaluate((sel) => {
+  const box = (el) => { if (!el) return null; const r = el.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, height: r.height }; };
+  return { head: box(document.querySelector('.bl-head')), pin: box(document.querySelector('.lm-pin')), fig: box(document.querySelector('.lm-pin .lm-fig')),
+    foot: box(document.querySelector('.lm-actions')), steps: [...document.querySelectorAll(sel)].map(box), h: innerHeight };
+}, steps);
+test('a worked example\'s drawing stays pinned while its steps come in (pyth:4, 13-5-16), on three phones', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'one run checks the three phones');
+  for (const [width, height] of PHONES) {
+    await page.setViewportSize({ width, height });
+    await open(page, '#/learn/pyth/4/B', student('8'));
+    // the third example: AD from triangle ABD, then AC from triangle ADC
+    for (let e = 0; e < 2; e += 1) {
+      while (await page.getByRole('button', { name: NEXT_STEP }).count()) await page.getByRole('button', { name: NEXT_STEP }).click();
+      await page.getByRole('button', { name: 'לדוגמה הבאה' }).click();
+    }
+    await expect(page.locator('.lm-pin .lm-fig svg')).toBeVisible();
+    for (let k = 1; k <= 5; k += 1) {
+      await page.getByRole('button', { name: NEXT_STEP }).click();
+      await expect(page.locator('.worked-step')).toHaveCount(k);
+      await page.waitForTimeout(400); // the scroll to the step that came in
+      const m = await where(page, '.worked-step');
+      const at = `${width}x${height}, step ${k}`;
+      if (k === 5 && height <= 700) {
+        // every step shown on a short phone: the drawing lets go, and the last step is whole above the answer's sheet
+        expect(await page.locator('.lm-pin').evaluate((el) => getComputedStyle(el).position), at).toBe('static');
+        expect(m.steps.at(-1).top, `${at}: the last step went under the header`).toBeGreaterThanOrEqual(m.head.bottom - 1);
+        expect(m.steps.at(-1).bottom, `${at}: the last step is under the answer's sheet`).toBeLessThanOrEqual(m.foot.top + 1);
+        break;
+      }
+      // the drawing: whole, under the header, above the bottom bar, no taller than a third of the screen or so
+      expect(m.fig.top, `${at}: the drawing went under the header`).toBeGreaterThanOrEqual(m.head.bottom - 1);
+      expect(m.pin.bottom, `${at}: the drawing reaches the bottom bar`).toBeLessThanOrEqual(m.foot.top + 1);
+      expect(m.fig.height, `${at}: the drawing is too tall`).toBeLessThanOrEqual(0.34 * height + 1);
+      // the step that just came in starts below the drawing and above the bottom bar
+      const last = m.steps.at(-1);
+      expect(last.top, `${at}: the new step starts under the drawing`).toBeGreaterThanOrEqual(m.pin.bottom - 1);
+      expect(last.top, `${at}: the new step starts under the bottom bar`).toBeLessThan(m.foot.top - 24);
+    }
+    // every step shown: the way on is on screen, and the first step can be scrolled back to: at the top of the page it
+    // starts under the drawing, above the bottom bar, and a little further down it is whole between them
+    await expect(page.getByRole('button', { name: 'לפתור יחד' })).toBeInViewport(); // the stair's last example
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(100);
+    const top = await where(page, '.worked-step');
+    const first = `${width}x${height}: the first step, scrolled back to`;
+    expect(top.steps[0].top, first).toBeGreaterThanOrEqual(top.pin.bottom - 1);
+    expect(top.steps[0].top, first).toBeLessThan(top.foot.top);
+    await page.evaluate(() => window.scrollBy(0, Math.max(0, document.querySelector('.worked-step').getBoundingClientRect().bottom - document.querySelector('.lm-actions').getBoundingClientRect().top + 8)));
+    await page.waitForTimeout(100);
+    const down = await where(page, '.worked-step');
+    const roof = (await page.locator('.lm-pin').evaluate((el) => getComputedStyle(el).position)) === 'sticky' ? down.pin.bottom : down.head.bottom;
+    expect(down.steps[0].top, first).toBeGreaterThanOrEqual(roof - 1);
+    expect(down.steps[0].bottom, first).toBeLessThanOrEqual(down.foot.top + 1);
+    await expectNoSidewaysScroll(page);
+  }
+});
+test('a worked example with no drawing shows no empty box before its first step (ratio:1)', async ({ page }) => {
+  await open(page, '#/learn/ratio/1/B', student('7'));
+  await expect(page.getByRole('button', { name: 'מתחילים', exact: true })).toBeVisible();
+  await expect(page.locator('.worked .lm-canvas')).toHaveCount(0);
+  await page.getByRole('button', { name: 'מתחילים', exact: true }).click();
+  await expect(page.locator('.worked .lm-canvas .worked-step')).toHaveCount(1);
+  await expect(page.locator('.worked .lm-pin')).toHaveCount(0);
+});
+test('a problem\'s drawing stays pinned while it is solved together, and lets go for the typed last step (pyth:4)', async ({ page }, info) => {
+  test.skip(info.project.name !== 'phone', 'one run checks the three phones');
+  for (const [width, height] of PHONES) {
+    await page.setViewportSize({ width, height });
+    await open(page, '#/learn/pyth/4/C', student('8'));
+    for (let k = 0; k < 8; k += 1) {
+      await expect.poll(() => page.evaluate(() => window.__madregotGuided)).toBeTruthy();
+      const gd = await page.evaluate(() => window.__madregotGuided);
+      const at = `${width}x${height}, move ${k + 1}`;
+      if (gd.final) {
+        // the keypad needs the room: the drawing scrolls with the page, and the answer and the keypad are on screen together
+        expect(await page.locator('.lm-pin').evaluate((el) => getComputedStyle(el).position), at).toBe('static');
+        await page.locator('.tg-input').scrollIntoViewIfNeeded();
+        await expect(page.locator('.tg-input')).toBeInViewport();
+        await expect(page.locator('.keypad [data-k="d1"]')).toBeInViewport();
+        break;
+      }
+      const m = await where(page, '.tg-step .ls-choice');
+      const pinned = (await page.locator('.lm-pin').evaluate((el) => getComputedStyle(el).position)) === 'sticky';
+      expect(pinned, `${at}: pinned on a phone of 600 px or more`).toBe(height >= 600);
+      if (pinned) {
+        expect(m.fig.top, `${at}: the drawing went under the header`).toBeGreaterThanOrEqual(m.head.bottom - 1);
+        expect(m.fig.height, `${at}: the drawing is too tall`).toBeLessThanOrEqual(0.34 * height + 1);
+      }
+      // the move's first choice is on screen, under the drawing (or the header) and above the bottom bar
+      expect(m.steps[0].top, `${at}: the first choice is under the drawing`).toBeGreaterThanOrEqual((pinned ? m.pin : m.head).bottom - 1);
+      expect(m.steps[0].bottom, `${at}: the first choice is under the bottom bar`).toBeLessThanOrEqual(m.foot.top + 1);
+      const ok = gd.step.choices.findIndex((c) => c.ok);
+      await page.locator('.tg-step .ls-choice').nth(ok).click();
+      await page.locator('.lm-check').click();
+      await page.locator('.lm-actions.has-good .sp-next').click();
+      await page.waitForTimeout(400);
+    }
+    await expectNoSidewaysScroll(page);
+  }
+});

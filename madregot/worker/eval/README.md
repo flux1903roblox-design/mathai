@@ -34,6 +34,16 @@ npm run eval:tutor -- --publish eval/out/<תאריך-שעה>
 
 אם כתוב `GATE: FAIL`, לא עושים commit. נותנים את `summary.md` לסוכן הקוד: הוא מתקן את ההנחיות (`shared/pedagogy.js`) או את טבלת המאמץ, ואתם מריצים שוב את פקודה 1. בשני המקרים, שורות ההמלצה (Recommendations) הולכות לסוכן הקוד, שמחיל אותן. בסוף מוחקים את המפתח ב־Console.
 
+**3. פתיחת העוזר.** העוזר החכם באתר החי סגור עד הצעד הזה: כל תלמיד והורה רואים "העוזר החכם יגיע בקרוב", ושום דבר לא נשלח ל־Claude (`src/tutorGate.js`). הרצה שעברה את השער, רצה עד הסוף ובלי תקלות מדפיסה בסוף, וגם `--publish` מדפיס ו־`summary.md` כותב בחלק "Opening the tutor", את ה־hash של ההנחיות שעליהן עברה (sha256 של `stableSystem()` ב־`shared/pedagogy.js`) ואת הפקודה. מתוך `madregot/worker`:
+
+```bash
+npm run owner -- set --production TUTOR_EVAL_PASS=<ה־hash שההרצה הדפיסה>
+```
+
+עושים commit ל־`worker/production.json` יחד עם התיקייה מ־`qa-evidence/tutor-eval/`, ומפרסמים (GitHub: Actions › Deploy). אפשר גם `npx wrangler secret put TUTOR_EVAL_PASS` ולהדביק את ה־hash. אחרי הפרסום `/api/health` אומר `"ai": true, "tutorEval": true`, ו־`npm run owner -- doctor` מפסיק להזכיר את `TUTOR_EVAL_PASS`.
+
+כל שינוי בהנחיות משנה את ה־hash, ולכן סוגר את העוזר שוב (`/api/health` אומר `"tutorEval": false`) עד שהרצה חדשה עוברת עליהן ומעדכנים את `TUTOR_EVAL_PASS`. הרצה בלי מודל (`--stub`), הרצה מצומצמת והרצה עם תקלות לא מדפיסות את ה־hash. ה־hash אינו סוד: הוא רק אומר על אילו הנחיות עברה ההערכה.
+
 ## השער
 
 השער הוא התנאי לעלייה לאוויר של העוזר בתשלום. כל מדד הוא אחוז השורות שבהן התשובה בסדר. "המודל בתשלום" הוא העוזר במנוי; "המודל הזול" הוא הטעימה החינמית ומצב החיסכון.

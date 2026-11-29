@@ -91,6 +91,13 @@ export const CLASS_OFF = Object.freeze({ classOff: true, tier: null, kinds: Obje
  */
 export const PARENT_OK_NEEDED = Object.freeze({ state: 'parent_ok_needed', tier: null, kinds: Object.freeze([]), groups: Object.freeze({}) });
 const waitsForParent = (status) => status?.state === 'parent_ok_needed';
+/**
+ * The tutor before its evaluation passed (worker/src/tutorGate.js): the status says aiReady: false, and a refused call
+ * leaves this state. Like CLASS_OFF, a state and not an error: every screen says "בקרוב", and nothing is asked of the
+ * tutor (a message that reads as distress still goes, and the server answers it with the fixed reply).
+ */
+export const TUTOR_SOON = Object.freeze({ aiReady: false });
+const soonNow = (status) => status?.aiReady === false;
 
 // What the server said last: GET /api/ai/status, kept up to date by the headers of each answer.
 // `ended` is true for this visit when the device was on a paid tier and is now on the free taste (said once).
@@ -152,6 +159,7 @@ function readLinked(res) {
  *   economy  a paid plan's month is over its fair use: checks come back on the 1st
  *   class_off  the student's class has the tutor off, under the Ministry's rules (TRUST-11)
  *   parent_ok_needed  a child alone: a parent approves the tutor on this device once, for free (TRUST-9)
+ *   soon     the tutor is not open yet: its evaluation has not passed on this prompt (the status's aiReady: false)
  *   prep_only  a teacher of a school class before the Ministry's approval: the tutor prepares materials, and does not
  *              check or grade students' work (the status's prepOnly; the server's 403 prep_only)
  * An unknown status gives 'open', so a failed status call never blocks anything.
@@ -163,6 +171,7 @@ export function aiAccess(kind, given = useAIStatus.getState().status) {
   const mode = aiMode();
   if (mode === 'none') return { state: 'offline', left: null, tier: null };
   if (mode === 'personal') return { state: 'open', left: null, tier: 'personal' };
+  if (soonNow(status)) return { state: 'soon', left: null, tier: null };
   if (status?.classOff) return { state: 'class_off', left: null, tier: null };
   if (waitsForParent(status)) return { state: 'parent_ok_needed', left: null, tier: null };
   if (status?.prepOnly && !TEACHER_PREP.includes(kind)) return { state: 'prep_only', left: null, tier: status.tier ?? null };
@@ -214,8 +223,9 @@ export function autoAskAllowed() {
   const mode = aiMode();
   if (mode === 'personal') return true;
   if (mode !== 'server') return false;
-  const tier = asBuilt(useAIStatus.getState().status)?.tier;
-  return tier === 'open' || PAID_TIERS.includes(tier);
+  const status = asBuilt(useAIStatus.getState().status);
+  if (soonNow(status)) return false;
+  return status?.tier === 'open' || PAID_TIERS.includes(status?.tier);
 }
 
 /**
@@ -228,6 +238,7 @@ export function gate(kind, { onMadi, then } = {}) {
   const a = aiAccess(kind);
   if (a.state === 'locked' || a.state === 'economy' || a.state === 'prep_only') return a.state;
   if (a.state === 'class_off') { openLimitSheet({ reason: 'class_ai_off', onMadi }); return a.state; }
+  if (a.state === 'soon') { openLimitSheet({ reason: 'tutor_soon', onMadi }); return a.state; }
   if (a.state === 'parent_ok_needed') { openLimitSheet({ reason: 'parent_ok_needed', onMadi }); return a.state; }
   if (a.state === 'used') { openLimitSheet({ reason: 'daily_limit', tier: a.tier, onMadi }); return a.state; }
   if (a.state === 'paused') { openLimitSheet({ reason: 'free_paused', tier: a.tier, onMadi }); return a.state; }
@@ -271,7 +282,7 @@ export function noteUsage(res) {
   // an answer while the class's tutor was off means the teacher has turned it on since (or, on a device waiting for a
   // parent, that a parent has approved it): start again from this answer, and ask for the whole status
   const cur = useAIStatus.getState().status || {};
-  const reopened = !!cur.classOff || waitsForParent(cur);
+  const reopened = !!cur.classOff || waitsForParent(cur) || soonNow(cur);
   const prev = reopened ? {} : cur;
   const groups = { ...(prev.groups || {}) };
   const g = tier === 'open' ? 'all' : group;
@@ -284,6 +295,7 @@ export function noteUsage(res) {
 export function noteLimit(data = {}, kind) {
   if (data.error === 'class_ai_off') { useAIStatus.setState({ status: CLASS_OFF }); return; }
   if (data.error === 'parent_ok_needed') { useAIStatus.setState({ status: PARENT_OK_NEEDED }); return; }
+  if (data.error === 'tutor_soon') { useAIStatus.setState({ status: TUTOR_SOON }); return; }
   const prev = useAIStatus.getState().status;
   if (!prev) return;
   const groups = { ...(prev.groups || {}) };
@@ -300,11 +312,11 @@ export function noteLimit(data = {}, kind) {
 
 // ---------------------------------------------------------------- the calm sheet when the tutor says "not now"
 // Mounted once in the app. reason: daily_limit | shared_limit | free_paused | monthly_fair_use | paid_only | class_ai_off |
-// parent_ok_needed. onMadi: the opener's way to ask Madi instead (the lesson opens its TutorSheet), or none.
+// parent_ok_needed | tutor_soon. onMadi: the opener's way to ask Madi instead (the lesson opens its TutorSheet), or none.
 export const useLimitSheet = create(() => ({ open: false, reason: null, tier: null, scope: null, onMadi: null }));
 export const openLimitSheet = ({ reason, tier = null, scope = null, onMadi = null }) => useLimitSheet.setState({ open: true, reason, tier, scope, onMadi });
 export const closeLimitSheet = () => useLimitSheet.setState({ open: false, onMadi: null });
-export const LIMIT_ERRORS = ['paid_only', 'daily_limit', 'shared_limit', 'monthly_fair_use', 'free_paused', 'class_ai_off', 'parent_ok_needed'];
+export const LIMIT_ERRORS = ['paid_only', 'daily_limit', 'shared_limit', 'monthly_fair_use', 'free_paused', 'class_ai_off', 'parent_ok_needed', 'tutor_soon'];
 
 // ---------------------------------------------------------------- linking this device to a family plan (spec §3.3)
 /** A link code for this device: the one already waiting, or a new one. The secret never leaves this device. */

@@ -337,6 +337,56 @@ describe('a child alone, on a device no parent has approved (trust spec TRUST-9 
   });
 });
 
+describe('the tutor before its evaluation passed (worker/src/tutorGate.js): "בקרוב", calmly, everywhere', () => {
+  // what the server says while TUTOR_EVAL_PASS does not name its prompt: the status's aiReady false, and 503 tutor_soon
+  const SOON_STATUS = { ...OPEN, aiReady: false };
+  const soon = () => new Response(JSON.stringify({ error: 'tutor_soon', message: 'העוזר החכם יגיע בקרוב.' }), { status: 503, headers: { 'Content-Type': 'application/json' } });
+  it('aiReady false is a state of its own on every tier: no tool, nothing asked by itself', () => {
+    for (const st of [SOON_STATUS, FREE(2, { aiReady: false }), PAID('family', { aiReady: false }), { ...SOON_STATUS, state: 'parent_ok_needed' }]) {
+      for (const k of ALL) {
+        expect(aiAccess(k, st)).toMatchObject({ state: 'soon', left: null, tier: null });
+        expect(hasTool(k, st)).toBe(false);
+      }
+    }
+    useAIStatus.setState({ status: SOON_STATUS });
+    expect(autoAskAllowed()).toBe(false);
+    // the server still answers with a tier when the tutor is open: aiReady true (or an older server with none) is as before
+    expect(aiAccess('chat', OPEN).state).toBe('open');
+  });
+  it('a tool opens the calm sheet with the reason tutor_soon, before the introduction, and nothing is asked', () => {
+    useAIStatus.setState({ status: SOON_STATUS });
+    useApp.getState().setAI({ introSeen: false });
+    const then = vi.fn();
+    expect(gate('check', { then })).toBe('soon');
+    expect(useLimitSheet.getState()).toMatchObject({ open: true, reason: 'tutor_soon' });
+    expect(useAIIntro.getState().open).toBe(false);
+    expect(then).not.toHaveBeenCalled();
+  });
+  it('a call refused with 503 tutor_soon opens the calm sheet, says "בקרוב" and remembers it; a quiet (distress) call opens nothing', async () => {
+    expect(LIMIT_ERRORS).toContain('tutor_soon');
+    useAIStatus.setState({ status: OPEN });
+    vi.stubGlobal('fetch', vi.fn(async () => soon()));
+    const e = await runAI('explain', { question: '1+1' }).catch((x) => x);
+    expect(e).toMatchObject({ code: 'tutor_soon', limit: true });
+    expect(e.message).toMatch(/בקרוב/);
+    expect(useLimitSheet.getState()).toMatchObject({ open: true, reason: 'tutor_soon' });
+    expect(aiAccess('chat').state).toBe('soon');
+    closeLimitSheet();
+    await expect(runAI('chat', { messages: [{ role: 'user', content: 'x' }] }, { quiet: true })).rejects.toMatchObject({ code: 'tutor_soon' });
+    expect(useLimitSheet.getState().open).toBe(false);
+  });
+  it('an answer once the owner opened it clears the state and asks for the whole status', async () => {
+    useAIStatus.setState({ status: SOON_STATUS });
+    const fetch = vi.fn(async (url) => (String(url).endsWith('/api/ai/status')
+      ? new Response(JSON.stringify(OPEN), { status: 200, headers: { 'Content-Type': 'application/json' } })
+      : new Response(JSON.stringify({ text: 'הסבר' }), { status: 200, headers: { 'Content-Type': 'application/json', 'X-AI-Tier': 'open', 'X-AI-Left': '36' } })));
+    vi.stubGlobal('fetch', fetch);
+    await runAI('explain', { question: '1+1' });
+    await vi.waitFor(() => expect(aiAccess('chat').state).toBe('open'));
+    expect(fetch.mock.calls.some(([u]) => String(u).endsWith('/api/ai/status'))).toBe(true);
+  });
+});
+
 describe('leaveFamily: the device leaves only when the server heard it', () => {
   const TOKEN = `fd1.${'a'.repeat(64)}`;
   const answer = (status, body = {}) => vi.fn(async (url) => (String(url).endsWith('/api/ai/status')

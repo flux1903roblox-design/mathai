@@ -90,6 +90,7 @@ import { PRORATA_PLANS } from '../../shared/sold.js';
 import { pilotQueries, pilotReport, pilotText, examListSql, examListText } from './pilot.mjs';
 import { shiftDay, weekOf } from '../src/goal.js';
 import { readiness, formatReadiness } from '../src/readiness.js';
+import { promptHash } from '../src/tutorGate.js';
 import { RETENTION } from '../../shared/retention.js';
 import { call as growCall, GROW_SANDBOX } from '../src/providers/grow.js';
 import { readWranglerConfig, deployParts, configErrorLine } from './wranglerConfig.mjs';
@@ -807,7 +808,8 @@ async function doctorWith(o, deps, { here, read, list, exec, fetchFn, notes, tom
       notes.push(`(${bySecret.join(', ')}: מוגדר בשרת כסוד בשם הזה)`);
     }
   }
-  const r = readiness({ vars, databaseId: toml.databaseId, secrets, migrationsApplied: applied, migrationsInRepo: inRepo, ratelimits: toml.ratelimits, health, local: !!o.local });
+  // promptHash: the tutor's prompt in this checkout, which a deploy sends (TUTOR_EVAL_PASS must name it: src/tutorGate.js)
+  const r = readiness({ vars, databaseId: toml.databaseId, secrets, migrationsApplied: applied, migrationsInRepo: inRepo, ratelimits: toml.ratelimits, health, local: !!o.local, promptHash: await promptHash() });
   if (o.local) r.items = r.items.filter((i) => i.id !== 'site:health');
   if (o.production) r.items = r.items.map((i) => ({ ...i, how: productionHow(i.how) }));
   const out = [formatReadiness(r), ...notes];

@@ -26,6 +26,7 @@ import { PLAN_TITLE, PLAN_INCLUDES, FREE_REPORT } from '@/content/familyPlan.js'
 import FamilyReport from './FamilyReport.jsx';
 import { RETENTION } from '@shared/retention.js';
 import ChallengeCard from './ChallengeCard.jsx';
+import { SOON_LINE } from '@/components/limitCopy.js';
 import '@/styles/lazy/parents.css'; // this screen's own rules, loaded with it (STUDENT-15)
 
 const RUNNING = ['active', 'past_due', 'canceled'];
@@ -513,6 +514,23 @@ function PlanCard({ acct, plans, qa, onChanged, onCancel, onRenew, renewing, vau
   );
 }
 
+// ---------------------------------------------------------------- the tutor before its evaluation passed
+/**
+ * The page's one line about the tutor with no plan: "soon" while its evaluation has not passed on the live prompt
+ * (plans.aiReady false, worker/src/tutorGate.js), whatever the paywall says; "open with no plan" with the switch off;
+ * else null (the plans say the rest).
+ */
+export const tutorLine = (plans) => (plans?.aiReady === false
+  ? 'העוזר החכם ייפתח בקרוב, אחרי שנבדוק שההסברים שלו נכונים. השיעורים והתרגול פתוחים בחינם.'
+  : plans?.paywall === false ? 'כרגע העוזר החכם פתוח בלי מנוי.' : null);
+/** The free OK's first words: the approval waits for the tutor while it is closed. */
+export function consentLead(plans) {
+  if (plans?.aiReady === false) return SOON_LINE;
+  if (plans?.paywall === false) return 'כרגע העוזר החכם פתוח בחינם.';
+  const free = plans?.limits?.free?.tutor ?? 2;
+  return `בחינם, העוזר עונה על ${free === 1 ? 'שאלה קצרה אחת' : `${free} שאלות קצרות`} ביום.`;
+}
+
 // ---------------------------------------------------------------- the parent's free OK for the tutor (TRUST-9)
 // A signed-in parent with no plan approves the tutor on a child's device once, for free: the code from the child's
 // screen (or this device, when the parent holds it), what the approval means, and a box the parent ticks. The server
@@ -523,8 +541,7 @@ function ConsentCard({ plans, linkCode, here, qa, onDone, onFailed }) {
   const [ok, setOk] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const free = plans?.limits?.free?.tutor ?? 2;
-  const ask = plans?.paywall === false ? 'כרגע העוזר החכם פתוח בחינם.' : `בחינם, העוזר עונה על ${free === 1 ? 'שאלה קצרה אחת' : `${free} שאלות קצרות`} ביום.`;
+  const ask = consentLead(plans);
   const go = async (e) => {
     e.preventDefault();
     if (!ok) { setError(errorText('consent_required')); return; }
@@ -899,7 +916,7 @@ export default function Parents({ mode = 'home' }) {
             {role && <Button className="btn-block" onClick={() => navigate(role === 'teacher' ? '/teacher' : '/assistant')}>חזרה לאפליקציה</Button>}
           </section>
         )}
-        {plans.paywall === false && <section className="card parents-card"><p className="card-title">כרגע העוזר החכם פתוח בלי מנוי.</p></section>}
+        {tutorLine(plans) && <section className="card parents-card"><p className="card-title">{tutorLine(plans)}</p></section>}
         {mode === 'cancel' ? (
           <section className="card parents-card" aria-labelledby="cancel-title">
             <h2 id="cancel-title" className="card-title">ביטול מנוי</h2>
@@ -935,7 +952,7 @@ export default function Parents({ mode = 'home' }) {
         )}
         {banner?.text === 'רישיון הכיתה פעיל' && role === 'teacher' && <Link to="/teacher" className="btn btn-primary btn-block">חזרה ללוח המורה</Link>}
         {acct.billingHold && <p className="parents-warn">יש בירור פתוח על תשלום קודם. כתבו אלינו אל {plans.contact ? <a href={`mailto:${plans.contact}`} dir="ltr">{plans.contact}</a> : 'מדרגות'}.</p>}
-        {plans.paywall === false && <section className="card parents-card"><p className="card-title">כרגע העוזר החכם פתוח בלי מנוי.</p></section>}
+        {tutorLine(plans) && <section className="card parents-card"><p className="card-title">{tutorLine(plans)}</p></section>}
         {plan && <PlanCard acct={acct} plans={plans} qa={!!qa} onChanged={loadAccount} onCancel={() => setCancelOpen(true)} onRenew={() => setRenewing(true)} renewing={renewing}
           vaults={vaults} kept={kept} linkFrom={here || linkCard ? '' : linkFrom} onLinkFrom={setLinkFrom} />}
         {plan?.plan === 'family_year' && plan.status === 'active' && (plan.canRenew || renewAsked) && !orderId && !acct.billingHold && plans.paywall !== false && (
