@@ -157,6 +157,48 @@ test('paste the teacher\'s message: chips, the plan for tomorrow, and its first 
   await shot(page, '6-after-check');
 });
 
+// The council's round 4 (classroom): the evening's rule card drew nothing, though its rules say "כמו בשרטוט", and showed
+// every learner the stair's first worked example, the grade-7 one. Now each rule and the example are drawn with the
+// teaching's own figures, and a grade-8 learner gets the continuation's example: on angles:4 the angles written with x
+// (its "/−3x" the class's way), on pyth:4 the two-step 13, 5, 16.
+test('the evening\'s rule card draws its rules and its example, and grade 8 gets the continuation\'s example', async ({ page }) => {
+  const evening = (grade, skill) => {
+    const st = student(grade);
+    st.state.learn = { skills: {}, events: [], missions: {}, miscon: {}, exam: { grade, date: TOMORROW, skills: [skill], confidence: 2, minutes: 15, createdAt: '2026-11-04T10:00:00.000Z' }, floor: null, challenges: {} };
+    st.version = 2;
+    return st;
+  };
+  const main = page.locator('main.rule-main');
+  const example = page.locator('.rule-example');
+  await open(page, '#/rescue/rule/angles/4', evening('8', 'angles:4'));
+  await expect(page.getByRole('heading', { level: 2, name: 'ישרים מקבילים' })).toBeVisible();
+  // three rules (corresponding, alternate and co-interior; with x; the helper line) and the example, each drawn
+  expect(await main.locator('svg').count()).toBeGreaterThanOrEqual(3);
+  await expect(main.locator('.rule-card .figure-wrap svg')).toHaveCount(3);
+  await expect(example.locator('.figure-wrap svg')).toHaveCount(1);
+  await expect(example).toContainText('−3x');
+  await expect(example).not.toContainText('64');
+  await expectNoSidewaysScroll(page);
+  await scan(page, 'Rescue, a grade-8 rule card with its drawings');
+  await shot(page, '12-rule-angles4-grade8');
+  // grade 7: the stair's own rule and example, drawn too, and no angle written with x
+  await open(page, '#/rescue/rule/angles/4', evening('7', 'angles:4'));
+  await expect(main.locator('.rule-card .figure-wrap svg')).toHaveCount(1);
+  await expect(example.locator('.figure-wrap svg')).toHaveCount(1);
+  await expect(example).toContainText('64');
+  await expect(main).not.toContainText('3x');
+  await expectNoSidewaysScroll(page);
+  await shot(page, '13-rule-angles4-grade7');
+  // pyth:4: the two-step example (AD from ABD, then AC from ADC), not the ladder
+  await open(page, '#/rescue/rule/pyth/4', evening('8', 'pyth:4'));
+  await expect(example).toContainText(/DC\s*=\s*16/);
+  await expect(example).not.toContainText('סולם');
+  await expect(example.locator('.figure-wrap svg')).toHaveCount(1);
+  expect(await main.locator('svg').count()).toBeGreaterThanOrEqual(3);
+  await expectNoSidewaysScroll(page);
+  await shot(page, '14-rule-pyth4-grade8');
+});
+
 test('photograph the material where the smart helper is connected: the warning, the crop, then the same confirm screen', async ({ page }) => {
   const { st, log } = await fakeServer(page, { paywall: false, parentOk: true });
   st.syllabus = {

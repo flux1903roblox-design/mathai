@@ -850,8 +850,8 @@ const stair4: StairContent = {
         { action: 'מוציאים שורש.', why: '$100 \\cdot 100 = 10000$.', result: 'w = \\sqrt{10000} = 100', value: 'sqrt(10000)' },
         { action: 'בודקים.', why: 'הרוחב קצר מהאלכסון, והמשפט מתקיים.', result: '75^2 + 100^2 = 5625 + 10000 = 15625 = 125^2', calc: { expr: '75^2 + 100^2', value: 15625 } },
       ] },
-    // two steps (the council's round 3): AD from triangle ABD, then AC from triangle ADC
-    { problem: 'במשולש $ABC$ הקטע $AD$ הוא הגובה לצלע $BC$. נתון: $AB = 13$, $BD = 5$ ו־$DC = 16$ (בס״מ). מה אורך $AC$?', answer: 20, check: 'sqrt(13^2 - 5^2 + 16^2)',
+    // two steps (the council's round 3): AD from triangle ABD, then AC from triangle ADC. The evening's rule card shows it
+    { problem: 'במשולש $ABC$ הקטע $AD$ הוא הגובה לצלע $BC$. נתון: $AB = 13$, $BD = 5$ ו־$DC = 16$ (בס״מ). מה אורך $AC$?', answer: 20, check: 'sqrt(13^2 - 5^2 + 16^2)', ruleCard: true,
       fig: heightSplit(13, 5, 16, { ab: '13', bd: '5', dc: '16', ac: '?' }),
       steps: [
         { action: 'מוצאים שני משולשים ישרי־זווית: $ABD$ ו־$ADC$. הזווית הישרה בשניהם ליד $D$.', why: 'ב־$ADC$ ידועה רק צלע אחת. ב־$ABD$ ידועות שתיים, ולכן מתחילים שם.', result: 'AB = 13,\\ BD = 5,\\ AD = ?' },

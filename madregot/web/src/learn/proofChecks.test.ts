@@ -134,6 +134,77 @@ describe('the proof stairs\' mastery checks ask proofs', () => {
   });
 });
 
+// The council's round 4 (learning): a proof was asked once, in the mastery check, and never again. The spaced review
+// asked 0 proofs in 180 questions, the evening's quick check 0 in 180 and Rescue's practice exam 0 in 80, so a student
+// who forgot how to prove kept the stair, and one preparing for a congruence exam through Rescue never met a proof. Now
+// each of them asks one whole proof of a proof stair, as the mastery check asks it, in place of one of the generator's
+// questions; the practice exam keeps it when it asks fewer questions than its stairs.
+describe('proofs come back: the review, the quick check and the practice exam ask one', () => {
+  const sources = (plan: { source: string }[]) => plan.filter((q) => q.source === 'proof').length;
+
+  it('a review and a quick check of congr:3, sim:1 and sim:3 ask one whole proof; no other stair\'s asks any', () => {
+    for (const skill of ALL_SKILLS) {
+      for (const purpose of ['review', 'quick'] as const) {
+        for (let s = 1; s <= 5; s += 1) {
+          const plan = checkPlan({ purpose, skill }, seeded(s));
+          expect(plan, `${skill} ${purpose}`).toHaveLength(3);
+          expect(sources(plan), `${skill} ${purpose}`).toBe(PROOF_STAIRS[skill] ? 1 : 0);
+        }
+      }
+    }
+  });
+
+  it('a practice exam asks one proof of each proof stair on it, however many stairs it has', () => {
+    const proofStairs = Object.keys(PROOF_STAIRS);
+    const others = ALL_SKILLS.filter((s) => !PROOF_STAIRS[s] && s.startsWith('pyth'));
+    // one stair, two (two questions each), six and more (one each), and every stair (more than the exam's 14 questions)
+    for (const skills of [['sim:1'], ['congr:3', 'pyth:1'], [...proofStairs, ...others.slice(0, 3)], ALL_SKILLS]) {
+      for (let s = 1; s <= 20; s += 1) {
+        const plan = checkPlan({ purpose: 'exam', skills }, seeded(s));
+        for (const p of proofStairs) {
+          const asked = plan.filter((q) => q.skill === p && q.source === 'proof').length;
+          expect(asked, `${p} in an exam of ${skills.length}`).toBe(skills.includes(p) ? 1 : 0);
+        }
+        expect(sources(plan)).toBe(proofStairs.filter((p) => skills.includes(p)).length);
+      }
+    }
+  });
+
+  // A student who gets every number right and leaves every proof as it starts: before, this student passed every review
+  // and every quick check of the proof stairs (they asked numbers only). Now neither passes on numbers alone; with the
+  // proof right too, both pass.
+  it('200 reviews and 200 quick checks of each proof stair: numbers alone never pass, the proof right too always does', () => {
+    const passes: Record<string, number> = {};
+    for (const skill of Object.keys(PROOF_STAIRS)) {
+      const [topic, level] = skill.split(':');
+      for (const purpose of ['review', 'quick'] as const) {
+        for (const proofsRight of [false, true]) {
+          const k = `${skill} ${purpose} proof ${proofsRight ? 'right' : 'wrong'}`;
+          passes[k] = 0;
+          for (let n = 0; n < (proofsRight ? 20 : 200); n += 1) {
+            let s = startLesson({ kind: 'check', purpose, skill, skills: purpose === 'quick' ? [skill] : undefined, topic, level: Number(level) });
+            let asked = 0; let proofs = 0;
+            while (!s.finished && asked < 10) {
+              const it = s.item; asked += 1;
+              if (isProof(it)) { proofs += 1; expect(fairForCheck(it), it.key).toBe(true); }
+              s = answer(s, isProof(it) && !proofsRight ? proofStart(it.manip) : answerInput(it)).s;
+              s = next(s);
+            }
+            expect([asked, proofs], k).toEqual([3, 1]);
+            if (resultOf(s).passed) passes[k] += 1;
+          }
+        }
+      }
+    }
+    for (const skill of Object.keys(PROOF_STAIRS)) {
+      for (const purpose of ['review', 'quick']) {
+        expect(passes[`${skill} ${purpose} proof wrong`], `${skill} ${purpose}`).toBe(0);
+        expect(passes[`${skill} ${purpose} proof right`], `${skill} ${purpose}`).toBe(20);
+      }
+    }
+  }, 60_000);
+});
+
 // The student council's review: T8 to T11 came with the second proof of sim:1's and sim:3's checks, in practice and in
 // the check, while the teaching showed only T5 and T7, so a student met them first there. Now each stair's stage A shows
 // every template its check asks (the check's own draws): as a proof the student completes (an explore step), or on the

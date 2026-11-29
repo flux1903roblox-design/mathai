@@ -536,6 +536,9 @@ const stair2: StairContent = {
 
 type Steps = { run: number; rise: number };
 const stepsModel: DiagModel<Steps> = {
+  // a slope such as -2/3 is typed exactly or rounded right (-0.67), as the stairs' exercises (lf3, lf4): never cut off
+  // (-0.66). The three models after this one are precise too (the council's round 4, lineSlopes.test.ts)
+  precise: true,
   // a stair as the student counts it on the grid: run squares right, then rise squares up (or down)
   params: (rnd) => {
     const run = rpick(rnd, [1, 2, 2, 3, 3, 4]);
@@ -560,6 +563,7 @@ const stepsModel: DiagModel<Steps> = {
 
 type Story3 = { k: number; run: number; rise: number };
 const slopeStoryModel: DiagModel<Story3> = {
+  precise: true,
   // the same stair in a story: a path that climbs, a tank that empties
   params: (rnd) => {
     if (rnd() < 0.5) return { k: 0, run: rpick(rnd, [4, 5, 6, 8, 10, 12]), rise: rint(rnd, 1, 3) };
@@ -727,6 +731,7 @@ const stair3: StairContent = {
 
 type Two = { x1: number; y1: number; x2: number; y2: number };
 const twoPointsModel: DiagModel<Two> = {
+  precise: true,
   params: (rnd) => {
     for (;;) {
       const x1 = rint(rnd, -6, 4); const x2 = rint(rnd, -5, 6); const y1 = rint(rnd, -7, 7); const y2 = rint(rnd, -7, 9);
@@ -761,6 +766,7 @@ const twoPointsModel: DiagModel<Two> = {
 
 type Temp = { k: number; t1: number; d: number; T1: number; dT: number };
 const tempModel: DiagModel<Temp> = {
+  precise: true,
   // two measurements of a temperature that changes at a steady rate: a winter night warming up, an evening cooling
   // degrees per hour from friendly rates (a whole number or a half), never 1, so the inverse always shows
   params: (rnd) => {

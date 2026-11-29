@@ -18,7 +18,8 @@ import { withFormatNote } from '@/content/util.js';
 /**
  * probe: where a misconception would show; control: where it would not (so a fixed answer cannot pass a verification);
  * facts: a multiplication fact (content/frac.js factsItem), which belongs to no stair; proof: a whole proof, from the
- * stair's proofGen (content/congr.gen.js, sim.gen.js), which a proof stair's mastery check asks.
+ * stair's proofGen (content/congr.gen.js, sim.gen.js), which a proof stair's mastery check asks two of and its review,
+ * quick check and practice exam one.
  */
 export type Source = 'gen' | 'diag' | 'transfer' | 'probe' | 'control' | 'facts' | 'proof';
 /**
@@ -195,6 +196,9 @@ export function checkPlan(spec: CheckSpec, rnd: Rng): { skill: SkillId; source: 
   // the plan needs only the meta; making its questions needs the topics loaded (ensureTopics, lib/lesson.js)
   const has = (s: SkillId) => !!metaOf(s);
   const hasT = (s: SkillId) => !!metaOf(s)?.transfer;
+  // a proof stair's review, quick check and practice exam ask one whole proof in place of a generator's question, as its
+  // mastery check asks two (the council's round 4: asked once, a proof never came back)
+  const genOr = (s: SkillId): Source => (proofsOf(s) ? 'proof' : 'gen');
   switch (spec.purpose) {
     case 'mastery': {
       const s = spec.skill!;
@@ -207,7 +211,7 @@ export function checkPlan(spec: CheckSpec, rnd: Rng): { skill: SkillId; source: 
     }
     case 'review': {
       const s = spec.skill!;
-      const src: Source[] = has(s) ? ['gen', hasT(s) ? 'transfer' : 'diag', 'diag'] : Array(REVIEW_N).fill('gen');
+      const src: Source[] = has(s) ? [genOr(s), hasT(s) ? 'transfer' : 'diag', 'diag'] : Array(REVIEW_N).fill('gen');
       return shuffle(src, rnd).map((source) => ({ skill: s, source }));
     }
     case 'verify': {
@@ -220,7 +224,7 @@ export function checkPlan(spec: CheckSpec, rnd: Rng): { skill: SkillId; source: 
     case 'quick': {
       // the evening before the exam (EXAM-MATERIAL 2): QUICK_N questions of one stair, a diagnostic one among them
       const s = spec.skill!;
-      const src: Source[] = has(s) ? ['diag', 'gen', hasT(s) ? 'transfer' : 'gen'] : Array(QUICK_N).fill('gen');
+      const src: Source[] = has(s) ? ['diag', genOr(s), hasT(s) ? 'transfer' : 'gen'] : Array(QUICK_N).fill('gen');
       return shuffle(src.slice(0, QUICK_N), rnd).map((source) => ({ skill: s, source }));
     }
     case 'diagnostic':
@@ -229,7 +233,10 @@ export function checkPlan(spec: CheckSpec, rnd: Rng): { skill: SkillId; source: 
       // how many questions: examRescue.ts examQuestions, which the plan's minutes are worked out from
       const list = spec.skills || [];
       const per = list.length >= 6 ? 1 : 2;
-      return shuffle(list.flatMap((s) => Array.from({ length: per }, (_, i) => ({ skill: s, source: (hasT(s) && i === 1 ? 'transfer' : 'gen') as Source }))), rnd).slice(0, examQuestions(list.length));
+      const all = shuffle(list.flatMap((s) => Array.from({ length: per }, (_, i) => ({ skill: s, source: (hasT(s) && i === 1 ? 'transfer' : i ? 'gen' : genOr(s)) as Source }))), rnd);
+      // an exam over more stairs than it asks questions keeps every proof (fewer than its 14), and shuffles them in again
+      const proofs = all.filter((q) => q.source === 'proof');
+      return proofs.length ? shuffle([...proofs, ...all.filter((q) => q.source !== 'proof')].slice(0, examQuestions(list.length)), rnd) : all.slice(0, examQuestions(list.length));
     }
     case 'floor': {
       // the floor check (בדיקת יסודות): a diagnostic question of each fractions stair, so a wrong answer names its

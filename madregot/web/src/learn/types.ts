@@ -311,6 +311,8 @@ export interface WorkedExample {
   after?: string;
   /** An inequality's solutions as a ray ({ at: 4, dir: 1, closed: false } is x > 4): every step's `ineq` has exactly these. */
   ray?: { at: number; dir: 1 | -1; closed: boolean };
+  /** The example the evening's rule card shows (screens/RescueRule.jsx) in place of the stair's first. */
+  ruleCard?: boolean;
 }
 
 // ------------------------------------------------------------------ Stage C: solve together
