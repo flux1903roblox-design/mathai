@@ -278,7 +278,7 @@ const stair2: StairContent = {
           { text: 'משלימים לאותו מספר ספרות', ok: true, feedback: 'נכון: $0.500$, $0.450$, $0.405$.' },
           { text: 'לפי מספר הספרות', ok: false, feedback: 'יותר ספרות לא אומר גדול יותר: $0.405 < 0.5$.' },
           { text: 'לפי הספרה האחרונה', ok: false, feedback: 'הספרה האחרונה היא החלק הקטן ביותר. מתחילים מהעשיריות.' },
-        ], hints: ['איך משווים $0.5$ ו־$0.45$, שיש להם מספר ספרות שונה?', 'משלימים אפסים בסוף: $0.500$, $0.450$, $0.405$.'], done: '$0.405 < 0.450 < 0.500$' },
+        ], hints: ['איך משווים $0.5$ ו־$0.45$, שיש להם מספר ספרות שונה?', 'משלימים אפסים בסוף: $0.500$, $0.450$, $0.405$.'], done: '$0.405 < 0.450 < 0.500$', fig: { type: 'numline', from: 0.4, to: 0.5, step: 0.05, marks: [{ x: 0.405, label: '0.405' }, { x: 0.45, label: '0.45' }, { x: 0.5, label: '0.5' }] } },
       ],
       final: { prompt: 'מה המספר האמצעי?', answer: 0.45, check: '0.45', fmt: 'dec', hints: ['השוו $500$, $450$ ו־$405$ אלפיות.', 'הקטן $0.405$ והגדול $0.5$. מה באמצע?'] } },
     { problem: 'מה גדול יותר: $\\frac{5}{8}$ או $\\frac{3}{4}$?',
@@ -399,19 +399,20 @@ const stair3: StairContent = {
       wrongWhy: { 1: 'חיברתם $5$ ו־$25$ כאילו הם באותו מקום. $0.5$ הם $50$ מאיות.' } },
   ],
   examples: [
-    { problem: 'חשבו:', display: '\\frac{2}{3} + \\frac{1}{4}', answer: 11 / 12, check: '2/3+1/4',
+    { problem: 'חשבו:', display: '\\frac{2}{3} + \\frac{1}{4}', answer: 11 / 12, check: '2/3+1/4', fig: bars([{ den: 3, shaded: 2, label: F(2, 3) }, { den: 4, shaded: 1, label: F(1, 4) }]),
       steps: [
         { action: 'מוצאים מכנה משותף.', why: '$12$ מתחלק גם ב־$3$ וגם ב־$4$.', result: '3 \\cdot 4 = 12', calc: { expr: '3*4', value: 12 } },
         { action: 'מרחיבים את שני השברים ל־$12$.', why: 'כופלים את המונה ואת המכנה באותו מספר: $\\frac{2 \\cdot 4}{3 \\cdot 4}$ ו־$\\frac{1 \\cdot 3}{4 \\cdot 3}$.', result: '\\frac{8}{12} + \\frac{3}{12}', value: '8/12 + 3/12' },
         { action: 'מחברים את המונים.', why: 'כל החלקים באותו גודל, ולכן סופרים: $8 + 3 = 11$. המכנה נשאר $12$.', result: '\\frac{11}{12}', value: '11/12' },
       ] },
-    { problem: 'חשבו:', display: '\\frac{5}{6} - \\frac{3}{4}', answer: 1 / 12, check: '5/6-3/4',
+    { problem: 'חשבו:', display: '\\frac{5}{6} - \\frac{3}{4}', answer: 1 / 12, check: '5/6-3/4', fig: bars([{ den: 6, shaded: 5, label: F(5, 6) }, { den: 4, shaded: 3, label: F(3, 4) }]),
       steps: [
         { action: 'המכנה המשותף הקטן: $12$.', why: '$12$ מתחלק גם ב־$6$ וגם ב־$4$. גם $24$ מתאים, אבל עם $12$ המספרים קטנים יותר.', result: '6 \\cdot 2 = 12', calc: { expr: '6*2', value: 12 } },
         { action: 'מרחיבים.', why: '$\\frac{5}{6} = \\frac{10}{12}$ ו־$\\frac{3}{4} = \\frac{9}{12}$.', result: '\\frac{10}{12} - \\frac{9}{12}', value: '10/12 - 9/12' },
         { action: 'מחסירים את המונים.', why: '$10 - 9 = 1$, והמכנה נשאר $12$.', result: '\\frac{1}{12}', value: '1/12' },
       ] },
     { problem: 'חשבו:', display: '2\\frac{1}{2} + 1\\frac{3}{4}', answer: 4.25, check: '2+1/2+1+3/4',
+      fig: line(5, 4, [{ k: 10, label: '2½' }, { k: 17, label: '?' }], { jumps: [{ from: 2.5, to: 4.25, label: '+1¾' }] }),
       steps: [
         { action: 'שלמים עם שלמים.', why: 'השלמים מתחברים לחוד, והשברים לחוד.', result: '2 + 1 = 3', calc: { expr: '2+1', value: 3 } },
         { action: 'שברים עם שברים, ברבעים.', why: '$\\frac{1}{2} = \\frac{2}{4}$, ועכשיו לשני השברים אותו מכנה.', result: '3 + \\frac{2}{4} + \\frac{3}{4}', value: '3 + 2/4 + 3/4' },
@@ -420,7 +421,7 @@ const stair3: StairContent = {
       ] },
   ],
   together: [
-    { problem: 'חשבו: $\\frac{3}{5} + \\frac{1}{2}$.',
+    { problem: 'חשבו: $\\frac{3}{5} + \\frac{1}{2}$.', fig: bars([{ den: 5, shaded: 3, label: F(3, 5) }, { den: 2, shaded: 1, label: F(1, 2) }]),
       steps: [
         { prompt: 'מכנה משותף:', choices: [
           { text: '$10$', ok: true, feedback: 'נכון: $10$ מתחלק גם ב־$5$ וגם ב־$2$.' },
@@ -433,7 +434,7 @@ const stair3: StairContent = {
         ], hints: ['פי כמה גדל כל מכנה?', '$5$ גדל פי $2$, ו־$2$ גדל פי $5$. המונים גדלים פי אותו מספר.'], done: '$\\frac{6}{10} + \\frac{5}{10}$' },
       ],
       final: { prompt: 'כמה יוצא? (שבר או עשרוני)', answer: 1.1, check: '3/5+1/2', precise: true, hints: ['מחברים את המונים: $6 + 5$.', '$\\frac{11}{10}$, כלומר $1.1$.'] } },
-    { problem: 'בבקבוק היו $\\frac{3}{4}$ ליטר, ושתו $\\frac{1}{3}$ ליטר. כמה נשאר?',
+    { problem: 'בבקבוק היו $\\frac{3}{4}$ ליטר, ושתו $\\frac{1}{3}$ ליטר. כמה נשאר?', fig: bars([{ den: 4, shaded: 3, label: F(3, 4) }, { den: 3, shaded: 1, label: F(1, 3) }]),
       steps: [
         { prompt: 'איזה תרגיל?', choices: [
           { text: '$\\frac{3}{4} - \\frac{1}{3}$', ok: true, feedback: 'נכון: מה שהיה, פחות מה ששתו.' },
@@ -557,13 +558,13 @@ const stair4: StairContent = {
         { action: 'רבע מ־$20$.', why: 'מחלקים את $20$ ל־$4$ חלקים שווים.', result: '20 : 4 = 5', calc: { expr: '20/4', value: 5 } },
         { action: 'שלושה רבעים.', why: 'שלושה חלקים כאלה.', result: '3 \\cdot 5 = 15', value: '3*5' },
       ] },
-    { problem: 'חשבו:', display: '\\frac{2}{3} \\cdot \\frac{9}{10}', answer: 0.6, check: '2/3*9/10',
+    { problem: 'חשבו:', display: '\\frac{2}{3} \\cdot \\frac{9}{10}', answer: 0.6, check: '2/3*9/10', fig: { type: 'fgrid', rows: 3, cols: 10, shadeRows: 2, shadeCols: 9 },
       steps: [
         { action: 'מונה כפול מונה, מכנה כפול מכנה.', why: 'לוקחים $\\frac{2}{3}$ מתוך $\\frac{9}{10}$.', result: '\\frac{2 \\cdot 9}{3 \\cdot 10}', value: '(2*9)/(3*10)' },
         { action: 'מחשבים.', why: '$2 \\cdot 9 = 18$ ו־$3 \\cdot 10 = 30$.', result: '\\frac{18}{30}', value: '18/30' },
         { action: 'מצמצמים ב־$6$.', why: 'גם $18$ וגם $30$ מתחלקים ב־$6$.', result: '\\frac{3}{5} = 0.6', value: '3/5' },
       ] },
-    { problem: 'חשבו:', display: '\\frac{5}{6} : \\frac{1}{3}', answer: 2.5, check: '5/6/(1/3)',
+    { problem: 'חשבו:', display: '\\frac{5}{6} : \\frac{1}{3}', answer: 2.5, check: '5/6/(1/3)', fig: { type: 'fbar', den: 6, shaded: 5, hatch: 2 },
       steps: [
         { action: 'כופלים בהפכי.', why: 'ההפכי של $\\frac{1}{3}$ הוא $3$: $\\frac{1}{3}$ נכנס בשלם $3$ פעמים.', result: '\\frac{5}{6} \\cdot 3', value: '5/6*3' },
         { action: 'מחשבים.', why: '$5 \\cdot 3 = 15$, והמכנה נשאר $6$.', result: '\\frac{15}{6}', value: '15/6' },
@@ -571,7 +572,7 @@ const stair4: StairContent = {
       ] },
   ],
   together: [
-    { problem: 'חשבו: $\\frac{2}{5} \\cdot \\frac{3}{5}$.',
+    { problem: 'חשבו: $\\frac{2}{5} \\cdot \\frac{3}{5}$.', fig: { type: 'fgrid', rows: 5, cols: 5, shadeRows: 0, shadeCols: 3 },
       steps: [
         { prompt: 'מה המכנה?', choices: [
           { text: '$25$', ok: true, feedback: 'נכון: $5 \\cdot 5 = 25$.' },
@@ -580,7 +581,7 @@ const stair4: StairContent = {
         ], hints: ['בכפל שברים: מונה כפול מונה, ומכנה כפול מכנה.', '$5 \\cdot 5$.'], done: 'המכנה הוא $25$.' },
       ],
       final: { prompt: 'כמה יוצא? (שבר או עשרוני)', answer: 0.24, check: '2/5*3/5', precise: true, hints: ['המונה: $2 \\cdot 3$.', '$\\frac{6}{25}$, כלומר $0.24$.'] } },
-    { problem: 'בבקבוק $\\frac{3}{4}$ ליטר מיץ. מוזגים לכוסות של $\\frac{1}{8}$ ליטר. כמה כוסות?',
+    { problem: 'בבקבוק $\\frac{3}{4}$ ליטר מיץ. מוזגים לכוסות של $\\frac{1}{8}$ ליטר. כמה כוסות?', fig: { type: 'fbar', den: 4, shaded: 3 },
       steps: [
         { prompt: 'איזה תרגיל?', choices: [
           { text: '$\\frac{3}{4} : \\frac{1}{8}$', ok: true, feedback: 'נכון: כמה פעמים כוס נכנסת בבקבוק.' },

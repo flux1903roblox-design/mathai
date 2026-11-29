@@ -277,8 +277,8 @@ and last two worked examples are ח׳'s continuation (unit 8.3), never shown to 
 | circle:2 | שטח עיגול | 8 (circle) | 3 | 2 | 5 (circ-for-area, d-in-area, ring-sub-radii, no-subtract, whole-circle) | yes | complete, tested |
 | circle:3 | גליל | 8 (net) | 3 | 2 | 7 (d-in-area, lateral-for-vol, r-for-d, area-for-circ, no-bases, one-base, no-convert) | yes | complete, tested |
 | circle:4 | חרוט | 9 (numberline) | 3 | 2 | 6 (no-third, slant-as-height, add-not-sub, subtract-sides, no-half, r-for-d) | yes | complete, tested |
-| stats:1 | שכיח | 10 (pins) | 2 | 2 | 3 (mode-max, mode-count, mode-median) | yes | complete, tested |
-| stats:2 | חציון | 10 (bars, pins) | 2 | 2 | 4 (unsorted, mean-not-median, one-middle, median-position) | yes | complete, tested |
+| stats:1 | שכיח | 11 (pins) | 2 | 2 | 3 (mode-max, mode-count, mode-median) | yes | complete, tested |
+| stats:2 | חציון | 12 (bars, pins) | 4 | 2 | 4 (unsorted, mean-not-median, one-middle, median-position) | yes | complete, tested |
 | stats:3 | ממוצע | 10 (bars) | 2 | 2 | 4 (mean-as-answer, no-divide, median-not-mean, midrange) | yes | complete, tested |
 | stats:4 | ממוצע מטבלה | 9 (pins) | 2 | 2 | 5 (ignore-freq, wrong-count, no-divide, freq-as-data, skip-zero) | yes | complete, tested |
 | stats:5 | נתון חסר | 9 (bars) | 2 | 2 | 2 (mean-as-answer, known-count) | yes | complete, tested |

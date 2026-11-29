@@ -35,7 +35,22 @@ describe('the precache filter', () => {
   });
   it('leaves the demo class out: only a visitor trying the demo online opens it', () => {
     expect(precacheFilter('assets/teacherDemo-B1c2D3e4.js')).toBe(false);
-    for (const f of ['assets/teacher-B1c2D3e4.js', 'assets/TeacherStart-x1.js']) expect(precacheFilter(f), f).toBe(true);
+    for (const f of ['assets/teacher-B1c2D3e4.js', 'assets/TeacherBind-x1.js']) expect(precacheFilter(f), f).toBe(true);
+  });
+  it('leaves the teacher\'s way in out: everything on it needs the internet, and a student never opens it', () => {
+    expect(precacheFilter('assets/TeacherStart-CwEFp07C.js')).toBe(false);
+    // the board a teacher with a class opens, and the screens and sheets it shares with others, are kept
+    for (const f of ['assets/teacher-BiExvT3F.js', 'assets/Teacher-x1.js', 'assets/TeacherStart-CwEFp07C.css', 'assets/Welcome-x1.js']) expect(precacheFilter(f), f).toBe(true);
+  });
+  it('the teacher\'s way in is loaded only on demand, by the first screen\'s teacher branch', () => {
+    // were any other screen to import it, leaving it out would break that screen offline
+    const src = fileURLToPath(new URL('../src', import.meta.url));
+    const files = (dir) => readdirSync(dir).flatMap((n) => { const p = join(dir, n); return statSync(p).isDirectory() ? files(p) : [p]; });
+    const importers = files(src).filter((f) => /\.(jsx?|tsx?)$/.test(f) && !/\.test\./.test(f))
+      .filter((f) => /\bfrom\s+['"][^'"]*\/TeacherStart(\.jsx)?['"]|import\(\s*['"][^'"]*\/TeacherStart(\.jsx)?['"]/.test(readFileSync(f, 'utf8')))
+      .map((f) => f.slice(src.length + 1).replace(/\\/g, '/'));
+    expect(importers).toEqual(['screens/Welcome.jsx']);
+    expect(readFileSync(join(src, 'screens/Welcome.jsx'), 'utf8')).toMatch(/lazy\(\(\) => import\('\.\/teacher\/TeacherStart\.jsx'\)\)/);
   });
   it('the list: each file once, sorted, with Windows separators made plain', () => {
     expect(precacheList(['assets\\b.js', 'index.html', 'assets/b.js', './manifest.webmanifest', 'assets/a.css', 'x.map']))

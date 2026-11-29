@@ -1841,7 +1841,7 @@
  "stats": {
   "skills": {
    "stats:1": {
-    "discover": 10,
+    "discover": 11,
     "examples": [
      3,
      4
@@ -1858,9 +1858,11 @@
     ]
    },
    "stats:2": {
-    "discover": 10,
+    "discover": 12,
     "examples": [
      3,
+     4,
+     4,
      4
     ],
     "misconceptions": [
@@ -1991,7 +1993,7 @@
    }
   },
   "stairs": 8,
-  "steps": 212
+  "steps": 223
  },
  "sys": {
   "skills": {

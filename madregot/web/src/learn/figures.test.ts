@@ -1561,10 +1561,41 @@ describe('the drawings of worked examples and solving together agree with their 
   it('a drawing never writes the answer it asks for, unless the problem gives that number', () => {
     const bad = PROBLEMS().flatMap((p) => {
       const given = new Set([...`${p.text} ${p.display || ''}`.matchAll(/-?\d+(?:\.\d+)?/g)].map((m) => m[0]));
-      const a = fmt(p.answer); const labels = labelsOf(p.fig!);
+      // a table's first column lists the data's own values: a median or a mode read from a frequency table (stats:1-2,
+      // the council's round 4) is one of them, as in the practice, and its place in the list is not written anywhere
+      const f = p.fig!;
+      const a = fmt(p.answer); const labels = labelsOf(f.type === 'table' ? { ...f, rows: f.rows.map((r: unknown[]) => r.slice(1)) } : f);
       return (labels.has(a) || labels.has(`${a}°`)) && !given.has(a) ? [`${p.where}: ${a} is written in the drawing`] : [];
     });
     expect(bad).toEqual([]);
+  });
+});
+
+// ---------------------------------------------------------------- the council's round 4 (item 4): every one is drawn
+// Every worked example (stage B) and every problem solved together (stage C) has a drawing, on the problem itself or on
+// one of its steps (a step solved together draws once it is solved, so a problem whose drawing would show its last
+// answer draws on a step instead). The few with nothing to draw are listed here, each with its reason, and the list
+// may only hold entries that still have no drawing.
+const UNDRAWN: Record<string, string> = {};
+
+describe('every worked example and every problem solved together has a drawing (the council\'s round 4)', () => {
+  const drawn = (x: { fig?: unknown; steps: { fig?: unknown }[] }) => !!x.fig || x.steps.some((s) => !!s.fig);
+  const entries = () => Object.values(CONTENT).flatMap((c) => [
+    ...c.examples.map((e, i) => ({ where: `${c.skill} B${i + 1}`, drawn: drawn(e) })),
+    ...c.together.map((g, i) => ({ where: `${c.skill} C${i + 1}`, drawn: drawn(g) })),
+  ]);
+
+  it('none is without a drawing, but the listed ones', () => {
+    expect(entries().filter((e) => !e.drawn && !(e.where in UNDRAWN)).map((e) => e.where)).toEqual([]);
+  });
+
+  it('the list holds only problems that still have no drawing, each with its reason', () => {
+    const all = new Map(entries().map((e) => [e.where, e.drawn]));
+    for (const [where, why] of Object.entries(UNDRAWN)) {
+      expect(all.get(where), `${where} is not a worked example or a problem solved together`).toBeDefined();
+      expect(all.get(where), `${where} has a drawing now: take it off the list`).toBe(false);
+      expect(why.trim().length, `${where} needs its reason`).toBeGreaterThan(20);
+    }
   });
 });
 

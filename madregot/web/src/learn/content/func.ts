@@ -255,9 +255,12 @@ const gymStep = {
   why: 'פונקציה צריכה ערך אחד לכל $x$, לא ערכים שונים. קבוע הוא פונקציה, והגרף שלו קו אופקי.',
   wrongWhy: { 1: 'גם בלי $x$ בכלל, לכל מספר אימונים יש מחיר אחד: $y = 150$. זו פונקציה קבועה.' },
 };
+/** A function machine: what goes in, its rule, what comes out ('?' where the problem asks). */
+const mach = (inX: number | string, rule: string, outY: number | string): FigSpec => ({ type: 'machine', inX, rule, outY });
+const FAHR = mach(25, '1.8C + 32', '?');
 /** Multiply before adding (the order-ops remedy, example 1 as a question). */
 const orderStep = {
-  kind: 'predict' as const, text: 'לפי $F = 1.8C + 32$, כמה מעלות פרנהייט הן $25$ מעלות צלזיוס?', fig: { type: 'machine', inX: 25, rule: '1.8C + 32', outY: '?' } as FigSpec,
+  kind: 'predict' as const, text: 'לפי $F = 1.8C + 32$, כמה מעלות פרנהייט הן $25$ מעלות צלזיוס?', fig: FAHR,
   choices: ['$77$', '$102.6$', '$45$'], answer: 0,
   why: 'קודם כופלים: $1.8 \\cdot 25 = 45$, ואז מוסיפים: $45 + 32 = 77$.',
   wrongWhy: { 1: '$102.6$ יוצא כשמחברים קודם: $1.8 \\cdot (25 + 32)$. בנוסחה כופלים לפני שמחברים.', 2: '$45$ הוא רק $1.8 \\cdot 25$: עוד צריך להוסיף $32$.' },
@@ -306,12 +309,12 @@ const stair2: StairContent = {
     gymStep,
   ],
   examples: [
-    { problem: 'בארצות הברית מודדים טמפרטורה במעלות פרנהייט: $F = 1.8C + 32$. כמה מעלות פרנהייט הן $25^\\circ$ צלזיוס?', answer: 77, check: '1.8*25+32',
+    { problem: 'בארצות הברית מודדים טמפרטורה במעלות פרנהייט: $F = 1.8C + 32$. כמה מעלות פרנהייט הן $25^\\circ$ צלזיוס?', answer: 77, check: '1.8*25+32', fig: FAHR,
       steps: [
         { action: 'קודם כופלים.', why: 'בנוסחה כופלים לפני שמחברים: $1.8$ כפול מספר המעלות בצלזיוס.', result: '1.8 \\cdot 25 = 45', calc: { expr: '1.8*25', value: 45 } },
         { action: 'אחר כך מוסיפים $32$.', why: 'את $32$ מוסיפים פעם אחת, אחרי הכפל.', result: '45 + 32 = 77', value: '45+32' },
       ] },
-    { problem: 'מד חום מראה $50$ מעלות פרנהייט. כמה זה בצלזיוס?', answer: 10, check: '(50-32)/1.8',
+    { problem: 'מד חום מראה $50$ מעלות פרנהייט. כמה זה בצלזיוס?', answer: 10, check: '(50-32)/1.8', fig: mach('?', '1.8C + 32', 50),
       steps: [
         { action: 'מחפשים את $C$ שנותן $F = 50$: מבטלים קודם את ההוספה.', why: 'ב־$F = 1.8C + 32$ את $32$ מוסיפים אחרון, ולכן מורידים אותו ראשון.', result: '50 - 32 = 18', calc: { expr: '50-32', value: 18 } },
         { action: 'ואז את הכפל.', why: 'נשאר $1.8C = 18$, ולכן מחלקים ב־$1.8$.', result: '18 : 1.8 = 10', value: '18/1.8' },
@@ -323,7 +326,7 @@ const stair2: StairContent = {
       ] },
   ],
   together: [
-    { problem: 'מונית: $12$ ש״ח בתחילת הנסיעה ועוד $4$ ש״ח לכל ק״מ. כמה עולה נסיעה של $8$ ק״מ?',
+    { problem: 'מונית: $12$ ש״ח בתחילת הנסיעה ועוד $4$ ש״ח לכל ק״מ. כמה עולה נסיעה של $8$ ק״מ?', fig: mach(8, '12 + 4x', '?'),
       steps: [
         { prompt: 'איזה ביטוי מתאר את המחיר?', choices: [
           { text: '$y = 4x + 12$', ok: true, feedback: 'נכון: $4$ ש״ח על כל ק״מ, ו־$12$ פעם אחת.' },
@@ -332,7 +335,7 @@ const stair2: StairContent = {
         ], hints: ['מה משלמים על כל ק״מ, ומה משלמים פעם אחת?', 'על כל ק״מ $4$ ש״ח, כלומר $4x$, ועוד $12$ פעם אחת.'], done: 'המחיר: $y = 4x + 12$.' },
       ],
       final: { prompt: 'כמה עולה נסיעה של $8$ ק״מ?', answer: 44, check: '4*8+12', hints: ['הציבו $x = 8$ ב־$y = 4x + 12$.', '$4 \\cdot 8 = 32$, ועוד $12$ פעם אחת.'] } },
-    { problem: 'באותה מונית שילמו $60$ ש״ח. כמה ק״מ נסעו?',
+    { problem: 'באותה מונית שילמו $60$ ש״ח. כמה ק״מ נסעו?', fig: mach('?', '12 + 4x', 60),
       steps: [
         { prompt: 'מה פותרים?', choices: [
           { text: '$4x + 12 = 60$', ok: true, feedback: 'נכון: $60$ הוא המחיר, $y$, ומחפשים את $x$ שנותן אותו.' },
@@ -547,6 +550,8 @@ const MIN6: GraphAxis = { max: 6, step: 1, label: 'זמן', unit: 'דקות' };
 /** 8° to 58° in 5 minutes: a line every 2°, a number every 10° (so both readings sit on grid lines, and 0 is drawn). */
 const DEG60: GraphAxis = { max: 60, step: 2, every: 5, label: 'טמפרטורה', unit: 'מעלות' };
 const heat = (extra: Record<string, unknown> = {}) => sgraph(MIN6, DEG60, [[0, 8], [5, 58]], extra);
+/** The pool of stair 4's problems solved together: 40 m³ at 8:00 and 130 at 11:00, the two readings as points. */
+const POOL: FigSpec = { type: 'sgraph', x: { min: 8, max: 13, step: 1, label: 'שעה' }, y: { max: 200, step: 10, every: 5, label: 'מים', unit: 'מ״ק' }, series: [{ pts: [[8, 40], [11, 130]] }] };
 /** Water poured into a vase that narrows upward, the same amount each second: its height, h = t² / 8 (a curve). */
 const VASE: Pt[] = [[0, 0], [4, 2], [8, 8], [12, 18]];
 const SEC12: GraphAxis = { max: 12, step: 2, label: 'זמן', unit: 'שניות' };
@@ -643,6 +648,7 @@ const stair4: StairContent = {
         { action: 'מתחילים מ־$8$ ומוסיפים $3$ דקות של $10$.', why: 'ההתחלה היא $8^\\circ$, לא $0$: מוסיפים לה את מה שנוסף ב־$3$ דקות.', result: '8 + 3 \\cdot 10 = 38', value: '8 + 3*10' },
       ] },
     { problem: 'נר בגובה $24$ ס״מ נשרף בקצב אחיד. אחרי $3$ שעות גובהו $15$ ס״מ. כעבור כמה שעות מהדלקתו ייגמר?', answer: 8, check: '24/((24-15)/3)',
+      fig: sgraph({ max: 10, step: 1, label: 'זמן', unit: 'שעות' }, { max: 24, step: 3, label: 'גובה', unit: 'ס״מ' }, [[0, 24], [3, 15]]),
       steps: [
         { action: 'כמה נשרף.', why: 'בשלוש שעות הנר התקצר מ־$24$ ל־$15$ ס״מ.', result: '24 - 15 = 9', calc: { expr: '24-15', value: 9 } },
         { action: 'בכל שעה.', why: 'הקצב אחיד: $9$ ס״מ ב־$3$ שעות.', result: '9 : 3 = 3', calc: { expr: '9/3', value: 3 } },
@@ -650,7 +656,7 @@ const stair4: StairContent = {
       ] },
   ],
   together: [
-    { problem: 'בריכה מתמלאת בקצב אחיד: בשעה $8{:}00$ היו בה $40$ מ״ק, ובשעה $11{:}00$ היו $130$ מ״ק. כמה מ״ק נכנסו בכל שעה?',
+    { problem: 'בריכה מתמלאת בקצב אחיד: בשעה $8{:}00$ היו בה $40$ מ״ק, ובשעה $11{:}00$ היו $130$ מ״ק. כמה מ״ק נכנסו בכל שעה?', fig: POOL,
       steps: [
         { prompt: 'מה השתנה?', choices: [
           { text: '$130 - 40 = 90$ מ״ק בשלוש שעות', ok: true, feedback: 'נכון: מ־$40$ ל־$130$, בשלוש שעות.' },
@@ -659,7 +665,7 @@ const stair4: StairContent = {
         ], hints: ['כמה היו בשמונה, וכמה באחת־עשרה?', 'השינוי הוא ההפרש: $130 - 40$, ומשמונה עד אחת־עשרה עברו שלוש שעות.'], done: 'נכנסו $90$ מ״ק בשלוש שעות.' },
       ],
       final: { prompt: 'כמה מ״ק בכל שעה?', answer: 30, check: '(130-40)/3', hints: ['מחלקים את השינוי במספר השעות.', '$90$ מ״ק בשלוש שעות: $90 : 3$.'] } },
-    { problem: 'כמה מ״ק יהיו בבריכה בשעה $13{:}00$?',
+    { problem: 'כמה מ״ק יהיו בבריכה בשעה $13{:}00$?', fig: POOL,
       steps: [
         { prompt: 'מאיפה ממשיכים?', choices: [
           { text: 'מ־$130$ מ״ק בשעה $11{:}00$, ועוד שעתיים של $30$', ok: true, feedback: 'נכון: בשעה $11{:}00$ היו $130$ מ״ק, ובכל שעה נכנסים עוד $30$.' },

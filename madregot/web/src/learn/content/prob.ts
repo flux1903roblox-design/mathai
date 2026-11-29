@@ -23,6 +23,8 @@ const table = (head: string[], rows: (string | number)[][]): FigSpec => ({ type:
 const pie = (cats: string[], values: number[], extra: { hide?: number; tones?: number[]; pct?: boolean } = {}): FigSpec => ({ type: 'chart', mode: 'pie', cats, values, ...extra } satisfies DataFig);
 const bar = (cats: string[], values: number[], extra: { step?: number; max?: number; every?: number; unit?: string; labels?: boolean } = {}): FigSpec => ({ type: 'chart', mode: 'bar', cats, values, ...extra } satisfies DataFig);
 const fbar = (den: number, shaded: number): FigSpec => ({ type: 'fbar', den, shaded } satisfies FractionFig);
+/** The outcomes 1 to n in a row (cards, a wheel's numbers), the event's ones marked. */
+const row = (n: number, marked: number[], label: string): FigSpec => ({ type: 'outcomes', cols: Array.from({ length: n }, (_, i) => String(i + 1)), marked: marked.map((v) => [0, v - 1] as [number, number]), label } satisfies DataFig);
 /** One die's faces in a row, the given faces marked. */
 const dieRow = (marked: number[] = []): FigSpec => G.dieRow(marked) as FigSpec;
 /** The 36 cells of two dice (each the sum), the given [first, second] cells marked. */
@@ -112,25 +114,25 @@ const stair1: StairContent = {
       fig: { type: 'numline', from: 0, to: 1, step: 0.5, marks: [{ x: 0, label: 'אף פעם' }, { x: 0.5, label: 'סיכוי שווה' }, { x: 1, label: 'תמיד' }] } satisfies FractionFig },
   ],
   examples: [
-    { problem: 'כרטיסים ממוספרים $1$ עד $20$. מה ההסתברות להוציא כפולה של $3$?', answer: 0.3, check: '6/20',
+    { problem: 'כרטיסים ממוספרים $1$ עד $20$. מה ההסתברות להוציא כפולה של $3$?', answer: 0.3, check: '6/20', fig: fbar(20, 6),
       steps: [
         { action: 'כל התוצאות: $20$.', why: 'עשרים כרטיסים זהים: כולם שווי סיכוי.', result: '20' },
         { action: 'כפולות של $3$: $3, 6, 9, 12, 15, 18$.', why: 'סופרים את המתאימות.', result: '6', calc: { expr: '6', value: 6 } },
         { action: 'מתאימות חלקי כולן.', why: 'כל התוצאות שוות סיכוי.', result: '\\frac{6}{20} = 0.3', value: '6/20' },
       ] },
-    { problem: 'גלגל של $8$ גזרות שוות, ממוספרות $1$ עד $8$. מה ההסתברות למספר גדול מ־$5$?', answer: 0.375, check: '3/8',
+    { problem: 'גלגל של $8$ גזרות שוות, ממוספרות $1$ עד $8$. מה ההסתברות למספר גדול מ־$5$?', answer: 0.375, check: '3/8', fig: row(8, [6, 7, 8], 'של הגלגל'),
       steps: [
         { action: 'גדולים מ־$5$: $6, 7, 8$.', why: '$5$ עצמו לא גדול מ־$5$.', result: '3', calc: { expr: '8 - 5', value: 3 } },
         { action: 'שלוש מתוך שמונה.', why: 'שמונה גזרות שוות.', result: '\\frac{3}{8} = 0.375', value: '3/8' },
       ] },
-    { problem: 'סביבון הוגן: נ, ג, ה, פ. מה ההסתברות ל־ג או ל־ה?', answer: 0.5, check: '2/4',
+    { problem: 'סביבון הוגן: נ, ג, ה, פ. מה ההסתברות ל־ג או ל־ה?', answer: 0.5, check: '2/4', fig: { type: 'outcomes', cols: ['נ', 'ג', 'ה', 'פ'], marked: [[0, 1], [0, 2]], label: 'של סביבון' },
       steps: [
         { action: 'ארבע אותיות שוות סיכוי.', why: 'הסביבון הוגן.', result: '4' },
         { action: 'מתאימות שתיים: ג ו־ה.', why: '"ג או ה": כל אחת מהן מתאימה.', result: '\\frac{2}{4} = 0.5', value: '2/4' },
       ] },
   ],
   together: [
-    { problem: 'כרטיסים $1$ עד $10$. מה ההסתברות למספר גדול מ־$7$?',
+    { problem: 'כרטיסים $1$ עד $10$. מה ההסתברות למספר גדול מ־$7$?', fig: row(10, [], 'של עשרה כרטיסים'),
       steps: [
         { prompt: 'אילו מספרים מתאימים?', choices: [
           { text: '$8, 9, 10$', ok: true, feedback: 'נכון: שלושה מספרים.' },
@@ -250,21 +252,21 @@ const stair2: StairContent = {
     AT_LEAST_2,
   ],
   examples: [
-    { problem: 'במגירה $28$ עטים. ההסתברות לעט כחול $\\frac{2}{7}$, ויש פי $2$ עטים ורודים מכחולים. מה ההסתברות לעט שאינו כחול ואינו ורוד?', answer: 1 / 7, check: '4/28',
+    { problem: 'במגירה $28$ עטים. ההסתברות לעט כחול $\\frac{2}{7}$, ויש פי $2$ עטים ורודים מכחולים. מה ההסתברות לעט שאינו כחול ואינו ורוד?', answer: 1 / 7, check: '4/28', fig: fbar(7, 2),
       steps: [
         { action: 'כחולים.', why: '$\\frac{2}{7}$ מ־$28$ עטים.', result: '28 \\cdot \\frac{2}{7} = 8', calc: { expr: '28*2/7', value: 8 } },
         { action: 'ורודים.', why: 'פי $2$ מהכחולים.', result: '2 \\cdot 8 = 16', calc: { expr: '2*8', value: 16 } },
         { action: 'האחרים.', why: 'מה שנשאר מ־$28$.', result: '28 - 8 - 16 = 4', calc: { expr: '28 - 24', value: 4 } },
         { action: 'האחרים חלקי כל העטים.', why: 'כל עט שווה סיכוי.', result: '\\frac{4}{28} = \\frac{1}{7}', value: '4/28' },
       ] },
-    { problem: '$30\\%$ סיכוי לגשם. מה הסיכוי שלא ירד גשם?', answer: 70, check: '100 - 30',
+    { problem: '$30\\%$ סיכוי לגשם. מה הסיכוי שלא ירד גשם?', answer: 70, check: '100 - 30', fig: pie(['גשם', 'בלי גשם'], [30, 70], { hide: 1, tones: [0, 4], pct: true }),
       steps: [
         { action: 'באחוזים, הכול הוא $100\\%$.', why: 'גשם ובלי גשם יחד הם כל מה שיכול לקרות.', result: '100\\%' },
         { action: 'מה שנשאר.', why: 'המשלים של "גשם".', result: '100 - 30 = 70', value: '100 - 30' },
       ] },
   ],
   together: [
-    { problem: 'בשקית כדורים אדומים, כחולים וצהובים. ההסתברות להוציא אדום היא $0.35$, וכחול $0.4$. מה ההסתברות לא להוציא כחול?',
+    { problem: 'בשקית כדורים אדומים, כחולים וצהובים. ההסתברות להוציא אדום היא $0.35$, וכחול $0.4$. מה ההסתברות לא להוציא כחול?', fig: table(['צבע', 'הסתברות'], [['אדום', '0.35'], ['כחול', '0.4'], ['צהוב', '?']]),
       steps: [
         { prompt: 'מה המשלים של "כחול"?', choices: [
           { text: 'אדום או צהוב', ok: true, feedback: 'נכון: כל מה שאינו כחול.' },
@@ -273,7 +275,7 @@ const stair2: StairContent = {
         ], hints: ['אילו צבעים אינם כחולים?', 'גם הצהוב, שהסיכוי שלו לא כתוב.'], done: 'המשלים של "כחול" הוא "אדום או צהוב".' },
       ],
       final: { prompt: 'מה ההסתברות לא להוציא כחול?', answer: 0.6, check: '1 - 0.4', precise: true, hints: ['$1$ פחות ההסתברות לכחול.', '$1 - 0.4$.'] } },
-    { problem: 'ההסתברות לנצח במשחק $\\frac{3}{8}$. מה ההסתברות לא לנצח?',
+    { problem: 'ההסתברות לנצח במשחק $\\frac{3}{8}$. מה ההסתברות לא לנצח?', fig: fbar(8, 3),
       steps: [
         { prompt: 'ההסתברויות יחד הן:', choices: [
           { text: '$1$', ok: true, feedback: 'נכון: לנצח ולא לנצח הם כל מה שיכול לקרות.' },
