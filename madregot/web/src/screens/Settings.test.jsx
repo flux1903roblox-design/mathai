@@ -5,7 +5,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
-import Settings from './Settings.jsx';
+import Settings, { healthText } from './Settings.jsx';
 import { useApp } from '@/lib/store.js';
 
 vi.mock('react', async (load) => {
@@ -75,5 +75,15 @@ describe('Settings for a student', () => {
     expect(out).toContain('aria-expanded="true" aria-controls="adults-body"');
     expect(out).toMatch(/<div id="adults-body" class="set-adults-body">/);
     expect(out).toContain('id="save-title"');
+  });
+});
+
+describe('"is the tutor there?" says why it is not (worker /api/health)', () => {
+  it('ready, not connected, and "soon" while its evaluation has not passed (worker/src/tutorGate.js)', () => {
+    expect(healthText({ ai: true, model: 'claude-sonnet-5-5' }, true)).toBe('העוזר מחובר ומוכן. מודל: claude-sonnet-5-5');
+    expect(healthText({ ai: true, model: 'claude-sonnet-5-5' })).toBe('העוזר מחובר ומוכן.');
+    expect(healthText({ ai: false, tutorEval: true })).toBe('השרת עונה, אבל העוזר עוד לא חובר אליו.');
+    expect(healthText({ ai: false })).toBe('השרת עונה, אבל העוזר עוד לא חובר אליו.', 'an older server: as before');
+    expect(healthText({ ai: false, tutorEval: false })).toBe('העוזר החכם יגיע בקרוב.');
   });
 });

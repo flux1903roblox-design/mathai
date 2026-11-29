@@ -29,6 +29,11 @@ FREE_MODEL = "claude-haiku-5-5"
 # model solves each new story blind (it never sees the app's numbers or answers) before code decides what is shown.
 # BLIND_MODEL is that second model; empty = FREE_MODEL (effort high, 6000 tokens).
 BLIND_MODEL = ""
+# The tutor's evaluation gate (src/tutorGate.js, eval/README.md): the tutor answers only while this is the hash of its
+# prompt, which a passing `npm run eval:tutor -- --yes` prints. Empty, or the hash of an older prompt: every student and
+# parent sees "העוזר החכם יגיע בקרוב" and nothing is sent to Claude. THE OWNER'S ONE ACTION after a passing run:
+# npm run owner -- set --production TUTOR_EVAL_PASS=<the hash>, commit, deploy. Any change to the prompt closes it again.
+TUTOR_EVAL_PASS = ""
 # With the switch off: AI actions a day per class student, per teacher, and per network for students without a class
 # (a device a parent approved, with no class, has its own SOLO_DAILY_LIMIT).
 AI_DAILY_LIMIT = "40"
@@ -368,6 +373,8 @@ EMAIL_FROM = ""
 CLAUDE_MODEL = "claude-sonnet-5-5"
 FREE_MODEL = "claude-haiku-5-5"
 BLIND_MODEL = ""
+# no AI key on staging; were one set, the tutor stays "בקרוב" here until this names the prompt too
+TUTOR_EVAL_PASS = ""
 FREE_DAILY_BUDGET_USD = "5"
 TRIAL_DAILY_BUDGET_USD = "10"
 FAMILY_MONTHLY_BUDGET_USD = "4"

@@ -6,13 +6,16 @@
 // A last step with π (stage 2, MEASURE-1.4) is graded as practice grades it: with `after: '\pi'` the number before π is
 // typed and the whole value (706.5 for 225π) gets the note and keeps the step open; with `pk` the 3.14 value and the
 // calculator's are both right.
+// The drawing (and the problem's line) stays pinned under the header while the moves are picked (council round 4, fix 3:
+// lazy/shared.css .lm-pin), and lets go for the typed last step, whose keypad needs the room; what the solved moves gave
+// is listed under it.
 import { useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import { m } from 'motion/react';
 import { ArrowLeft, Check, Info, Lightbulb, X } from 'lucide-react';
 import { Tex, MathText, mathPlain, FitDisplay } from '@/components/MathText.jsx';
 import { Button, Keypad, typeInto } from '@/components/ui.jsx';
-import { Prompt, ResultWhy } from './StepPlayer.jsx';
+import { Prompt, ResultWhy, revealStep } from './StepPlayer.jsx';
 import { Segments } from '@/components/ds.jsx';
 import { readNumCandidates, numRight, T, plainNum, exactTex, piNear } from '@/content/util.js';
 import { enter, entrance } from '@/lib/motion.js';
@@ -101,7 +104,9 @@ export default function Together({ problem, n, of, onDone, onAttempt, decimal = 
   const [piVal, setPiVal] = useState(null); // the whole value typed into a □π step (the note shows, no miss counted)
   const [missIds, setMissIds] = useState([]); // the misconceptions that wrong answer fits
   const ref = useRef(null);
-  useEffect(() => { setHint(0); setSel(null); ref.current?.focus({ preventScroll: true }); }, [k]);
+  const rootRef = useRef(null);
+  // the next move comes in under the pinned drawing, above the bottom bar
+  useEffect(() => { setHint(0); setSel(null); ref.current?.focus({ preventScroll: true }); if (k) revealStep(rootRef.current, ref.current); }, [k]);
   const onFinal = k >= problem.steps.length;
   const step = problem.steps[k];
   // test hook: the move being asked for now
@@ -159,22 +164,24 @@ export default function Together({ problem, n, of, onDone, onAttempt, decimal = 
   const canCheck = onFinal ? readNumCandidates(typed).length > 0 && typed !== wrongVal && typed !== piVal : sel != null;
   const moves = problem.steps.length + 1;
   const fig = figAt(problem, k);
+  const figFrom = problem.steps.slice(0, k).reduce((cur, st, i) => (st.fig ? i : cur), -1); // whose drawing it is
   const bar = <Segments steps={moves} done={solved ? moves : k + (stepOk ? 1 : 0)} current={k} size="thin" label={`פותרים יחד ${n} מתוך ${of}`} valueText={`צעד ${Math.min(k + 1, moves)} מתוך ${moves}`} />;
   return (
-    <div className="together lm">
+    <div className={clsx('together lm', onFinal && 'is-final')} ref={rootRef}>
       {renderHead ? renderHead(bar) : <div className="lm-progress">{bar}</div>}
       <section className="lm-card" data-region="content">
       <Prompt tag={`פותרים יחד ${n} מתוך ${of}`}><p><MathText text={problem.problem} /></p></Prompt>
-      {(problem.display || fig || built.length > 0) && (
-        <div className="lm-canvas big" data-region="visual">
+      {(problem.display || fig) && (
+        <div className="lm-canvas big lm-pin" data-region="visual">
           {problem.display && <FitDisplay className="lm-expr" tex={problem.display} />}
-          {fig && <div className="lm-fig"><Figure fig={fig} /></div>}
-          {built.length > 0 && (
-            <ol className="tg-built" aria-label="מה עשינו עד עכשיו">
-              {built.map((b, i) => <li key={i}><Check size={16} aria-hidden="true" /> <MathText text={b} /></li>)}
-            </ol>
-          )}
+          {/* a solved move's own drawing settles in gently (a fade alone under reduced motion) */}
+          {fig && <m.div key={figFrom} className="lm-fig" initial={figFrom >= 0 ? entrance({ opacity: 0.3 }) : false} animate={{ opacity: 1 }} transition={enter(0.3)}><Figure fig={fig} /></m.div>}
         </div>
+      )}
+      {built.length > 0 && (
+        <ol className="tg-built" aria-label="מה עשינו עד עכשיו">
+          {built.map((b, i) => <li key={i}><Check size={16} aria-hidden="true" /> <MathText text={b} /></li>)}
+        </ol>
       )}
       <m.section key={k} ref={ref} tabIndex={-1} className="tg-step lm-response" data-region="answers" initial={entrance({ opacity: 0, y: 10 })} animate={{ opacity: 1, y: 0 }} transition={enter(0.22)} aria-label={onFinal ? 'הצעד האחרון' : `צעד ${k + 1}`}>
         {!onFinal ? (

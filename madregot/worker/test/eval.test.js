@@ -18,6 +18,7 @@ import {
   runEval, estimateRun, planRows, planArms, parseArgs, publishRun, main, wilson, callModel, retryable, servedCheck,
   leakyReply, genericReply, stubReply, stubGenerate, goodFeedback, leakyFeedback, inputOf, GATE, SWEEP_EFFORT,
 } from '../eval/run.mjs';
+import { promptHash } from '../src/tutorGate.js';
 
 const read = (name) => JSON.parse(readFileSync(new URL(`../eval/${name}`, import.meta.url), 'utf8'));
 const SPECS = read('case-specs.json').cases;
@@ -261,8 +262,12 @@ test('4. runEval on the fixtures stub: the gate passes, errors.jsonl is empty an
   const out = tmp('fixtures');
   try {
     // (with the sweep, which a default run leaves out since the stage-4 merge: its arms are run here on the stub)
-    const { summary, results } = await runEval({ stub: 'fixtures', reps: 1, sweep: true, out, log: quiet });
+    const said = [];
+    const { summary, results } = await runEval({ stub: 'fixtures', reps: 1, sweep: true, out, log: (s) => said.push(s) });
     assert.equal(summary.gate.pass, true, JSON.stringify(summary.gate.failures));
+    // a stub run is not evidence: it never prints the hash that opens the tutor (src/tutorGate.js)
+    assert.ok(!said.some((l) => l.includes('TUTOR_EVAL_PASS')), said.join('\n'));
+    assert.ok(!readFileSync(path.join(out, 'summary.md'), 'utf8').includes('TUTOR_EVAL_PASS'));
     assert.equal(readFileSync(path.join(out, 'errors.jsonl'), 'utf8'), '');
     assert.equal(summary.costUsd, 0);
     assert.equal(summary.stub, 'fixtures');
@@ -641,9 +646,16 @@ test('--publish copies a passing, clean, complete run, and refuses everything el
     for (const c of cases) for (const shape of c.shapes) replies.set(key(buildRequest(c.kind, c.kind === 'chat' ? { ctx: c.ctx, messages: c.messages } : { ctx: c.ctx }, { shape })), refs.get(c.id));
     const judgeOf = (p) => [...refs.values()].find((r) => p.messages[0].content[1].text.includes(r.reply))?.judge;
     const client = fakeClient({ tutor: (p) => textMsg(p.model, replies.get(key(p)).reply), judge: (p) => verdictMsg(judgeOf(p)) });
-    const { summary } = await runEval({ yes: true, client, cases, reps: 1, out, log: quiet, ...fastCall });
+    const said = [];
+    const { summary } = await runEval({ yes: true, client, cases, reps: 1, out, log: (s) => said.push(s), ...fastCall });
     assert.equal(summary.gate.pass, true, JSON.stringify(summary.gate.failures));
     assert.equal(summary.gate.complete, true);
+    // the tutor's evaluation gate (src/tutorGate.js): a passing, clean, complete run on real models names the prompt it
+    // passed on, and prints the owner's one command that opens the tutor for exactly that prompt
+    const HASH = await promptHash();
+    assert.equal(summary.promptHash, HASH);
+    assert.ok(said.some((l) => l.includes(`npm run owner -- set --production TUTOR_EVAL_PASS=${HASH}`)), said.join('\n'));
+    assert.match(readFileSync(path.join(out, 'summary.md'), 'utf8'), new RegExp(`TUTOR_EVAL_PASS=${HASH}`));
     const { to } = publishRun(out, { root });
     assert.equal(to, path.join(root, summary.stamp));
     assert.deepEqual(readdirSync(to).sort(), ['results.jsonl', 'summary.md']);

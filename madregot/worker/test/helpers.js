@@ -5,7 +5,9 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { hmacHex } from '../src/util.js';
+import { stableSystem } from '../../shared/pedagogy.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const schemaSql = () => readFileSync(path.join(here, '..', 'schema.sql'), 'utf8');
@@ -70,6 +72,8 @@ export function makeEnv(over = {}) {
   return {
     DB: memoryD1(),
     ANTHROPIC_API_KEY: 'test-key',
+    // the tutor's evaluation passed on this prompt (src/tutorGate.js): tutor-gate.test.js closes it
+    TUTOR_EVAL_PASS: createHash('sha256').update(stableSystem()).digest('hex'),
     AI_PAYWALL: 'on',
     CLAUDE_MODEL: 'claude-sonnet-5-5',
     FREE_MODEL: 'claude-haiku-5-5',

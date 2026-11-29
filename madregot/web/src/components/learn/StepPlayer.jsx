@@ -23,6 +23,21 @@ import { qaOn } from '@/lib/qa.js';
 import { enter, swap, entrance } from '@/lib/motion.js';
 import { play, haptic } from '@/lib/sound.js';
 
+/**
+ * A step that came in, in stage B or C, is scrolled to sit under the pinned drawing (or the header) and above the bottom
+ * bar (council round 4, fix 3): its scroll margins are their edges, and `nearest` shows the whole step, or its start
+ * when it is taller than the room between them.
+ */
+export function revealStep(root, el) {
+  if (!root || !el || !el.scrollIntoView) return;
+  const h = (sel) => { const x = root.querySelector(sel); return x ? x.offsetHeight : 0; };
+  const pin = root.querySelector('.lm-pin'); const s = pin && getComputedStyle(pin);
+  const top = s && s.position === 'sticky' ? parseFloat(s.top) + pin.offsetHeight : h('.bl-head');
+  el.style.scrollMargin = `${top + 8}px 0 ${h('.lm-actions') + 12}px`;
+  const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({ block: 'nearest', behavior: still ? 'auto' : 'smooth' });
+}
+
 /** The text of a step: plain, first on the screen (מדי speaks in the result sheet, not beside every text). */
 export function Prompt({ children, tag }) {
   return (

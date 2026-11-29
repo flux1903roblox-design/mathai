@@ -4,6 +4,7 @@
 //   readiness(cfg) → { ok, items: [{ id, area, ok, required, label, need, how }] }
 //   cfg = { vars: {…the [vars] of wrangler.toml}, databaseId, secrets: Set<name> | name[], migrationsApplied: string[],
 //           migrationsInRepo: string[], ratelimits: string[] (binding names), health: {…GET /api/health} | null,
+//           promptHash: sha256 of the tutor's stable prompt in this checkout (src/tutorGate.js, for TUTOR_EVAL_PASS),
 //           local: true for the local Worker (its commands), configError: the first line of wrangler's own error when it
 //           could not read wrangler.toml (scripts/wranglerConfig.mjs) }
 // A wrangler.toml that wrangler cannot read is the one failing item: deploy, the secrets list and the migrations all read
@@ -87,6 +88,16 @@ export function readiness(cfg = {}) {
   secret('login', 'AUTH_SECRET', 'מפתח לקודי הכניסה', random('AUTH_SECRET'));
   secret('login', 'IP_HASH_SECRET', 'מונים בלי כתובות רשת', random('IP_HASH_SECRET'));
   secret('ai', 'ANTHROPIC_API_KEY', 'העוזר החכם');
+  // the tutor's evaluation gate (src/tutorGate.js): with a key, the tutor still says "בקרוב" until TUTOR_EVAL_PASS is
+  // the hash of the prompt this checkout sends (cfg.promptHash). Set as a secret, its value is not read: the live server
+  // says whether it matches (health.tutorEval). A reminder: the rest of the app goes live without the tutor.
+  if (has('ANTHROPIC_API_KEY')) {
+    const pass = String(vars.TUTOR_EVAL_PASS ?? '').trim().toLowerCase();
+    const okEval = pass ? !!cfg.promptHash && pass === cfg.promptHash : has('TUTOR_EVAL_PASS') && cfg.health?.tutorEval === true;
+    add('ai:eval', 'ai', okEval, 'TUTOR_EVAL_PASS',
+      'העוזר החכם סגור ומציג "בקרוב" עד שהערכת העוזר עוברת על ההנחיות שלו כמו שהן עכשיו (TUTOR_EVAL_PASS לא תואם)',
+      'ANTHROPIC_API_KEY=<מפתח ההערכה> npm run eval:tutor -- --yes, ואם השורה הראשונה GATE: PASS: npm run owner -- set --production TUTOR_EVAL_PASS=<ה־hash שההרצה מדפיסה>, commit ופרסום (worker/eval/README.md)', false);
+  }
   // the open tier's dollar breaker (COUNCIL2-19): with the paywall off it is the only dollar ceiling in the Worker, so it
   // must be a positive amount (empty uses the 25 USD default); the Anthropic workspace's spend limit stays the backstop
   if (on(vars.AI_PAYWALL) !== 'on') {

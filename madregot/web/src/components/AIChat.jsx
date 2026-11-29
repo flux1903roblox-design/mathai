@@ -13,7 +13,7 @@ import Mascot from './Mascot.jsx';
 import SupportCard from './SupportCard.jsx';
 import { HelpLine, SupportLink } from './SupportSheet.jsx';
 import ReportAnswer from './ReportAnswer.jsx';
-import { CLASS_OFF_LINE, waitingLine } from './limitCopy.js';
+import { CLASS_OFF_LINE, SOON_LINE, waitingLine } from './limitCopy.js';
 import { useApp } from '@/lib/store.js';
 import { piiLine } from '@/content/support.js';
 import '@/styles/lazy/aiChat.css'; // this screen's own rules, loaded with it (STUDENT-15)
@@ -64,7 +64,7 @@ export default function AIChat({ context, intro, introTitle, restLine, restCard 
   // the tutor does not answer here now: today's questions are used, it rests, the class has it off (TRUST-11), or a
   // parent has not approved it on this device yet (TRUST-9); the input stays usable in every case, so a message that
   // reads as distress still shows the card and still goes (the server answers it with the fixed reply)
-  const resting = ['used', 'paused', 'resting', 'class_off', 'parent_ok_needed'].includes(access.state);
+  const resting = ['used', 'paused', 'resting', 'class_off', 'parent_ok_needed', 'soon'].includes(access.state);
   const classOff = access.state === 'class_off';
   const parentOk = access.state === 'parent_ok_needed';
   const [own, setOwn] = useState([]);
@@ -242,7 +242,7 @@ export default function AIChat({ context, intro, introTitle, restLine, restCard 
         {showRest && (
           <section className="chat-rest" role="status" aria-label="העוזר החכם">
             {restLine !== null && (
-              <p>{restLine ?? (classOff ? `${CLASS_OFF_LINE} מדי, השיעורים והתרגול פתוחים כמו תמיד.` : parentOk ? `${waitingLine(role)} ${role === 'teacher' ? 'הלוח והשיעורים פתוחים כמו תמיד.' : 'מדי, השיעורים והתרגול פתוחים כמו תמיד.'}` : access.state === 'used' ? 'להיום סיימנו עם העוזר החכם. מחר הוא כאן שוב.' : 'העוזר החכם נח היום. מחר הוא חוזר.')}</p>
+              <p>{restLine ?? (classOff ? `${CLASS_OFF_LINE} מדי, השיעורים והתרגול פתוחים כמו תמיד.` : access.state === 'soon' ? `${SOON_LINE} מדי, השיעורים והתרגול פתוחים כמו תמיד.` : parentOk ? `${waitingLine(role)} ${role === 'teacher' ? 'הלוח והשיעורים פתוחים כמו תמיד.' : 'מדי, השיעורים והתרגול פתוחים כמו תמיד.'}` : access.state === 'used' ? 'להיום סיימנו עם העוזר החכם. מחר הוא כאן שוב.' : 'העוזר החכם נח היום. מחר הוא חוזר.')}</p>
             )}
             <div className="chat-rest-actions">
               {parentOk && role === 'teacher' ? (
@@ -280,7 +280,7 @@ export default function AIChat({ context, intro, introTitle, restLine, restCard 
           <label htmlFor="chat-draft" className="visually-hidden">ההודעה שלכם</label>
           {/* never disabled: a child whose questions are used up can still write, and a message that reads as
               distress always gets the card */}
-          <textarea id="chat-draft" rows={1} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={classOff ? 'העוזר החכם כבוי בכיתה הזו' : parentOk && restCard ? (role === 'teacher' ? 'נפתח אחרי כניסה עם מייל' : 'מחכים לאישור של הורה') : resting && restCard ? 'העוזר החכם חוזר מחר' : 'כתבו שאלה…'} maxLength={1000}
+          <textarea id="chat-draft" rows={1} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={classOff ? 'העוזר החכם כבוי בכיתה הזו' : access.state === 'soon' ? SOON_LINE : parentOk && restCard ? (role === 'teacher' ? 'נפתח אחרי כניסה עם מייל' : 'מחכים לאישור של הורה') : resting && restCard ? 'העוזר החכם חוזר מחר' : 'כתבו שאלה…'} maxLength={1000}
             onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }} />
           <button type="submit" className="icon-btn send" disabled={!draft.trim() || (pending && !detectDistress(draft).flag)} aria-label="שליחה"><Send size={20} aria-hidden="true" /></button>
         </form>

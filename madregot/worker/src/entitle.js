@@ -49,6 +49,7 @@ import { recordSafety, eventNet } from './safety.js';
 import { accountFrom } from './account.js';
 import { summaryState } from './report.js';
 import { isObj } from '../../shared/obj.js';
+import { tutorOpen } from './tutorGate.js';
 
 /** @typedef {import('./types.js').Env} Env */
 /** @typedef {import('./types.js').Row} Row */
@@ -903,7 +904,8 @@ export async function resolveCare(req, env, kind, input) {
     // no parent's OK (TRUST-9): distress text is health data, and it does not go to a US AI company for a child whose
     // parent has not agreed to the tutor; the card and the fixed reply are there at once
     if (needsParentOk(env, who0)) return careStatic(id);
-    if (!env.ANTHROPIC_API_KEY) return careStatic(id);
+    // no key, or a prompt no evaluation passed on (src/tutorGate.js): the fixed reply, with no AI call
+    if (!(await tutorOpen(env))) return careStatic(id);
     const L = limits(env).care;
     const net = await netKey(req, env);
     const who = who0.student ? `s:${who0.student.id}`
@@ -955,7 +957,8 @@ export async function aiStatus(req, env) {
  * @returns {Promise<{ headers: Record<string, string>, body: Record<string, any> }>}
  */
 async function statusFor(req, env, id) {
-  const aiReady = !!env.ANTHROPIC_API_KEY;
+  // a key, and an evaluation that passed on this prompt (src/tutorGate.js): false shows the app's calm "בקרוב"
+  const aiReady = await tutorOpen(env);
   /** @type {Record<string, string>} */
   const headers = id.famBad ? { 'X-AI-Linked': '0' } : {};
   // the class's tutor is off for this student (TRUST-11 §4): the same answer an AI request gets, so the screens show the

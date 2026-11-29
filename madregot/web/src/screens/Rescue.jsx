@@ -41,7 +41,7 @@ const dayName = (d) => { const t = today(); if (d === t) return 'היום'; cons
 const ASK = ['מתי המבחן?', 'מה יהיה במבחן?', 'כמה אתם מרגישים בטוחים?', 'כמה דקות ביום יש לכם?'];
 
 /** The access states where the photo way is not offered: the helper is not there, or not for this kind here. */
-const NO_PHOTO = ['offline', 'locked', 'economy', 'class_off', 'prep_only', 'parent_ok_needed'];
+const NO_PHOTO = ['offline', 'locked', 'economy', 'class_off', 'prep_only', 'parent_ok_needed', 'soon'];
 
 /**
  * The exam's details, asked like Duolingo's onboarding: one question per screen, a progress bar and the way back on

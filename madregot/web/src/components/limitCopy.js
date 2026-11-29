@@ -31,6 +31,9 @@ function variant({ reason, tier, scope, role }) {
       actions: ['practice'], parents: false,
     };
   }
+  // the tutor before its evaluation passed (worker/src/tutorGate.js): the same for everyone, so no price, no parents' link
+  // and nothing to do about it; Madi and practice are the way on
+  if (reason === 'tutor_soon') return { title: tr('shell.limitcopy.42'), text: [tr('shell.limitcopy.43'), tr('shell.limitcopy.34')], actions: ['madi', 'practice'], parents: false };
   // a teacher of a class with no adult behind it (TRUST-9, the trust review): the way on is signing in with an email,
   // which binds the class to it; the board and the lessons stay open
   if (reason === 'parent_ok_needed' && teacher) {
@@ -96,6 +99,7 @@ function variant({ reason, tier, scope, role }) {
 /** The quiet line about today's questions (AIAllowance), or null for nothing to say. */
 export function allowanceText({ state, left, tier, ended = false, role = 'student' }) {
   if (state === 'class_off') return CLASS_OFF_LINE;
+  if (state === 'soon') return SOON_LINE;
   if (state === 'parent_ok_needed') return waitingLine(role);
   if (ended && tier === 'free') return tr('shell.limitcopy.23');
   if (tier === 'free') {
@@ -118,6 +122,8 @@ export let PARENT_OK_LINE = localized(() => tr('shell.limitcopy.31'), (v) => { P
 export let TEACHER_EMAIL_LINE = localized(() => tr('shell.limitcopy.32'), (v) => { TEACHER_EMAIL_LINE = v; });
 /** A school class's teacher before the catalogue approval (teacherAi 'prep'): what the tutor does there, and what it does not. */
 export let PREP_ONLY_LINE = localized(() => tr('shell.limitcopy.33'), (v) => { PREP_ONLY_LINE = v; });
+/** The one line wherever the tutor would be, before its evaluation passed (worker/src/tutorGate.js). */
+export let SOON_LINE = localized(() => `${tr('shell.limitcopy.42')}.`, (v) => { SOON_LINE = v; });
 /** The line for a device that waits: a parent's OK for a child, an email for a teacher. */
 export const waitingLine = (role) => (role === 'teacher' ? TEACHER_EMAIL_LINE : PARENT_OK_LINE);
 
@@ -130,7 +136,7 @@ export function lockedText(kind, { state = 'locked', inClass = false, role = 'st
 }
 
 function lockedLines(kind, { state, inClass, role }) {
-  if (state === 'class_off') return { lines: [CLASS_OFF_LINE, tr('shell.limitcopy.34')], teacher: false, parents: false };
+  if (state === 'class_off' || state === 'soon') return { lines: [state === 'soon' ? SOON_LINE : CLASS_OFF_LINE, tr('shell.limitcopy.34')], teacher: false, parents: false };
   if (state === 'parent_ok_needed' && role === 'teacher') return { lines: [TEACHER_EMAIL_LINE, tr('shell.limitcopy.35')], teacher: false, parents: false, bind: true };
   if (state === 'parent_ok_needed') return { lines: [PARENT_OK_LINE, tr('shell.limitcopy.34')], teacher: false, parents: true };
   if (state === 'economy') return { lines: [tr('shell.limitcopy.36')], teacher: false, parents: false };

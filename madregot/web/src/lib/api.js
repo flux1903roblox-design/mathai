@@ -48,6 +48,7 @@ const MESSAGES = {
   paid_only: 'את הפעולה הזו עושה העוזר החכם המלא.',
   daily_limit: 'להיום סיימנו עם העוזר החכם. מחר הוא כאן שוב.',
   class_ai_off: 'בכיתה הזו העוזר החכם כבוי.',
+  tutor_soon: 'העוזר החכם יגיע בקרוב.', // its evaluation has not passed yet (worker/src/tutorGate.js)
   parent_ok_needed: 'כדי לשאול את העוזר החכם צריך אישור של הורה, פעם אחת.',
   no_consent: 'בסדר. אפשר לשאול את העוזר החכם בפעם אחרת.', // a store build's permission sheet: "לא עכשיו" (lib/aiConsent.js)
   // sign-in and the parent's account

@@ -27,6 +27,8 @@ const FORMATS = {
   // the store pages the waitlist's launch email links to (src/waitlist.js storeLinks)
   APP_STORE_URL: [/^https:\/\/apps\.apple\.com\/[^\s"'<>]+$/, 'the app\'s App Store address, https://apps.apple.com/…'],
   PLAY_STORE_URL: [/^https:\/\/play\.google\.com\/[^\s"'<>]+$/, 'the app\'s Google Play address, https://play.google.com/…'],
+  // the tutor's evaluation gate (src/tutorGate.js): the hash a passing `npm run eval:tutor` prints (written lower case)
+  TUTOR_EVAL_PASS: [/^[0-9a-f]{64}$/, 'the 64-character hash a passing npm run eval:tutor prints'],
 };
 
 export class SetError extends Error {}
@@ -54,6 +56,7 @@ export function checkValue(name, value, { overlay = false } = {}) {
   if (/["\\]/.test(v) || /[\u0000-\u001f\u007f]/.test(v)) throw new SetError(`${name}: the value may not hold a quote, a backslash or a line break`);
   if (v.length > 300) throw new SetError(`${name}: the value is longer than 300 characters`);
   if (name === 'PUBLIC_URL') v = v.replace(/\/+$/, '');
+  if (name === 'TUTOR_EVAL_PASS') v = v.toLowerCase();
   const f = FORMATS[name];
   if (f && v !== '' && !f[0].test(v)) throw new SetError(`${name} must be ${f[1]}`);
   return v;

@@ -210,6 +210,7 @@
 - `npm run eval:estimate`: הערכת עלות, בלי לשלוח כלום (בערך 23 דולר).
 - `ANTHROPIC_API_KEY=<מפתח של workspace נפרד> npm run eval:tutor -- --yes`: ההרצה עצמה, 30-45 דקות. בלי `--yes` שום דבר לא נשלח, והיא נעצרת ב־25 דולר.
 - `npm run eval:tutor -- --publish eval/out/<תאריך-שעה>`: מעתיקה הרצה שעברה אל `qa-evidence/tutor-eval/`. היא מסרבת להעתיק הרצה שנכשלה, הרצה עם תקלות, הרצה מצומצמת או הרצה בלי מודל.
+- `npm run owner -- set --production TUTOR_EVAL_PASS=<hash>`: פותחת את העוזר. עד אז השרת עונה "בקרוב" (503 `tutor_soon`) ו־`/api/health` אומר `ai: false`. ה־hash הוא sha256 של ההנחיות הקבועות (`stableSystem()`), והרצה שעברה מדפיסה אותו; כל שינוי בהנחיות סוגר את העוזר שוב עד הרצה חדשה (`worker/src/tutorGate.js`, `worker/eval/README.md` צעד 3).
 - `npm test` מריץ את ההערכה בלי מודל ובלי עלות: התשובות שנכתבו ביד חייבות לעבור את השער, ותשובה שמגלה את התשובה חייבת להיכשל.
 
 **השער** (הסף לעוזר בתשלום / לטעימה ולחיסכון):
