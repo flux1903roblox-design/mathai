@@ -22,6 +22,7 @@ import { whenText } from '@/lib/when.js';
 import { dm } from '@/lib/share.js';
 import ReportView, { examProgress } from '@/components/report/ReportView.jsx';
 import WeeksChart from '@/components/report/WeeksChart.jsx';
+import DayLine from '@/components/report/DayLine.jsx';
 import { EXAMPLE_WEEK, EXAMPLE_TODAY } from '@/components/report/exampleWeek.js';
 import { qaFamilySummary } from '@/components/report/qaFamily.js';
 import { StateCard } from '@/components/ds.jsx';
@@ -275,6 +276,14 @@ function DeviceCard({ device, plan, today, qa, onChange }) {
               {last && <p className="report-sub">{REPORT.lastPractice(last)}</p>}
             </div>
           ) : <ReportView week={week} audience="parent" source="synced" today={today} level={4} />}
+          {/* v7: the shown week's minutes a day as a line, beside the 8 weeks (the synced rows carry each day's minutes;
+              a link's report does not, so the line is here and not in the report itself) */}
+          {!week.empty && week.days.some((d) => d.m > 0) && (
+            <section className="day-minutes" aria-labelledby={`${id}-days`}>
+              <h4 id={`${id}-days`} className="report-sec-title">דקות בכל יום</h4>
+              <DayLine week={week} title="דקות בכל יום" />
+            </section>
+          )}
           <WeeksChart rows={rows} today={today} id={`${id}-weeks`} level={4} />
         </>
       )}

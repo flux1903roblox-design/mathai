@@ -26,6 +26,7 @@ import { MathText } from '@/components/MathText.jsx';
 import { Button } from '@/components/ui.jsx';
 import { ScreenBar, ConfirmSheet } from '@/components/Screen.jsx';
 import { Segments } from '@/components/ds.jsx';
+import Ring from '@/components/Ring.jsx';
 import '@/styles/lazy/rescue.css'; // this screen's own rules, loaded with it (STUDENT-15)
 
 const CONF = [{ v: 1, label: 'לא בטוחים בכלל' }, { v: 2, label: 'קצת בטוחים' }, { v: 3, label: 'די בטוחים' }, { v: 4, label: 'בטוחים' }];
@@ -243,7 +244,12 @@ function Plan({ plan }) {
   return (
     <div className="rescue-plan">
       <section className="rescue-hero" aria-label="הזמן עד המבחן">
-        <div className="rescue-count" aria-hidden="true"><b>{p.daysLeft}</b><span>{p.daysLeft === 1 ? 'יום' : 'ימים'}</span></div>
+        {/* v7: the days left in the day's orange ring, which empties as the exam comes (the plan's days so far) */}
+        <div className="rescue-count" aria-hidden="true">
+          <Ring value={p.daysLeft} max={Math.max(p.daysLeft, p.days.length + 1, 1)} size={92} stroke={9} tone="day">
+            <b className="ring-num">{p.daysLeft}</b><span className="ring-unit">{p.daysLeft === 1 ? 'יום' : 'ימים'}</span>
+          </Ring>
+        </div>
         <div className="rescue-hero-text">
           <p className="rescue-hero-title"><CalendarClock size={18} aria-hidden="true" /> {p.daysLeft === 0 ? 'המבחן היום' : `המבחן: ${dayName(plan.date)}`}</p>
           <div className="rescue-msg rescue-hero-msg" role="status"><p>{p.message}</p></div>

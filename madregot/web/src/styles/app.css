@@ -759,14 +759,14 @@ html { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 
 
 /* ---------- quests: missions with their own icon, a chest that opens when all are done ---------- */
-.quest-list { gap: var(--s3); }
-.quest { grid-template-columns: auto minmax(0, 1fr) auto; padding: var(--s3); border: 2px solid var(--rule); border-radius: 18px; background: var(--paper); }
+.quest { grid-template-columns: auto minmax(0, 1fr) auto; padding: var(--s3) 0; }
+.quest + .quest { border-top: 1px solid var(--rule); }
 .quest-icon { position: relative; }
 .quest-tick { position: absolute; inset-inline-end: -6px; bottom: -6px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--good); color: var(--on-good); box-shadow: 0 0 0 2px var(--paper); }
 .quest-bar { height: 12px; border-radius: 999px; background: var(--rule); overflow: hidden; }
 .quest-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #ffd34d, var(--gold)); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.08); } /* colour-ok: a shade (black at low alpha), the same in both themes */
 .quest-count { font-family: var(--font-display); font-weight: 700; color: var(--ink-2); }
-.quest-chest { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s2); padding: var(--s3); border-radius: 20px; background: var(--ground); border: 2px dashed var(--rule-strong); }
+.quest-chest { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s2); padding: var(--s3); border-radius: 20px; background: var(--ground); }
 .quest-chest-art { flex: none; width: 96px; height: 96px; }
 .quest-chest-text { display: flex; align-items: flex-end; gap: var(--s2); }
 .quest-say { position: relative; padding: var(--s2) var(--s3); border-radius: 14px; background: var(--paper); border: 2px solid var(--rule); font-size: var(--t-sm); line-height: var(--lh-sm); font-weight: 600; }
@@ -791,10 +791,10 @@ html { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
 .continue-links { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .continue-chip {
   display: inline-flex; align-items: center; gap: 6px; padding: 0 var(--s3);
-  border: 2px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 600; font-size: var(--t-sm);
+  border: 0; border-radius: 999px; background: var(--card-bg); box-shadow: var(--shadow-card); color: var(--ink); font-weight: 600; font-size: var(--t-sm);
 }
 .continue-chip svg { flex: none; color: var(--brand-ink); }
-.continue-chip.work { border-color: var(--select); background: var(--select-tint); color: var(--select-ink); }
+.continue-chip.work { background: var(--select-tint); color: var(--select-ink); }
 .continue-chip.work svg { color: var(--select-ink); }
 .quest-chest-text, .quest-say { flex: 1; min-width: 0; }
 

@@ -18,7 +18,7 @@ test('the manifest has the install fields, and each icon loads at its stated siz
   const m = await res.json();
   expect(m).toMatchObject({
     name: 'מדרגות', short_name: 'מדרגות', lang: 'he', dir: 'rtl', start_url: './#/', scope: './', display: 'standalone',
-    background_color: '#FFFFFF', theme_color: '#FFFFFF',
+    background_color: '#F2F2F7', theme_color: '#F2F2F7', // the grey page the app opens on (v7)
   });
   const purposes = m.icons.map((i) => `${i.sizes}:${i.purpose || 'any'}`).sort();
   expect(purposes).toEqual(['192x192:any', '512x512:any', '512x512:maskable']);

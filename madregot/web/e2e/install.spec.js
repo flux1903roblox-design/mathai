@@ -60,7 +60,7 @@ test.describe('installable and kept', () => {
     const m = await res.json();
     expect(m).toMatchObject({
       name: 'מדרגות', short_name: 'מדרגות', lang: 'he', dir: 'rtl', start_url: './#/', scope: './',
-      display: 'standalone', background_color: '#FFFFFF', theme_color: '#FFFFFF',
+      display: 'standalone', background_color: '#F2F2F7', theme_color: '#F2F2F7', // the grey page the app opens on (v7)
     });
     expect(m.icons.map((i) => i.src)).toEqual(['icons/192.png', 'icons/512.png', 'icons/maskable-512.png']);
     expect(m.icons.find((i) => i.purpose === 'maskable')?.src).toBe('icons/maskable-512.png');

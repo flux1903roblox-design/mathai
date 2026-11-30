@@ -152,8 +152,7 @@
 .t-code span:first-child { font-weight: 600; letter-spacing: 0; font-size: var(--fs-sm); color: var(--ink-2); }
 .t-main { max-width: 1100px; }
 .t-tabs.segmented { overflow: visible; padding: 0; }
-.t-tabs .t-tab { border-radius: var(--r-md); padding: 0 var(--s2); }
-.t-tabs .t-tab.on { color: var(--brand-d); background: var(--brand-tint); box-shadow: 0 3px 0 var(--brand-line); }
+.t-tabs .t-tab { border-radius: 999px; padding: 0 var(--s3); } /* v7: the system's segmented pills, the chosen one black (bevel.css .seg) */
 .t-group .set-head { color: var(--ink-2); }
 
 /* ---- out of canon.css (FOLLOWUP-23), in its order */
@@ -195,9 +194,9 @@
 .t-tools ul { list-style: none; margin: 0; padding: 0 0 2px; display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
 .t-tools ul::-webkit-scrollbar { display: none; }
 .t-tools li { flex: none; }
-.t-tool { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border: 2px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 1rem; white-space: nowrap; text-decoration: none; }
-.t-tool svg { color: var(--brand); flex: none; }
-.t-tool:hover { border-color: var(--brand-line); }
+.t-tool { display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s4); border: 0; border-radius: 999px; background: var(--card-bg); box-shadow: var(--shadow-card); color: var(--ink); font-weight: 700; font-size: 1rem; white-space: nowrap; text-decoration: none; }
+.t-tool svg { color: var(--brand-ink); flex: none; }
+.t-tool:hover { box-shadow: var(--shadow-lift); }
 .t-tool:focus-visible { outline: 3px solid var(--brand-line); outline-offset: 2px; }
 .t-settings .screen-bar-title { text-wrap: balance; overflow-wrap: anywhere; }
 .t-settings .set-box { gap: var(--s4); }
@@ -348,8 +347,8 @@
 .as-miscs .ob-opt-text b { display: block; font-size: 1rem; line-height: 1.4375; font-weight: 600; }
 .as-select { width: 100%; font-size: 1.0625rem; }
 .as-chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.as-chip { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 2px solid var(--rule); border-radius: 999px; background: var(--surface); color: var(--ink); font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 var(--rule-press); }
-.as-chip.on { border-color: var(--brand); background: var(--brand-tint); color: var(--brand-d); box-shadow: 0 2px 0 var(--brand-line); }
+.as-chip { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border: 1.5px solid var(--control-line); border-radius: 999px; background: transparent; color: var(--ink-2); font-weight: 700; cursor: pointer; } /* v7: a segmented pill (bevel.css .seg) */
+.as-chip.on { border-color: var(--action); background: var(--action); color: var(--on-action); }
 .as-date { gap: 6px; }
 .as-sub-label { font-weight: 600; color: var(--ink-2); }
 .as-date .input { width: 100%; }
@@ -560,9 +559,9 @@ a.set-row.t-set-year { justify-content: flex-start; gap: var(--s2); }
 .t-actions .t-ai-off { white-space: nowrap; }
 .cai-where { padding-top: var(--s4); border-top: 2px solid var(--rule); }
 /* the demo class (TEACHER-15): the banner above every teacher screen, the disabled lines, the public page's button */
-.demo-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s3); padding: var(--s2) var(--gutter); background: var(--brand-tint); border-bottom: 2px solid var(--brand-line); color: var(--ink); }
+.demo-banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s1) var(--s3); padding: var(--s2) var(--gutter); background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); border-bottom: 1px solid var(--rule); color: var(--ink); }
 .demo-banner-text { display: flex; align-items: flex-start; gap: var(--s2); margin: 0; flex: 1 1 220px; font-size: 0.9375rem; line-height: 1.4; font-weight: 600; }
-.demo-banner-text svg { flex: none; margin-top: 2px; color: var(--brand-d); }
+.demo-banner-text svg { flex: none; margin-top: 2px; color: var(--day-ink); }
 .demo-banner-actions { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
 .demo-banner-btn { min-height: 44px; padding: 0 var(--s1); border: 0; background: none; color: var(--brand-d); font: inherit; font-size: 0.9375rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .demo-banner-btn.strong { text-decoration: none; }
@@ -651,7 +650,7 @@ a.set-row.sd-row { min-height: 64px; padding-block: var(--s3); padding-inline: 0
 .table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--r-md); }
 .t-table { border-collapse: collapse; width: 100%; font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
 .t-table th, .t-table td { padding: var(--s2) var(--s3); text-align: start; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-.t-table thead th { position: sticky; top: 0; background: var(--ground); font-weight: 700; z-index: 1; }
+.t-table thead th { position: sticky; top: 0; background: var(--surface); color: var(--ink-2); font-weight: 700; z-index: 1; }
 .t-table tbody th { position: sticky; inset-inline-start: 0; background: var(--paper); font-weight: 700; z-index: 1; }
 .th-topic { display: inline-flex; align-items: center; gap: var(--s1); }
 .help-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s3); }
@@ -698,7 +697,7 @@ a.set-row.sd-row { min-height: 64px; padding-block: var(--s3); padding-inline: 0
   .t-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .t-group > .t-group-box { padding: 0 var(--s4); }
-.t-group-warm > .t-group-box { border-color: color-mix(in srgb, var(--gold) 55%, var(--line)); }
+.t-group-warm > .t-group-box { box-shadow: inset 0 0 0 2px var(--day-tint), var(--shadow-card); }
 .t-row { padding: var(--s3) 0; margin: 0; }
 .t-more { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 var(--s1); border: 0; background: none; font-weight: 700; color: var(--p-700); cursor: pointer; }
 .t-fresh { display: flex; flex-direction: column; align-items: center; gap: var(--s3); text-align: center; }
@@ -707,8 +706,8 @@ a.set-row.sd-row { min-height: 64px; padding-block: var(--s3); padding-inline: 0
 .t-head { background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--rule); }
 .t-head-sub { color: var(--ink-2); }
 .t-icon { background: var(--surface); color: var(--ink); border: 2px solid var(--rule); }
-.t-group-box { background: var(--surface); border: 2px solid var(--rule); border-radius: 16px; padding: var(--s4); }
-.t-group > .t-group-box, .t-group-warm > .t-group-box { background: var(--surface); border: 2px solid var(--rule); border-radius: 16px; padding: var(--s1) var(--s4); }
+.t-group-box { background: var(--card-bg); border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-card); padding: var(--s4); }
+.t-group > .t-group-box, .t-group-warm > .t-group-box { padding: var(--s1) var(--s4); }
 .t-lock { margin-bottom: var(--s4); }
 .t-lock-row { font-weight: 700; }
 .t-goal-chip { min-height: 36px; }

@@ -87,8 +87,8 @@
 .sharing-forget { justify-content: flex-start; text-align: start; font-weight: 600; }
 
 /* the child's sign (ICO standard 11): a quiet pill on the profile that opens the sheet */
-.share-chip { align-self: flex-start; min-height: 44px; margin-top: var(--s2); padding: 0 var(--s4); border: 2px solid var(--brand-line); background: var(--brand-tint); color: var(--brand-d); cursor: pointer; font-family: inherit; }
-.share-chip svg { color: var(--brand-d); }
+.share-chip { align-self: flex-start; min-height: 44px; margin-top: var(--s2); padding: 0 var(--s4); border: 0; background: var(--card-bg); box-shadow: var(--shadow-card); color: var(--ink); cursor: pointer; font-family: inherit; }
+.share-chip svg { color: var(--brand-ink); }
 .share-chip:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
 
 /* the Settings row that opens the sheet, with its state at the end ("שיתוף עם ההורים · פועל"); here, not in the canon's
@@ -118,7 +118,7 @@
 .report-off-note p { margin: 0; }
 .report-off-title { font-size: 1.0625rem; font-weight: 700; }
 /* an exam within a week on a device (PRODUCT2-30), above the cards: the same words as the Sunday email's line */
-.report-exam-soon { border-color: var(--brand-line); background: var(--brand-tint); }
+.report-exam-soon :is(h2, h3, h4) { color: var(--day-ink); } /* v7: a white card like the rest, its title in the day's orange */
 .report-exam-soon p { line-height: 1.4118; color: var(--ink); }
 
 /* the first day: what will come, what never comes, and an example that says it is one */
@@ -132,7 +132,7 @@
 .report-example { border-top: 2px solid var(--rule); padding-top: var(--s2); }
 .report-example > summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--brand-d); cursor: pointer; }
 .report-example[open] > summary { margin-bottom: var(--s2); }
-.report-ribbon { margin: 0; padding: var(--s2) var(--s3); border-radius: 12px; border: 2px dashed var(--brand-line); background: var(--brand-tint); color: var(--brand-d); font-weight: 700; text-align: center; }
+.report-ribbon { margin: 0; padding: var(--s2) var(--s3); border-radius: 999px; border: 0; background: var(--day-tint); color: var(--day-ink); font-weight: 700; text-align: center; }
 
 /* the Sunday email's switch (PARENTS-7): the label and its hint, the switch beside them; the whole row is the target */
 .report-email { padding-block: var(--s3); }
@@ -142,18 +142,42 @@
 .report-email-hint { font-size: 0.9375rem; line-height: 1.4667; color: var(--ink-2); overflow-wrap: anywhere; }
 .report-email-hint bdi { unicode-bidi: isolate; }
 
-/* the 8 weeks: one row a week, newest first: its name, the minutes as a bar with the practice days inside, the minutes */
-.weeks-chart { display: flex; flex-direction: column; gap: var(--s2); }
-/* one grid for all 8 rows (the rows are display: contents; the list is hidden from a screen reader, which reads the
-   table), so the week names, the bars and the minutes line up whatever their length */
-.weeks-bars { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; align-items: center; gap: var(--s2); font-size: 0.875rem; line-height: 1.4286; }
-.weeks-row { display: contents; }
-.weeks-when { color: var(--ink-2); white-space: nowrap; }
-.weeks-min { color: var(--ink); font-weight: 600; text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.weeks-row .qbar { height: 24px; }
-.weeks-row .qbar > i { background: var(--bar-fill); }
-.weeks-row .qbar-text { line-height: 1.8462; font-size: 0.8125rem; }
-@media (prefers-reduced-motion: reduce) { .weeks-row .qbar > i { transition: none; } }
+/* the minutes a day (v7, DayLine.jsx): a smooth line over a soft band, drawn from the left as it appears */
+.day-line { margin: 0; }
+.day-line svg { display: block; width: 100%; height: auto; overflow: visible; }
+.day-line-base { stroke: var(--rule); stroke-width: 1; }
+.day-line-path { fill: none; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: line-draw var(--duration-ring) var(--ease-smooth-out) both; }
+.day-line-band { animation: line-band var(--duration-slow) var(--ease-out) var(--duration-medium) both; }
+.day-line-dot { fill: var(--ring-good-b); stroke: var(--surface); stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: line-dot var(--duration-fast) var(--ease-spring) var(--duration-ring) both; }
+.day-line-day, .day-line-max { fill: var(--ink-2); font-size: 0.75rem; font-weight: 600; }
+@keyframes line-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes line-band { from { opacity: 0; } }
+@keyframes line-dot { from { opacity: 0; transform: scale(0.4); } }
+.day-line:not([data-in]) :is(.day-line-path, .day-line-band, .day-line-dot) { animation-play-state: paused; } /* until it is in view */
+@media (prefers-reduced-motion: reduce) { .day-line-path, .day-line-band, .day-line-dot { animation: none; } }
+
+/* the 8 weeks (v7, Bevel): this week's minutes big, then a column a week, time left to right (the chart is maths: it
+   reads as a chart does in any language), this week on the right in the good colour; over each column its minutes, under
+   it its date and its practice days in a small disc (the key under the chart says what the disc counts). The columns
+   rise from the left one after another as the chart appears; under reduced motion they are there at once. */
+.weeks-chart, .day-minutes { display: flex; flex-direction: column; gap: var(--s2); }
+.weeks-now { margin: 0; color: var(--ink-2); font-size: var(--t-unit); }
+.weeks-big { color: var(--ink); font-size: var(--t-num); line-height: 1.1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.weeks-bars { direction: ltr; list-style: none; margin: 0; padding: var(--s3) 0 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; border-top: 1px solid var(--rule); font-size: 0.75rem; line-height: 1.3334; }
+.weeks-row { display: grid; grid-template-rows: auto 96px auto auto; justify-items: center; gap: 4px; min-width: 0; }
+.weeks-min { color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.weeks-col { position: relative; width: min(100%, 22px); height: 100%; border-radius: 8px; background: var(--track); overflow: hidden; }
+.weeks-col > i { position: absolute; inset: auto 0 0; height: var(--h); min-height: 4px; border-radius: 8px; background: var(--bar-fill); transform-origin: bottom; animation: weeks-rise var(--duration-slow) var(--ease-smooth-out) calc(var(--k) * var(--duration-stagger) * 1.5) both; }
+.weeks-row.is-now .weeks-col > i { background: linear-gradient(180deg, var(--ring-good-a), var(--ring-good-b)); }
+.weeks-row.is-now .weeks-min { color: var(--ink); }
+.weeks-when { direction: rtl; color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.weeks-days { display: inline-grid; place-items: center; min-width: 20px; height: 20px; border-radius: 999px; background: var(--good-tint); color: var(--good-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 400px) { .weeks-row:nth-child(odd) .weeks-when { visibility: hidden; } } /* a narrow phone: every other week's date, so none touch */
+.weeks-key { display: flex; align-items: center; gap: 6px; margin: 0; color: var(--ink-2); font-size: 0.8125rem; }
+.weeks-key .weeks-days { min-width: 12px; height: 12px; }
+@keyframes weeks-rise { from { transform: scaleY(0); } }
+.weeks-chart:not([data-in]) .weeks-col > i { animation-play-state: paused; } /* until it is in view */
+@media (prefers-reduced-motion: reduce) { .weeks-col > i { animation: none; } }
 
 /* the parent's controls for the device */
 .report-controls { display: flex; flex-direction: column; border-top: 2px solid var(--rule); padding-top: var(--s3); gap: var(--s2); }

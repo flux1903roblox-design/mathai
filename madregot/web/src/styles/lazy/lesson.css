@@ -211,14 +211,14 @@
 .lesson-choices .choice.good .choice-key { background: var(--good); color: var(--on-good); }
 .lesson-choices .choice.bad { border-color: var(--bad-line); background: var(--bad-tint); color: var(--bad-ink); box-shadow: none; }
 .lesson-foot { border-top: 0; box-shadow: none; background: transparent; }
-.answer-bar .slot { border: 2px solid var(--control-line); border-radius: 16px; background: var(--card-bg); box-shadow: var(--shadow-card); font-weight: 600; }
-.answer-bar .slot.active, .answer-bar .slot:focus { border-color: var(--select); box-shadow: 0 0 0 4px var(--select-tint); }
-.pad-panel .keypad { gap: 8px; }
-.pad-panel .key {
+.num-part .slot, .answer-bar .slot { border: 2px solid var(--control-line); border-radius: 16px; background: var(--card-bg); box-shadow: var(--shadow-card); font-weight: 600; }
+.num-part .slot.active, .num-part .slot:focus, .answer-bar .slot.active, .answer-bar .slot:focus { border-color: var(--select); box-shadow: 0 0 0 4px var(--select-tint); }
+.num-part .keypad, .pad-panel .keypad { gap: 8px; } /* the lesson's keypad and a challenge's (common.jsx NumPart, .num-part) */
+.num-part .key, .pad-panel .key {
   margin: 0; border: 0; border-radius: 14px; background: var(--card-bg); color: var(--ink); box-shadow: 0 1px 0 var(--rule-strong), var(--shadow-card);
   font-weight: 500; transition: transform var(--duration-tap) var(--ease-out), scale var(--duration-tap) var(--ease-out), background-color var(--duration-tap) var(--ease-out);
 }
-.pad-panel .key:active { transform: none; scale: var(--squash-soft); background: var(--track); box-shadow: none; }
+.num-part .key:active, .pad-panel .key:active { transform: none; scale: var(--squash-soft); background: var(--track); box-shadow: none; }
 .pad-panel .key-minus { color: var(--ink); }
 .pad-panel .key-del { color: var(--ink-2); }
 .lesson .pad-panel { background: transparent; border: 0; }

@@ -111,7 +111,7 @@ export function NumFields({ fields, values, onChange, locked = false, state = nu
   const set = (name, v) => onChange({ ...values, [name]: v });
   const next = () => { const i = fields.findIndex((f) => f.name === active); setActive(fields[(i + 1) % fields.length].name); };
   return (
-    <div className="ch-num">
+    <div className="ch-num num-part">
       <div className={clsx('ch-fields', fields.length > 1 && 'many')}>
         {fields.map((f) => (
           <label key={f.name} className="ch-field">

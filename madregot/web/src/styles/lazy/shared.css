@@ -686,3 +686,18 @@ button.upload { width: 100%; padding: 0; font-family: inherit; color: inherit; }
 .lm-canvas { background: var(--ground); box-shadow: inset 0 0 0 2px var(--rule); border-radius: var(--r-card); } /* an inset edge: no room taken from the object inside */
 .lm-actions { border-top-width: 2px; }
 .me-stat dd { font-weight: 800; }
+
+/* v7 (Bevel): the teaching stages (and a repair, Repair.jsx) on the grey page, as the exercise screen is: the drawing and the worked steps in a
+   white card, the header and the footer frosted over the page, the answers to choose as white option cards with the
+   selection's ring (the lesson's, lazy/lesson.css) */
+.teach { background: none; }
+.teach .bl-head, .teach .lm-actions { background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
+.teach .lm-actions { border-top: 1px solid var(--rule); }
+.teach .lm-canvas { background: var(--card-bg); box-shadow: var(--shadow-card); }
+.teach .lm-canvas .lm-pin { background: var(--card-bg); } /* the pinned problem keeps the card's white as it sticks */
+.teach .lm-why { padding: var(--s4); border-radius: var(--r-card); background: var(--card-bg); box-shadow: var(--shadow-card); } /* why it happens: an insight card */
+.teach .ls-choice { border: 2px solid transparent; border-radius: 18px; background: var(--card-bg); color: var(--ink); box-shadow: var(--shadow-card); }
+.teach .ls-choice.on:not(.good):not(.bad), .teach .ls-choice[aria-checked="true"] { border-color: var(--select); background: var(--card-bg); color: var(--ink); box-shadow: 0 0 0 4px var(--select-tint), var(--shadow-card); }
+.teach .ls-choice.good { border-color: var(--good); background: var(--good-tint); box-shadow: var(--shadow-card); }
+.teach .ls-choice.bad { border-color: var(--bad-line); background: var(--bad-tint); box-shadow: none; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .teach .bl-head, .teach .lm-actions { background: var(--surface); } }

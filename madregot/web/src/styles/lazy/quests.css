@@ -50,7 +50,6 @@
 .quest.done .quest-title { color: var(--good-ink); }
 .quest-count { direction: ltr; }
 .goal-star { width: 34px; height: 34px; margin: -6px -4px; flex: none; }
-.quest.done { border-color: var(--good-line); background: var(--good-tint); }
 .quest-xp .quest-icon, .quest-perfect .quest-icon { background: var(--gold-tint); color: var(--gold-ink); }
 .quest-combo .quest-icon { background: var(--streak-tint); color: var(--streak-ink); }
 .quest-mission .quest-icon, .quest-correct .quest-icon { background: var(--ch-petrol-tint); color: var(--ch-petrol-ink); }
