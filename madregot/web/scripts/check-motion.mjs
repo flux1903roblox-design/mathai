@@ -32,8 +32,6 @@ export const ALLOW = [
   ['lazy/celebrate.css', '.xp-sparks i', 'once: the sparks round the XP number'],
   ['lazy/unlock.css', '.done-hero > .unlock-rays', 'once: the light opens behind a new piece for מדי, then turns'],
   // endless ambient loops on the map (their reduced-motion rule stops them)
-  ['app.css', '.node-mastered::after', 'a loop: the glint that crosses a mastered stop now and then'],
-  ['app.css', '.node-halo', 'a loop: the halo the current stop breathes'],
   ['app.css', '.streak-big svg', 'a loop: the streak flame'],
   // paced by code: a batch of 10 shows each trial for 120ms (components/manip/Simulate.jsx)
   ['lazy/data.css', '.mp-sim-face.tumble', 'paced to the simulation\'s 120ms trial'],

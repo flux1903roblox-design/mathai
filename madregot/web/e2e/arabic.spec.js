@@ -54,10 +54,9 @@ test('Welcome: the language choice turns the first screen Arabic, it is remember
   await expect(page.getByRole('group', { name: 'لغة التطبيق' }).getByRole('button', { name: 'العربية' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'لنبدأ', exact: true })).toBeVisible();
   await expect(page.getByRole('navigation', { name: 'معلومات قانونية' }).getByRole('link', { name: 'الخصوصية' })).toBeVisible();
-  // Rubik's Arabic part draws the words: fetched now, for this language only
+  // v7: the phone's own Arabic face draws the words (tokens.css --font-ui): no font file is fetched for them
   await page.evaluate(() => document.fonts.ready);
-  expect(await page.evaluate(() => document.fonts.check('16px "Rubik Variable"', 'رياضيات'))).toBe(true);
-  expect(arabicFiles.some((u) => /rubik-arabic/.test(u))).toBe(true);
+  expect(arabicFiles.some((u) => /rubik-arabic/.test(u))).toBe(false);
   expect(hebrewLines(await pageWords(page)), 'no Hebrew on the Arabic first screen').toEqual([]);
   await shot(page, 'welcome');
 

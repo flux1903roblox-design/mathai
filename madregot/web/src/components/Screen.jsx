@@ -91,15 +91,18 @@ export function ConfirmSheet({ open, onOpenChange, title, children, keep = t('sh
 
 /** While a screen's code loads: מדי in the middle, one line. */
 /**
- * A screen on its way (a part of the app loading, a lesson's teaching file, the teacher's class): מדי thinking and what
- * is loading, at once; a wait past 400ms also shows a bar running under the words, so it never looks stuck (ux-motion 16).
+ * A screen on its way (a part of the app loading, a lesson's teaching file, the teacher's class): what is loading, for a
+ * screen reader at once; past 400ms of waiting, the screen's shape in soft shimmering blocks (v7, Bevel's skeletons), so
+ * it never looks stuck (ux-motion 16).
  */
 export function LoadingState({ text = t('shell.screen.3') }) {
   return (
     <div className="page loading-state" role="status" aria-live="polite">
-      <Mascot mood="thinking" size={96} />
-      <p className="loading-text">{text}</p>
-      <span className="loading-bar" aria-hidden="true"><i /></span>
+      <p className="visually-hidden">{text}</p>
+      <span className="skeleton sk-head" aria-hidden="true" />
+      <span className="skeleton sk-row" aria-hidden="true" />
+      <span className="skeleton sk-row" aria-hidden="true" />
+      <span className="skeleton sk-row" aria-hidden="true" />
     </div>
   );
 }

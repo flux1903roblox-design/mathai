@@ -228,7 +228,7 @@ test.describe('on a phone', () => {
     // the chest on the path now says what it gave, and the profile's Madi wears it
     const unit = await openUnit(page, 'זוויות');
     await unit.getByRole('button', { name: /^תיבת אוצר\. פתוחה/ }).click();
-    await expect(unit.locator('.node-card')).toContainText('פתחתם: כתר מד־זווית.');
+    await expect(page.locator('.node-card')).toContainText('פתחתם: כתר מד־זווית.');
     await page.goto('./#/me');
     await expect(page.locator('.profile-avatar g[data-item="protractor-crown"]')).toHaveCount(1);
   });
@@ -306,12 +306,15 @@ test.describe('on a phone', () => {
     await open(page, '#/', dressed());
     const coord = await openUnit(page, 'מערכת צירים');
     await coord.getByRole('button', { name: /^תיבת אוצר\. נפתחת/ }).click();
-    await expect(coord.locator('.node-card')).toContainText('בתיבה: כובע מצפן למדי. היא נפתחת כשתשלטו במדרגות 1 עד 3.');
-    await expect(coord.locator('.node-card svg [data-item="compass-cap"]')).toHaveCount(1);
+    await expect(page.locator('.node-card')).toContainText('בתיבה: כובע מצפן למדי. היא נפתחת כשתשלטו במדרגות 1 עד 3.');
+    await expect(page.locator('.node-card svg [data-item="compass-cap"]')).toHaveCount(1);
+    // the card is a sheet over the plan (v7): closed before the next unit is opened
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.node-card')).toHaveCount(0);
     const angles = await openUnit(page, 'זוויות');
     await angles.getByRole('button', { name: /^תיבת אוצר\. פתוחה/ }).click();
-    await expect(angles.locator('.node-card')).toContainText('פתחתם: כתר מד־זווית.');
-    await angles.getByRole('button', { name: 'לנסות על מדי' }).click();
+    await expect(page.locator('.node-card')).toContainText('פתחתם: כתר מד־זווית.');
+    await page.locator('.node-card').getByRole('button', { name: 'לנסות על מדי' }).click();
     await expect(page).toHaveURL(/#\/me\/madi$/); // the ?try= is used once, then dropped
     const crown = page.getByRole('radiogroup', { name: 'על הראש' }).getByRole('radio', { name: /^כתר מד־זווית/ });
     await expect(crown).toHaveAttribute('aria-checked', 'true');

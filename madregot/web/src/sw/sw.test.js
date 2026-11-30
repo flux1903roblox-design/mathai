@@ -13,18 +13,18 @@ import { idbRecord } from '../lib/durable/testing.js';
 const CODE = readFileSync(new URL('./sw.js', import.meta.url), 'utf8');
 
 describe('precacheFilter: the files kept for offline use', () => {
-  it('keeps the app shell, every script and style sheet, the Hebrew and Latin Rubik and the KaTeX woff2', () => {
+  it('keeps the app shell, every script and style sheet and the KaTeX woff2 (the words are in the phone\'s own face, v7)', () => {
     const keep = [
       'index.html', 'manifest.webmanifest', 'theme-boot.js', 'icons/192.png', 'icons/maskable-512.png',
       'assets/index-x.js', 'assets/Me-D5MhGM0a.js', 'assets/index-8s0fa8eF.css', 'assets/katex-BCx1q_2Y.css',
-      'assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2', 'assets/rubik-latin-wght-normal-CnQIisVs.woff2',
       'assets/KaTeX_Main-Regular-B22Nviop.woff2', 'assets/KaTeX_Math-Italic-t53AETM-.woff2',
     ];
     for (const f of keep) expect(precacheFilter(f), f).toBe(true);
   });
-  it('drops source maps, .ttf and .woff copies, the other Rubik subsets and other public files', () => {
+  it('drops source maps, .ttf and .woff copies, any Rubik subset (none is built since v7) and other public files', () => {
     const drop = [
       'assets/index-x.js.map', 'assets/index-x.css.map', 'assets/KaTeX_Main-Regular-ypZvNtVU.ttf', 'assets/KaTeX_Main-Regular-Dr94JaBh.woff',
+      'assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2', 'assets/rubik-latin-wght-normal-CnQIisVs.woff2',
       'assets/rubik-arabic-wght-normal-CGnJ-sf6.woff2', 'assets/rubik-cyrillic-wght-normal-DveCct9I.woff2',
       'assets/rubik-cyrillic-ext-wght-normal-BjodpZir.woff2', 'assets/rubik-latin-ext-wght-normal-OacczzuJ.woff2',
       '_headers', 'sw.js', 'screens/narrow-1.png', 'stats.html', 'assets/photo-abc.png',

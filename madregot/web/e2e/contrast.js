@@ -132,7 +132,8 @@ export function barLabelPairs(page, sel = '.qbar') {
 
 /**
  * Edges and marks that must reach 3:1 (WCAG 1.4.11), measured on the screen as it is:
- * - a done or current stop: its ring (dark) or its face (light) against the page;
+ * - a done or current stop (v7: a card in the plan): its mark, by its ring (dark) or its fill (light; the unit's ink
+ *   for the current one's ring), against the card;
  * - .input and .seg borders against their own background and against what they sit on;
  * - a checked .seg's border against the card it sits on.
  */
@@ -142,10 +143,13 @@ export function nonTextPairs(page) {
     const bodyBg = pageBg();
     for (const el of document.querySelectorAll('.node-current, .node-done')) {
       if (!visible(el)) continue;
-      const cs = getComputedStyle(el);
-      const ring = cs.boxShadow.match(/(rgba?\\([^)]*\\)|color\\(srgb [^)]*\\))\\s+0px\\s+0px\\s+0px\\s+([\\d.]+)px/);
-      const edge = ring && Number(ring[2]) > 0 ? parse(ring[1]) : parse(cs.backgroundColor);
-      out.push({ what: 'stop ' + (el.getAttribute('aria-label') || el.className).slice(0, 30), a: hex(edge), b: hex(bodyBg), ratio: ratio(edge, bodyBg) });
+      const mark = el.querySelector('.node-dot') || el;
+      const ms = getComputedStyle(mark);
+      const ring = ms.boxShadow.match(/(rgba?\\([^)]*\\)|color\\(srgb [^)]*\\))\\s+0px\\s+0px\\s+0px\\s+([\\d.]+)px/);
+      let edge = ring && Number(ring[2]) > 0 ? parse(ring[1]) : parse(ms.backgroundColor);
+      if (!edge || edge[3] === 0) { const p = document.createElement('i'); p.style.color = 'var(--c-ink, var(--brand-d))'; mark.append(p); edge = parse(getComputedStyle(p).color); p.remove(); }
+      const card = backdrops(el) || [bodyBg];
+      for (const c of card) out.push({ what: 'stop ' + (el.getAttribute('aria-label') || el.className).slice(0, 30), a: hex(edge), b: hex(c), ratio: ratio(over(edge, c), c) });
     }
     for (const el of document.querySelectorAll('.input, .seg')) {
       if (!visible(el) || inactive(el)) continue;

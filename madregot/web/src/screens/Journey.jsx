@@ -7,7 +7,7 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import clsx from 'clsx';
-import { Check, Lightbulb, BookOpen, Users, PencilLine, Award, HelpCircle, School, Puzzle, Lock } from 'lucide-react';
+import { Check, Lightbulb, BookOpen, Users, PencilLine, Award, HelpCircle, School, Puzzle, Lock, Target, CircleCheck, CalendarCheck } from 'lucide-react';
 import { useApp } from '@/lib/store.js';
 import { TOPIC } from '@/content/topics.js';
 import { useStairContent } from '@/learn/useStairContent.js';
@@ -21,10 +21,12 @@ import { LESSON_LEN, PARTS } from '@/lib/lessonRules.js';
 import { unitNodes, isPlaced, isDone } from '@/lib/path.js';
 import { MathText } from '@/components/MathText.jsx';
 import { inDays } from '@/content/util.js';
-import { Button, ChapterMark } from '@/components/ui.jsx';
+import { Button } from '@/components/ui.jsx';
+import Ring, { Count } from '@/components/Ring.jsx';
+import Metric, { Metrics } from '@/components/Metric.jsx';
+import Mascot from '@/components/Mascot.jsx';
 import TutorSheet from '@/components/learn/TutorSheet.jsx';
 import { ScreenBar, ScreenFoot, EmptyState } from '@/components/Screen.jsx';
-import { Segments } from '@/components/ds.jsx';
 import { workBanner, mineOf } from '@/lib/classWork.js';
 import { workFromLearn, mergeWork, recheckDue } from '@/learn/assignments.ts';
 import { Emblem } from '@/components/map/emblems.jsx';
@@ -139,31 +141,44 @@ export default function Journey() {
     E: `${MASTERY_N} שאלות בלי רמזים. כך יודעים שזה שלכם.`,
   };
   const cta = { A: placeIn('A') > 0 ? 'ממשיכים ללמוד' : 'מתחילים ללמוד', B: 'לדוגמה הפתורה', C: 'פותרים יחד', D: 'לתרגול', E: 'לבדיקת השליטה' }[stage];
+  // v7 (Bevel's detail screen): one big ring, the stages done of five; two metric cards, the stair's numbers
+  // a stair whose mastery check is passed is whole, whatever stages were recorded before it (placement, a jump test)
+  const doneN = rec?.mastered ? STAGES.length : STAGES.filter((x) => stageState(x.id) === 'done').length;
+  const tries = (rec?.attempts || []).filter((a) => a.purpose !== 'guided');
+  const accuracy = tries.length ? Math.round((tries.filter((a) => a.ok).length / tries.length) * 100) : null;
+  const checkedAt = rec?.mastered?.at ? new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'short' }).format(new Date(rec.mastered.at)) : null;
 
   return (
-    <div className={clsx('page', 'pushed', 'journey', `ch-${t.color}`)}>
+    <div className={clsx('page', 'pushed', 'journey', 'journey-page', `ch-${t.color}`)}>
       <ScreenBar title={t.title} back="/" backLabel="למפה" />
       {work && (
         <p className="journey-work"><School size={18} aria-hidden="true" />{workBanner(work.dueOn)}</p>
       )}
       <header ref={headRef} className={clsx('journey-head', `ch-${t.color}`)}>
-        <ChapterMark color={t.color} n={level} size="lg" />
-        <div className="journey-head-text">
-          <h1 className="journey-title">{t.levels[level - 1].title}</h1>
-          <p className="journey-topic">{t.title} · מדרגה {level}</p>
-          <p className={clsx('mastery-chip', `ms-${STATUS_TONE[status]}`)}>{STATUS_LABEL[status]}{status === 'mastered' && due != null ? ` · בדיקה חוזרת ${inDays(due || 1)}` : ''}</p>
-        </div>
         <Emblem topic={t.id} />
+        <p className="journey-topic">{t.title} · מדרגה {level}</p>
+        <h1 className="journey-title">{t.levels[level - 1].title}</h1>
+        <Ring value={doneN} max={5} size={184} stroke={16} tone="good" disc className="journey-ring">
+          <bdi dir="ltr" className="ring-val"><Count value={doneN * 20} className="ring-num" /><span className="ring-unit">%</span></bdi>
+          <span className={clsx('mastery-chip', `ms-${STATUS_TONE[status]}`)}>{STATUS_LABEL[status]}{status === 'mastered' && due != null ? ` · בדיקה חוזרת ${inDays(due || 1)}` : ''}</span>
+        </Ring>
       </header>
 
-      <section className="jclimb" aria-labelledby="climb-title" data-region="card">
-        <Segments steps={STAGES.map((x) => (stageState(x.id) === 'done' ? 'done' : stage === x.id ? 'current' : 'todo'))} size="thin" label="השלבים שהושלמו" valueText={`${STAGES.filter((x) => stageState(x.id) === 'done').length} מתוך 5 שלבים`} />
+      <Metrics label="המספרים של המדרגה">
+        <Metric icon={Target} label="דיוק" value={accuracy ?? '—'} unit={accuracy != null ? '%' : null} tone={accuracy != null && accuracy >= 80 ? 'good' : 'day'} />
+        <Metric icon={CircleCheck} label="נכונות בתרגול" value={Math.min(practiced, PRACTICE_NEED)} unit={`מתוך ${PRACTICE_NEED}`} tone="week" delay={100} />
+      </Metrics>
+
+      <section className="jclimb insight" aria-labelledby="climb-title" data-region="card">
+        <p className="jclimb-label insight-title" id="climb-title"><Mascot size={26} mood="happy" still className="insight-madi" />{recheck ? 'הצעד הבא: בדיקת שליטה חוזרת, למשימה מהמורה' : status === 'mastered' ? 'המדרגה בידיים שלכם. אפשר לחזור לכל שלב' : `הצעד הבא: שלב ${STAGES.findIndex((x) => x.id === stage) + 1} מתוך 5`}</p>
+        <p className="insight-text"><MathText text={sub[stage]} /></p>
         <div className="jclimb-next">
-          <p className="jclimb-label" id="climb-title">{recheck ? 'הצעד הבא: בדיקת שליטה חוזרת, למשימה מהמורה' : status === 'mastered' ? 'המדרגה בידיים שלכם. אפשר לחזור לכל שלב' : `הצעד הבא: שלב ${STAGES.findIndex((x) => x.id === stage) + 1} מתוך 5`}</p>
           <Button className="btn-block btn-lg" onClick={() => toStage(stage)}>{cta}</Button>
           <Button variant="ghost" className="btn-block btn-sm" onClick={() => setTutor(true)}><HelpCircle size={18} aria-hidden="true" />שאלה למדי</Button>
         </div>
       </section>
+
+      <p className="journey-check"><CalendarCheck size={20} strokeWidth={1.9} aria-hidden="true" /><span>בדיקת שליטה</span><b>{checkedAt ? `עברתם ב־${checkedAt}` : 'עוד לא'}</b></p>
 
       <h2 className="h-section journey-list-title">חמשת השלבים של המדרגה</h2>
       <ol className="journey-stages cascade" aria-label="שלבי המדרגה" data-region="path">

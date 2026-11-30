@@ -108,8 +108,8 @@ test('toasts: a region called "הודעות", in the app\'s font, radius and col
   const hex = (rgb) => `#${rgb.match(/\d+/g).slice(0, 3).map((n) => Number(n).toString(16).padStart(2, '0')).join('')}`;
   let t = await reset();
   let l = await look(t);
-  expect(l.radius).toBe('16px');
-  expect(l.font).toMatch(/Rubik/);
+  expect(l.radius).toBe('18px'); // v7: a white card with Bevel's radius
+  expect(l.font).toMatch(/system-ui/);
   expect(hex(l.bg)).toBe(l.surface.toLowerCase());
   await page.screenshot({ path: test.info().outputPath('toast-light.png') });
   await page.emulateMedia({ colorScheme: 'dark' });
@@ -118,5 +118,5 @@ test('toasts: a region called "הודעות", in the app\'s font, radius and col
   l = await look(t);
   expect(hex(l.bg)).toBe(l.surface.toLowerCase());
   expect(hex(l.bg)).not.toBe('#ffffff');
-  expect(l.radius).toBe('16px');
+  expect(l.radius).toBe('18px');
 });

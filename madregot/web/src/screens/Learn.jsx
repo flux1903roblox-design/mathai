@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import clsx from 'clsx';
-import { Flame, Zap, Check, BookOpen, ChevronDown, ChevronLeft, ArrowUp, ArrowDown, School } from 'lucide-react';
+import { Check, BookOpen, ChevronDown, ChevronLeft, ArrowUp, ArrowDown, ArrowLeft, School, Sparkles, Flame } from 'lucide-react';
 import { useApp, useStreak, today } from '@/lib/store.js';
 import { questProgress, goalProgress } from '@/lib/quests.js';
 import { topicsFor, pathColours } from '@/content/topics.js';
@@ -17,8 +17,11 @@ import InstallSheet, { InstallCard } from '@/components/durable/InstallSheet.jsx
 import { showLearnCard } from '@/lib/durable/install.js';
 import { showBackupLine } from '@/lib/durable/vault.js';
 import Chest from '@/components/map/Chest.jsx';
-import { Emblem, EMBLEMS } from '@/components/map/emblems.jsx';
+import { Emblem } from '@/components/map/emblems.jsx';
 import { Button } from '@/components/ui.jsx';
+import Ring, { Count } from '@/components/Ring.jsx';
+import Mascot from '@/components/Mascot.jsx';
+import { useAIStatus, aiAccess } from '@/lib/account.js';
 import RepairCard, { useRepairOn } from '@/components/learn/RepairCard.jsx';
 import { homeCard } from '@/lib/homeCards.js';
 import { routeOf, stairStage, STAGE_NAME, STAGE_N } from '@/learn/recommend.ts';
@@ -33,7 +36,7 @@ import { urgentWork, urgentText } from '@/lib/classWork.js';
 import { chestItem } from '@/lib/wardrobe.js';
 import ClassGoalCard, { ClassGoalMoment } from '@/components/learn/ClassGoalCard.jsx';
 
-import { t as tr } from '@/lib/i18n.js';
+import { t as tr, fmtDate } from '@/lib/i18n.js';
 // the Sunday recap's card (STUDENT-6) loads only from Sunday to Tuesday, and not back from a lesson; the card itself
 // applies the whole rule (lib/recap.js), so the home screen's first download carries none of it
 const RecapCard = lazy(() => import('@/components/learn/RecapCard.jsx'));
@@ -46,24 +49,18 @@ const arrived = new Set();
 // the one-time line about the backup that is on by default (COUNCIL2-24): loaded only while it is due
 const BackupLine = lazy(() => import('@/components/durable/BackupLine.jsx'));
 
-// The path winds gently: each node sits a little to one side of the one before.
-const SWING = [0, 52, 78, 52, 0, -52, -78, -52];
-// After these stops, a small drawing from the unit's own topic (its second and third pieces) sits beside the path: after
-// the second stop and after the fourth, or after the last one in a unit with fewer stops (two stairs and its review).
-const ART_AFTER = { 1: 1, 3: 2 };
-const artAfter = (i, stops) => (i === 1 ? ART_AFTER[1] : i > 1 && i === Math.min(3, stops - 1) ? ART_AFTER[3] : 0);
-// how far from the middle the drawing sits: as far out as the widest swing, so it never meets a stop or its bubble
-const ART_X = SWING[2];
+// v7 (Bevel): the plan is a column of rounded white cards, one per stop, the current one with a black pill; a stop's
+// details open in a sheet that rises from the bottom (components/learn/StairSheet.jsx, the lesson's start), laid out like
+// a workout's plan. The sheet's file and its stylesheet load with the first stop opened, or when the home screen is idle.
+const loadStairSheet = () => import('@/components/learn/StairSheet.jsx');
+const StairSheetLazy = lazy(loadStairSheet);
 
-// the drawings beside the path load after the first screen (components/map/Scenery.jsx; the emblems on the banners are
-// in the first load, map/emblems.jsx): the place keeps its size (.path-art), so nothing moves when one arrives
-const SceneryArt = lazy(() => import('@/components/map/Scenery.jsx').then((m) => ({ default: m.SceneryArt })));
-
-/** A calm drawing from the unit's topic, opposite the swing of the stop above it: no text, no focus, no motion. */
-function PathArt({ topic, piece, x }) {
-  // every unit with an emblem has its two drawings (content.test.js: three pieces a topic)
-  if (!EMBLEMS[topic] || !piece) return null;
-  return <li className="path-art" aria-hidden="true" style={{ '--x': `${x > 0 ? -ART_X : ART_X}px` }}><Suspense fallback={null}><SceneryArt topic={topic} piece={piece} /></Suspense></li>;
+/** A stop's sheet: mounted from the first time it opens (so it closes with its animation), and loaded then. */
+function StairSheet({ open, ...rest }) {
+  const [ever, setEver] = useState(!!open);
+  if (open && !ever) setEver(true);
+  if (!ever) return null;
+  return <Suspense fallback={null}><StairSheetLazy open={open} {...rest} /></Suspense>;
 }
 
 /** How long a card winds up before its lesson opens (ux-motion 2: 60 to 200ms). */
@@ -203,42 +200,50 @@ function Unit({ t, colour, n, nodes, open, setOpen, onStart, currentRef, focusKe
         {/* a unit the student unfolds on this visit lays its stops out one after another (ux-motion 3); the path on
             screen when the map opens is drawn at once */}
         <ol className={clsx('path', unfolded && 'cascade')} data-region="path">
-          {nodes.map((node, i) => {
+          {nodes.map((node) => {
             const key = `${t.id}:${node.kind}:${node.level}`;
             const isOpen = open === key;
             // the plan's next step is this stair (and not the path's current one): it is marked as the next step
             const isNext = key === focusKey && !!focusNext && node.state !== 'current';
-            const x = SWING[i % SWING.length];
             const rec = node.kind === 'node' ? skills[skillId(t.id, node.level)] : null;
             const pct = node.kind === 'node' ? stairProgress(rec, node.parts) : 0;
-            const label = `${node.kind === 'review' ? tr('shell.learn.34') : tr('shell.learn.35', { level: node.level, title: node.title })}. ${node.preview && node.state === 'current' ? tr('shell.learn.previewStop') : node.state === 'done' ? (mastered ? tr('shell.learn.36') : tr('shell.learn.37')) : node.state === 'open' ? tr('shell.learn.38') : node.state === 'current' ? (node.kind === 'node' ? tr('shell.learn.39', { p0: Math.round(pct * 5) }) : tr('shell.learn.40')) : tr('shell.learn.41')}`;
-            // the stop the student is on: מדי stands beside it (on the side toward the middle), and walks in once
+            const status = node.preview && node.state === 'current' ? tr('shell.learn.previewStop') : node.state === 'done' ? (mastered ? tr('shell.learn.36') : tr('shell.learn.37')) : node.state === 'open' ? tr('shell.learn.38') : node.state === 'current' ? (node.kind === 'node' ? tr('shell.learn.39', { p0: Math.round(pct * 5) }) : tr('shell.learn.40')) : tr('shell.learn.41');
+            const label = `${node.kind === 'review' ? tr('shell.learn.34') : tr('shell.learn.35', { level: node.level, title: node.title })}. ${status}`;
+            // what the card says under the stop's name: the stage it is on, in the stair page's words
+            const st = node.kind === 'node' && node.state === 'current' && !node.preview ? stairStage(skillId(t.id, node.level), rec) : null;
+            const sub = st ? `${tr('shell.learn.8')}${STAGE_N[st]}${tr('shell.learn.9')}${STAGE_NAME[st]}` : status;
+            // the stop the student is on: מדי stands on its card, and walks in once
             const here = node.state === 'current' && !node.preview && key === focusKey;
             return [
-              <li key={key} className="path-step" style={{ '--x': `${x}px` }}>
-                {node.state === 'current' && !node.preview && !isOpen && <span className="node-start" aria-hidden="true">{pct > 0 || savedPlace(rec) ? tr('shell.learn.10') : tr('shell.learn.5')}</span>}
-                {isNext && !isOpen && <span className="node-start node-next" aria-hidden="true">{tr('shell.learn.42')}</span>}
+              <li key={key} className={clsx('path-step', here && 'is-here')}>
                 <div className={clsx('node-anchor', node.state === 'current' && !node.preview && 'is-current')} data-stop={key}>
                   <PathNode
                     ref={key === focusKey ? currentRef : undefined}
                     state={node.preview && node.state === 'current' ? 'preview' : node.state} kind={node.kind} parts={node.parts} of={PARTS} pct={pct} mastered={mastered}
                     fillLast={key === focusKey && fresh === t.id && node.parts > 0}
                     celebrate={celebrate === key} unlocking={here && !!arrive?.from && arrive.opened}
+                    title={node.kind === 'review' ? tr('shell.learn.34') : node.title} sub={sub}
                     label={isNext ? tr('shell.learn.43', { label }) : label} expanded={isOpen} onClick={() => setOpen(isOpen ? null : key)}
                   />
-                  {here && <Suspense fallback={null}><Walker side={x > 0 ? 'left' : 'right'} from={arrive?.from} hop={!!arrive && !arrive.from} /></Suspense>}
+                  {/* the current stop's black pill: the card's own call to act (a tap on it opens the stop, as the card does) */}
+                  {node.state === 'current' && !node.preview && <span className="node-start" aria-hidden="true">{pct > 0 || savedPlace(rec) ? tr('shell.learn.10') : tr('shell.learn.5')}</span>}
+                  {isNext && <span className="node-start node-next" aria-hidden="true">{tr('shell.learn.42')}</span>}
+                  {here && <Suspense fallback={null}><Walker side="left" from={arrive?.from} hop={!!arrive && !arrive.from} /></Suspense>}
                 </div>
-                {isOpen && <NodeCard n={node} t={t} onStart={onStart} next={key === focusKey ? focusNext : null} />}
+                <StairSheet open={isOpen} onClose={() => setOpen(null)} n={node} t={t} colour={colour}>
+                  <NodeCard n={node} t={t} onStart={onStart} next={key === focusKey ? focusNext : null} />
+                </StairSheet>
               </li>,
-              // halfway along the unit, a treasure chest sits on the road (not on a unit only previewed)
+              // halfway along the unit, a treasure chest (not on a unit only previewed)
               !preview && node.kind === 'node' && node.level === half && (
-                <li key={`${t.id}:chest`} className="path-step path-chest" style={{ '--x': `${(x + SWING[(i + 1) % SWING.length]) / 2}px` }}>
+                <li key={`${t.id}:chest`} className="path-step path-chest">
                   <Chest open={chest} celebrate={chest && celebrate === key} expanded={open === `${t.id}:chest`}
                     label={tr('shell.learn.46', { p0: chest ? tr('shell.learn.44') : tr('shell.learn.45', { half }) })} onClick={() => setOpen(open === `${t.id}:chest` ? null : `${t.id}:chest`)} />
-                  {open === `${t.id}:chest` && <ChestCard topic={t.id} open={chest} half={half} onTry={onStart} />}
+                  <StairSheet open={open === `${t.id}:chest`} onClose={() => setOpen(null)} n={{ kind: 'chest' }} t={t} colour={colour}>
+                    <ChestCard topic={t.id} open={chest} half={half} onTry={onStart} />
+                  </StairSheet>
                 </li>
               ),
-              artAfter(i, nodes.length) > 0 && <PathArt key={`${t.id}:art${i}`} topic={t.id} piece={artAfter(i, nodes.length)} x={x} />,
             ];
           })}
         </ol>
@@ -259,27 +264,113 @@ const keepsIt = (repair) => (Math.max(1, repair?.left || 0) === 1 ? tr('shell.le
  * The header's flame (PRODUCT2-40): the streak, and while a missed school day can still be repaired, the kept streak
  * with a calm mark, "מחכה", the number the repair card names. Never 0 beside "הרצף של 4 ימים נשמר"; no red, no countdown.
  */
-function StreakStat({ streak }) {
+// v7 (Bevel): the day in three rings under the greeting. The ring of the day is today's XP against the daily goal (the
+// header's XP before), the middle one how far the unit the student is on has come, and the third the week: the streak's
+// number inside, the ring the days of the last seven with learning. Each is a link, as the header's stats were. The rings
+// fill one after another as the screen appears (Ring.jsx), 100ms apart.
+const RING = 92;
+const RING_STROKE = 10;
+
+/** The days with learning among the last seven (today included), for the week's ring. */
+function weekDays(days) {
+  const d = new Date(`${today()}T12:00:00Z`);
+  let n = 0;
+  for (let i = 0; i < 7; i += 1) {
+    const k = d.toISOString().slice(0, 10);
+    if ((days[k]?.lessons || 0) + (days[k]?.stages || 0) > 0 || (days[k]?.xp || 0) > 0) n += 1;
+    d.setUTCDate(d.getUTCDate() - 1);
+  }
+  return n;
+}
+
+/**
+ * The streak's ring (the header's flame before, PRODUCT2-40): the streak, and while a missed school day can still be
+ * repaired, the kept streak with a calm mark, "מחכה", the number the repair card names. Never 0 beside "הרצף של 4 ימים
+ * נשמר"; no red, no countdown.
+ */
+function StreakStat({ streak, days }) {
   const { n, atRisk, repair } = streak;
   const label = atRisk ? tr('shell.learn.streakWaits', { streak: n, keeps: keepsIt(repair) }) : tr('shell.learn.61', { streak: n });
   return (
-    <Link to="/quests" className={clsx('top-stat streak', n > 0 && !atRisk && 'on', atRisk && 'at-risk')} aria-label={label}>
-      <Flame size={24} aria-hidden="true" />{n}{atRisk && <span className="top-stat-risk" aria-hidden="true">{tr('shell.learn.waits')}</span>}
+    <Link to="/quests" className={clsx('top-stat streak day-ring', n > 0 && !atRisk && 'on', atRisk && 'at-risk')} aria-label={label}>
+      <Ring value={weekDays(days)} max={7} size={RING} stroke={RING_STROKE} tone="week" delay={200} disc>
+        <Count value={n} delay={200} className="ring-num" />
+        {atRisk ? <span className="top-stat-risk" aria-hidden="true">{tr('shell.learn.waits')}</span> : <span className="ring-unit">{tr('shell.home.days')}</span>}
+      </Ring>
+      <span className="day-ring-label" aria-hidden="true"><Flame size={14} strokeWidth={2} />{tr('shell.home.ringWeek')}</span>
     </Link>
   );
 }
 
 /**
- * The header's XP: today's XP against the daily goal, by the one rule the quests tab's goal card uses (lib/quests.js
- * goalProgress). It stops at the goal ("20/20", never "35/20"), and a reached goal wears a gold check.
+ * The day's ring: today's XP against the daily goal, by the one rule the quests tab's goal card uses (lib/quests.js
+ * goalProgress). It stops at the goal ("20/20", never "35/20"), and a reached goal wears a check.
  */
 function XpStat({ todayXp, goalXp, xp }) {
   const goal = goalProgress(todayXp, goalXp);
   const label = goal.reached ? tr('shell.learn.goalDone', { goalXp: goal.of, xp }) : tr('shell.learn.62', { todayXp: goal.have, goalXp: goal.of, xp });
   return (
-    <Link to="/quests" className={clsx('top-stat xp', goal.reached && 'is-done')} aria-label={label}>
-      <Zap size={22} aria-hidden="true" /><bdi dir="ltr">{goal.have}<span className="top-stat-of">/{goal.of}</span></bdi>
-      {goal.reached && <span className="top-stat-check" aria-hidden="true"><Check size={14} strokeWidth={3.4} /></span>}
+    <Link to="/quests" className={clsx('top-stat xp day-ring', goal.reached && 'is-done')} aria-label={label}>
+      <Ring value={goal.have} max={goal.of} size={RING} stroke={RING_STROKE} tone="day" disc>
+        <bdi dir="ltr" className="ring-val"><Count value={goal.have} className="ring-num" /><span className="top-stat-of">/{goal.of}</span></bdi>
+        <span className="ring-unit">XP</span>
+      </Ring>
+      <span className="day-ring-label" aria-hidden="true">{goal.reached && <span className="top-stat-check"><Check size={12} strokeWidth={3} /></span>}{tr('shell.home.ringDay')}</span>
+    </Link>
+  );
+}
+
+/** The unit's ring: the stages done of the unit the student is on, as a share; it opens that unit's guide. */
+function UnitStat({ t, prog }) {
+  if (!t) return null;
+  const pct = prog.of ? Math.round((prog.stages / prog.of) * 100) : 0;
+  return (
+    <Link to={`/topic/${t.id}`} className="top-stat mastery day-ring" aria-label={tr('shell.home.masteryOf', { title: t.title, stages: prog.stages, of: prog.of })}>
+      <Ring value={prog.stages} max={prog.of || 1} size={RING} stroke={RING_STROKE} tone="good" delay={100} disc>
+        <bdi dir="ltr" className="ring-val"><Count value={pct} delay={100} className="ring-num" /><span className="top-stat-of">%</span></bdi>
+      </Ring>
+      <span className="day-ring-label" aria-hidden="true">{tr('shell.home.ringMastery')}</span>
+    </Link>
+  );
+}
+
+/** The greeting by the hour: morning, midday, evening or night. */
+function greeting(name) {
+  const h = new Date().getHours();
+  const key = h >= 5 && h < 12 ? 'morning' : h >= 12 && h < 17 ? 'noon' : h >= 17 && h < 22 ? 'evening' : 'night';
+  return tr(`shell.home.${key}`, { name });
+}
+
+/**
+ * מדי's insight (Bevel's coach card): what comes next on the stair the student is on, in one or two lines, and a
+ * round arrow that opens that stair's sheet. Shown when no more important card stands above the plan.
+ */
+function Insight({ t, node, rec, onOpen }) {
+  if (!t || !node || node.kind !== 'node') return null;
+  const st = stairStage(skillId(t.id, node.level), rec);
+  return (
+    <section className="insight" aria-labelledby="insight-title">
+      <h2 className="insight-title" id="insight-title"><Mascot size={26} mood="happy" still className="insight-madi" />{tr('shell.home.insightNext')}</h2>
+      <p className="insight-text">{tr('shell.home.insightText', { unit: t.title, level: node.level, stair: node.title, n: STAGE_N[st], stage: STAGE_NAME[st] })}</p>
+      <div className="insight-foot">
+        <span className="insight-from">{tr('shell.home.insightFrom')}</span>
+        <button type="button" className="round-btn insight-go" onClick={onOpen} aria-label={tr('shell.home.insightOpen')}><ArrowLeft size={20} strokeWidth={1.9} aria-hidden="true" /></button>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * "שאלו את מדי כל דבר": the helper's way in, floating over the bottom of the home screen like Bevel's ask bar. It opens
+ * the helper's tab; while the tutor is not open yet (its evaluation, lib/account.js 'soon') it says so.
+ */
+function AskBar() {
+  const soon = useAIStatus((s) => aiAccess('chat', s.status).state === 'soon');
+  return (
+    <Link to="/assistant" className="ask-bar">
+      <Mascot size={30} mood="idle" still className="ask-madi" />
+      <span className="ask-text">{tr('shell.home.ask')}</span>
+      {soon ? <span className="ask-soon">{tr('shell.home.soon')}</span> : <Sparkles size={18} strokeWidth={1.9} aria-hidden="true" className="ask-spark" />}
     </Link>
   );
 }
@@ -370,7 +461,6 @@ function LearnMap() {
   const [install, setInstall] = useState(false);
   const installHintAt = useApp((s) => s.durable?.installHintAt);
   const currentRef = useRef(null);
-  const jumpRef = useRef(null);
   const firstView = useRef(true);
   // the grade's own units, and above them the fractions floor while it is on (the floor check or the student put it there)
   const own = topicsFor(view);
@@ -422,6 +512,8 @@ function LearnMap() {
   const card = homeCard({ repair: repairOn, work: !!urgent, next: !!banner, install: installOn });
 
   useEffect(() => { settleStreak(); }, [settleStreak]);
+  // the stop's sheet loads ahead while the home screen is idle, so a tap on a stop opens it at once
+  useEffect(() => { const id = setTimeout(() => { loadStairSheet().catch(() => {}); }, 1200); return () => clearTimeout(id); }, []);
   // The screen opens at the top of the path; back from a lesson, or on another grade, it opens on the place to continue from.
   // On a fresh open the screen opens at the top, unless the plan's next stair is out of view: then it opens on it. With a
   // card above the path it stays at the top: the card is the most important thing today (and the repair card's button goes
@@ -440,32 +532,12 @@ function LearnMap() {
   }, [view]);
   useEffect(() => {
     const el = currentRef.current; if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-    const io = new IntersectionObserver(([e]) => setAway(e.isIntersecting ? null : e.boundingClientRect.top < 0 ? 'up' : 'down'), { threshold: 0.4 });
+    // the bottom 150px are the tab bar and the ask bar (v7): a stop behind them is out of view
+    const io = new IntersectionObserver(([e]) => setAway(e.isIntersecting ? null : e.boundingClientRect.top < 0 ? 'up' : 'down'), { threshold: 0.4, rootMargin: '0px 0px -150px 0px' });
     io.observe(el);
     return () => io.disconnect();
   }, [view, path]);
 
-  // the way back to the current stop floats at the end side (no emblem lives there: a banner's emblem and a folded row's
-  // are at the start), and it steps aside while a unit's banner passes under it, so it never covers the banner's emblem
-  // or its guide link (PRODUCT2-40). Checked before the button is first painted, so it never flashes over a banner
-  useLayoutEffect(() => {
-    const btn = jumpRef.current; if (!btn) return undefined;
-    let raf = 0;
-    const check = () => {
-      raf = 0;
-      const b = btn.getBoundingClientRect();
-      const over = [...document.querySelectorAll('.learn [data-region="banner"]')].some((el) => {
-        const r = el.getBoundingClientRect();
-        return r.bottom > b.top && r.top < b.bottom && r.right > b.left && r.left < b.right;
-      });
-      btn.toggleAttribute('data-over', over);
-    };
-    const later = () => { if (!raf) raf = requestAnimationFrame(check); };
-    check();
-    window.addEventListener('scroll', later, { passive: true });
-    window.addEventListener('resize', later);
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', later); window.removeEventListener('resize', later); };
-  }, [away]);
 
   // A stair's card launches its lesson (ux-motion 2): a short wind-up, the card dipping 4px, before the screen goes; a
   // second tap meanwhile is the same launch. Under reduced motion, and from anywhere but a card, it goes at once.
@@ -479,16 +551,22 @@ function LearnMap() {
   };
   const otherGrade = view === '7' ? '8' : '7';
   const backupLine = useApp((s) => showBackupLine(s.backup));
+  // the unit and the stop the student is on: the middle ring and מדי's insight
+  const focusT = topics.find((x) => x.id === focus.topic) || null;
+  const skillsNow = useApp((s) => s.learn.skills);
+  const focusProg = focusT ? unitProgress(focusT.id, path, skillsNow) : null;
+  const focusNode = units.find((u) => u.id === focus.topic)?.nodes?.find((x) => `${focus.topic}:${x.kind}:${x.level}` === focusKey) || null;
+  const focusRec = useApp((s) => (focusNode?.kind === 'node' ? s.learn.skills[skillId(focus.topic, focusNode.level)] : null));
+  const now = new Date();
 
   return (
     <div className="learn">
       <header className="learn-top" data-region="header">
         {/* the page's heading for a screen reader's list of headings (COUNCIL2-8); the look stays the bar's */}
         <h1 className="visually-hidden">{tr('shell.learn.56')}{view === '7' ? tr('shell.learn.57') : tr('shell.learn.58')}</h1>
+        <p className="learn-date"><span>{fmtDate(now, { weekday: 'long' })}</span><b>{fmtDate(now, { day: 'numeric', month: 'long' })}</b></p>
         <button type="button" className="grade-switch" onClick={() => { setView(otherGrade); setOpen(null); setUnfolded([]); }} aria-label={tr('shell.learn.59', { p0: view === '7' ? tr('shell.learn.57') : tr('shell.learn.58'), p1: otherGrade === '7' ? tr('shell.learn.57') : tr('shell.learn.58') })}>{tr('shell.learn.60')}{view === '7' ? tr('shell.learn.57') : tr('shell.learn.58')}<ChevronDown size={18} aria-hidden="true" />
         </button>
-        <StreakStat streak={streak} />
-        <XpStat todayXp={todayXp} goalXp={goalXp} xp={xp} />
       </header>
       <OfflineChip />
       {card === 'work' && (
@@ -504,9 +582,18 @@ function LearnMap() {
       <InstallSheet open={install} onOpenChange={setInstall} />
       {/* the class reached a week's goal this student added to: a short shared moment, once (STUDENT-4) */}
       <ClassGoalMoment />
+      {/* the day at a glance (Bevel's home): the greeting, then three rings */}
+      <section className="learn-hero">
+        <p className="learn-hello">{greeting(profile.name)}</p>
+        <div className="day-rings">
+          <XpStat todayXp={todayXp} goalXp={goalXp} xp={xp} />
+          {focusProg && <UnitStat t={focusT} prog={focusProg} />}
+          <StreakStat streak={streak} days={days} />
+        </div>
+      </section>
 
       <div className="learn-layout">
-      <div className="learn-body">
+      <div className="learn-body cascade">
         {/* a missed school day: two items today keep the streak (STUDENT-5); closed for the day with its X */}
         {card === 'repair' && <RepairCard />}
         {/* the Sunday recap (STUDENT-6): Sunday to Tuesday after a week with learning, once, never right after a lesson */}
@@ -514,7 +601,10 @@ function LearnMap() {
         {/* the next step when it is not a stop of the map (the missions tab leads with it too); while the repair card is
             up, its button already goes to this same next step */}
         {card === 'next' && <NextBanner item={banner} onGo={() => onStart(banner.to)} />}
-        {/* the home screen is the path, as on Duolingo: units under their sticky banners, the current stop marked */}
+        {/* with no card more important, מדי's insight: what comes next on the stair the student is on */}
+        {!card && !recapHere && <Insight t={focusT} node={focusNode} rec={focusRec} onOpen={() => setOpen(focusKey)} />}
+        {/* the plan: units, each a heading over its stops as rounded cards, the current stop with a black pill */}
+        <h2 className="plan-title">{tr('shell.home.plan')}</h2>
         {units.map(({ id, mode, nodes }) => {
           const t = topics.find((x) => x.id === id);
           const mastered = (path[id]?.reviews || 0) > 0;
@@ -535,11 +625,16 @@ function LearnMap() {
       <SidePanel streak={streak} todayXp={todayXp} goalXp={goalXp} freezes={freezes} days={days} />
       </div>
 
-      {away && (
-        <button type="button" ref={jumpRef} className="jump-current" onClick={() => currentRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })} aria-label={tr('shell.learn.65')}>
-          {away === 'up' ? <ArrowUp size={26} aria-hidden="true" /> : <ArrowDown size={26} aria-hidden="true" />}
-        </button>
-      )}
+      {/* the bottom row over the tab bar (v7): the ask bar, and beside it, while the current stop is out of view, the round
+          way back to it, so it never floats over the plan's cards (PRODUCT2-40's "never covers a unit's emblem") */}
+      <div className="ask-row">
+        <AskBar />
+        {away && (
+          <button type="button" className="jump-current" onClick={() => currentRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })} aria-label={tr('shell.learn.65')}>
+            {away === 'up' ? <ArrowUp size={24} strokeWidth={1.9} aria-hidden="true" /> : <ArrowDown size={24} strokeWidth={1.9} aria-hidden="true" />}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

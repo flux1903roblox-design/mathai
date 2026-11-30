@@ -1,0 +1,295 @@
+/* ======================================================================================================
+   v7: the Bevel layer (Nov 2026, the owner's reference: Bevel, an iOS health coach). Loaded after canon.css and before
+   dark.css (main.jsx), so it has the last word on the shared parts: a grouped light-grey page, white cards with a large
+   radius and a soft wide shadow, hairline dividers, black pills for the one action, round white icon buttons, segmented
+   pills, rings, metric and insight cards, an iOS-like tab bar with thin line icons. A press scales a control to 0.97 and
+   springs it back. Everything that moves here is transform or opacity, and under reduced motion tokens.css cuts every
+   transition and animation to nothing. The screens loaded on demand keep their own rules in styles/lazy/.
+   ====================================================================================================== */
+
+/* ---------------------------------------------------------------- page and type */
+html { background: var(--paper); }
+body { background: var(--paper) linear-gradient(180deg, var(--page-top), var(--paper) min(70vh, 560px)) no-repeat; }
+body { -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, .screen-bar-title, .hub-card-title, .card-title, .set-head, .h-section, .section > h2, .unit-title, .node-card-title, .empty-title, .done-title, .fb-title, .top-stat, .grade-switch, .node-start, .btn, .tab, .key, .slot, .qbar-text, .me-stat dd, .q-title {
+  font-weight: 700; letter-spacing: -0.01em;
+}
+.btn, .tab, .key, .grade-switch, .node-start { font-weight: 600; letter-spacing: 0; }
+.num, .ring-num, .metric-num { font-variant-numeric: tabular-nums; }
+.h-section, .set-head, .section > h2, .plan-title { font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: var(--ink); }
+
+/* ---------------------------------------------------------------- cards: white, round, a soft wide shadow, no edge */
+.card, .hub-card, .hub-rows, .side-card, .quest-card, .me-stat, .kpi, .state-card, .guide-card, .mastery-map, .jclimb, .section-card,
+.node-card, .next-banner, .repair-card, .install-card, .insight {
+  background: var(--card-bg); border: 0; border-radius: var(--r-card); box-shadow: var(--shadow-card); color: var(--ink);
+}
+.hub-rows > li + li { border-top: 1px solid var(--rule); }
+
+/* a card or a row you tap answers like a button: down to 0.98, then back with a little spring */
+.pressable, .hub-row, .node, .unit-row-btn, .section-card, .chest, .ask-bar, .day-ring .ring, .jstage {
+  transition: scale var(--duration-squash) var(--ease-spring), box-shadow var(--duration-quick) var(--ease-out), background-color var(--duration-quick) var(--ease-out);
+}
+.pressable:active, .hub-row:active, .node:active, .unit-row-btn:active, .chest:active, .ask-bar:active, .day-ring:active .ring { scale: var(--squash-soft); }
+
+/* ---------------------------------------------------------------- buttons: the one action is a black pill */
+.btn {
+  --lip: 0px; min-height: 52px; border: 0; border-radius: 999px; box-shadow: none; margin-bottom: 0; font-size: 1.0625rem;
+  transition: scale var(--duration-squash) var(--ease-spring), transform var(--duration-press) var(--ease-out), background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out), opacity var(--duration-quick) var(--ease-out);
+}
+.btn:active:not(:disabled) { transform: none; scale: var(--squash-soft); box-shadow: none; }
+.btn.is-busy:active, .btn.is-done:active { transform: none; box-shadow: none; }
+.btn-lg { min-height: 56px; font-size: 1.125rem; }
+.btn-sm { min-height: 44px; font-size: 1rem; border-radius: 999px; }
+.btn-primary, .btn-good, .btn-bad, .btn-warm, .node-card .btn-primary { --btn-bg: var(--action); --btn-ink: var(--on-action); --btn-line: transparent; background: var(--action); color: var(--on-action); }
+.btn-primary, .btn-primary:active:not(:disabled) { box-shadow: none; }
+.btn-primary:active:not(:disabled), .btn-good:active:not(:disabled), .btn-bad:active:not(:disabled) { background: var(--action-press); }
+.btn-secondary, .node-card .btn-secondary { --btn-bg: var(--surface); --btn-ink: var(--ink); background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule-strong); }
+.btn-ghost, .node-card .btn-ghost { --btn-ink: var(--ink-2); color: var(--ink-2); background: transparent; box-shadow: none; }
+.btn-ai { --btn-bg: var(--ai-tint); --btn-ink: var(--ai-ink); box-shadow: none; }
+.btn-danger { --btn-bg: var(--bad); --btn-ink: var(--on-bad); }
+.btn:disabled, .btn-primary:disabled { --btn-bg: var(--disabled-bg); --btn-ink: var(--disabled-ink); background: var(--disabled-bg); color: var(--disabled-ink); box-shadow: none; }
+.btn:focus-visible, .node:focus-visible, .chest:focus-visible, .ask-bar:focus-visible, .day-ring:focus-visible { outline: 3px solid var(--select); outline-offset: 3px; }
+.link-btn, a { color: var(--select-ink); }
+
+/* round white icon buttons (back, close, info), 44px, a thin line icon */
+.icon-btn, .round-btn {
+  display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+  background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card);
+  transition: scale var(--duration-squash) var(--ease-spring), background-color var(--duration-quick) var(--ease-out);
+}
+.icon-btn:active, .round-btn:active { scale: var(--squash-soft); }
+.icon-btn svg, .round-btn svg { stroke-width: 1.8; }
+.icon-btn-spacer { width: 44px; }
+
+/* ---------------------------------------------------------------- a pushed screen's bar: round back, centred title;
+   clear over the page at the top, frosted glass with a hairline once the content scrolls under it */
+.screen-bar {
+  position: sticky; top: 0; z-index: 10; min-height: 60px; margin: calc(-1 * var(--s2)) calc(-1 * var(--s4)) 0; padding: var(--s2) var(--s4);
+  background: transparent; border-bottom: 0; box-shadow: none;
+}
+.screen-bar-title { font-size: 1.0625rem; line-height: 1.35; font-weight: 600; }
+.screen-bar .icon-btn { color: var(--ink); }
+@supports (animation-timeline: scroll()) {
+  .screen-bar, .lesson-top { animation-name: bar-glass; animation-timing-function: var(--ease-out); animation-fill-mode: both; animation-timeline: scroll(root); animation-range: 0 32px; }
+}
+@supports not (animation-timeline: scroll()) {
+  .screen-bar { background: var(--glass); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
+}
+@keyframes bar-glass {
+  from { background-color: transparent; box-shadow: 0 1px 0 transparent; }
+  to { background-color: var(--glass); box-shadow: 0 1px 0 var(--rule); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  @keyframes bar-glass { to { background-color: var(--paper); box-shadow: 0 1px 0 var(--rule); } }
+}
+.screen-foot { background: var(--paper); border-top: 0; }
+
+/* ---------------------------------------------------------------- the tab bar: frosted, thin line icons with names */
+.tabbar {
+  background: var(--glass); border-top: 1px solid var(--rule); box-shadow: none;
+  -webkit-backdrop-filter: blur(24px) saturate(1.8); backdrop-filter: blur(24px) saturate(1.8);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .tabbar { background: var(--surface); } }
+.tab, .tabbar .tab { transition: scale var(--duration-squash) var(--ease-spring), background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out); gap: 3px; min-height: 54px; padding: 6px 2px 4px; border-radius: 16px; color: var(--ink-2); background: transparent; box-shadow: none; font-size: 0.875rem; font-weight: 500; }
+.tabbar .tab svg { width: 25px; height: 25px; stroke-width: 1.6; }
+.tabbar .tab.active { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); box-shadow: none; }
+.tabbar .tab.active svg { stroke-width: 2; transform: none; }
+.tab:active { scale: var(--squash-soft); }
+@media (min-width: 960px) {
+  .tabbar { background: var(--surface); }
+  .tabbar .tab { gap: 12px; font-size: 1rem; padding: 10px 14px; }
+  .tabbar .tab svg { width: 22px; height: 22px; }
+  .tabbar .tab.active { background: var(--track); }
+}
+
+/* ---------------------------------------------------------------- segmented pills: the chosen one black, the rest grey */
+.segmented { gap: var(--s2); }
+.seg {
+  min-height: 44px; min-width: 0; padding: 0 var(--s3); border: 1.5px solid var(--control-line); border-radius: 999px; margin-bottom: 0; background: transparent; color: var(--ink-2);
+  box-shadow: none; font-weight: 600; transition: background-color var(--duration-quick) var(--ease-out), color var(--duration-quick) var(--ease-out), transform var(--duration-squash) var(--ease-out), scale var(--duration-squash) var(--ease-spring);
+}
+.seg:active { transform: none; scale: var(--squash-soft); box-shadow: none; }
+.seg.on, .seg[aria-pressed="true"], .seg[aria-checked="true"] { background: var(--action); color: var(--on-action); box-shadow: none; border-color: var(--action); }
+
+/* chips: white rounded cards */
+.chip { min-height: 36px; padding: 0 var(--s3); border: 0; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink); font-weight: 600; }
+
+/* inputs: a white field with a 3:1 edge; the focus a blue-violet ring */
+.input { border: 1.5px solid var(--control-line); border-radius: 14px; background: var(--surface); }
+.input:focus { border-color: var(--select); background: var(--surface); box-shadow: 0 0 0 4px var(--select-tint); }
+
+/* progress bars: thin, round, a green fill on a light track */
+.bar { height: 8px; background: var(--track); border-radius: 999px; }
+.bar i, .bar > div > div { background: linear-gradient(90deg, var(--ring-good-a), var(--ring-good-b)); border-radius: 999px; }
+.segs .seg-step { background: var(--track); }
+.segs .rs-done, .segs .rs-mastered, .segs .seg-step.done { background: var(--good); }
+
+/* toasts: a white card */
+.app-toaster [data-sonner-toast][data-styled="true"] { border: 0; border-radius: 18px; box-shadow: var(--shadow-lift); background: var(--surface); }
+
+/* ---------------------------------------------------------------- rings (components/Ring.jsx) */
+.ring { position: relative; display: inline-grid; place-items: center; flex: none; width: var(--ring-size); height: var(--ring-size); }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; overflow: visible; }
+.ring-disc { border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-card); }
+.ring-disc svg { inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); }
+.ring-track { fill: none; stroke: var(--track); }
+.ring-fill { fill: none; stroke-linecap: round; transition: stroke-dashoffset var(--duration-ring) var(--ease-smooth-out) var(--ring-delay, 0ms), opacity var(--duration-quick) var(--ease-out) var(--ring-delay, 0ms); }
+.ring-a { stop-color: var(--ring-a); }
+.ring-b { stop-color: var(--ring-b); }
+.ring-day { --ring-a: var(--ring-day-a); --ring-b: var(--ring-day-b); --ring-ink: var(--day-ink); }
+.ring-good { --ring-a: var(--ring-good-a); --ring-b: var(--ring-good-b); --ring-ink: var(--good-ink); }
+.ring-week { --ring-a: var(--ring-week-a); --ring-b: var(--ring-week-b); --ring-ink: var(--week-ink); }
+.ring-unit { --ring-a: var(--c, var(--brand)); --ring-b: var(--c-ink, var(--brand-d)); --ring-ink: var(--c-ink, var(--brand-d)); }
+.ring-in { position: relative; display: flex; flex-direction: column; align-items: center; line-height: 1; text-align: center; }
+.ring-val { display: inline-flex; align-items: baseline; }
+.ring-num { font-size: 1.625rem; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.ring-unit, .ring-val .top-stat-of { font-size: 0.875rem; line-height: 1.2; font-weight: 600; color: var(--ink-2); }
+
+/* insight cards (Bevel's coach card): a bold title with מדי small beside it, two lines, the source and an arrow */
+.insight { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px 12px; }
+.insight-title { display: flex; align-items: center; gap: 8px; font-size: 1.0625rem; line-height: 1.35; font-weight: 700; color: var(--ink); }
+.insight-madi { flex: none; }
+.insight-text { font-size: 1rem; line-height: 1.5; color: var(--ink); }
+.insight-foot { display: flex; align-items: center; justify-content: space-between; color: var(--ink-2); font-size: 0.875rem; }
+.insight-go { box-shadow: none; background: var(--paper); }
+.insight.is-accent { box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--select) 30%, transparent), var(--shadow-card); }
+
+/* skeletons: a soft shimmer instead of a spinner while content loads */
+.skeleton { border-radius: var(--r-card); background: linear-gradient(100deg, var(--track) 30%, var(--surface) 50%, var(--track) 70%) 0 0 / 300% 100%; animation: shimmer var(--duration-shimmer) var(--ease-in-out) infinite; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+/* ======================================================================================================
+   home (Learn.jsx): the date and the grade, the greeting, three rings, מדי's insight, the plan as cards, the ask bar
+   ====================================================================================================== */
+.learn { background: transparent; }
+.learn-top {
+  position: static; height: auto; min-height: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) max(var(--s5), env(safe-area-inset-right, 0px)) 0 max(var(--s5), env(safe-area-inset-left, 0px));
+  background: transparent; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.learn-date { display: flex; flex-direction: column; line-height: 1.3; }
+.learn-date span { font-size: 0.875rem; color: var(--ink-2); }
+.learn-date b { font-size: 1.125rem; font-weight: 600; color: var(--ink); }
+.grade-switch { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin: 0; padding: 0 var(--s4); border: 0; border-radius: 999px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); font-size: 0.9375rem; }
+.grade-switch svg { color: var(--ink-2); }
+.learn-hero { max-width: 560px; margin: 0 auto; padding: var(--s3) max(var(--s5), env(safe-area-inset-right, 0px)) 0 max(var(--s5), env(safe-area-inset-left, 0px)); }
+.learn-hello { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.day-rings { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); margin-top: var(--s5); }
+.day-ring, .top-stat.day-ring { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; padding: 0; border-radius: 20px; text-decoration: none; color: var(--ink); font-size: inherit; background: none; box-shadow: none; }
+.day-ring-label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.9375rem; line-height: 1.3; font-weight: 500; color: var(--ink-2); }
+.day-ring-label svg, .top-stat .day-ring-label svg { width: 14px; height: 14px; color: var(--week-ink); fill: none; }
+.top-stat-check { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--good); color: var(--on-good); }
+.top-stat.xp .top-stat-check svg { color: var(--on-good); fill: none; }
+.top-stat-risk { margin-top: 2px; padding: 1px 8px; border-radius: 999px; background: var(--week-tint); color: var(--week-ink); font-size: 0.875rem; line-height: 1.3; font-weight: 700; }
+@media (max-width: 340px) { .learn-hello { font-size: 1.5rem; } .day-rings { gap: 4px; } .ring-num { font-size: 1.375rem; } }
+
+.learn-body { max-width: 560px; gap: var(--s4); padding: var(--s5) max(var(--s4), env(safe-area-inset-right, 0px)) var(--s6) max(var(--s4), env(safe-area-inset-left, 0px)); }
+.plan-title { margin: var(--s3) 2px 0; }
+
+/* a unit: a quiet heading over its stops (no banner); its emblem on a small white tile, its count, a thin bar */
+.unit { display: flex; flex-direction: column; gap: var(--s3); }
+.unit-head, .unit .unit-head {
+  position: static; display: flex; align-items: center; gap: var(--s3); margin: 0; padding: 0 2px; border: 0; border-radius: 0;
+  background: none; color: var(--ink); box-shadow: none;
+}
+.unit-head .emblem, .unit-row .emblem { width: 44px; height: 44px; border-radius: 14px; background: var(--surface); box-shadow: var(--shadow-card); }
+.unit-head .emblem svg, .unit-row .emblem svg { width: 32px; height: 32px; }
+.unit-title, .unit-head .unit-title { font-size: 1.125rem; line-height: 1.3; font-weight: 700; color: var(--ink); }
+.unit-label { font-size: 0.875rem; line-height: 1.4; font-weight: 500; color: var(--ink-2); }
+.unit-bar { position: relative; height: 4px; margin-top: 6px; border-radius: 999px; background: var(--track); overflow: hidden; }
+.unit-bar > i { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 999px; background: var(--c, var(--brand)); transition: width var(--duration-slow) var(--ease-smooth-out); }
+.unit-guide { display: grid; place-items: center; flex: none; text-decoration: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-card); }
+.unit-guide span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.unit-guide svg { width: 20px; height: 20px; stroke-width: 1.8; }
+.unit-world { margin: 0; padding: 0; border-radius: 0; background: none; }
+.path, .unit .path { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.path-step { position: relative; display: block; transform: none; }
+.node-anchor { position: relative; }
+.node-slot, .node-slot.is-review { display: block; width: auto; height: auto; margin: 0; }
+.node-halo, .node-marks, .node-current::before { display: none; }
+
+/* a stop: a white card, its mark in a small circle at the start, its name and where it stands beside it */
+.node, .node-current, .node-done, .node-locked, .node-open, .node-mastered {
+  --face: auto; display: flex; align-items: center; gap: 14px; width: 100%; height: auto; min-height: 72px; margin: 0; padding: 12px 16px;
+  border: 0; border-radius: 20px; background: var(--card-bg); color: var(--ink); text-align: start; box-shadow: var(--shadow-card); overflow: visible;
+}
+.node:active, .node-current:active, .node-done:active, .node-mastered:active, .node-open:active { box-shadow: var(--shadow-card); scale: none; }
+.node-dot { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--c-tint, var(--brand-tint)); color: var(--c-ink, var(--brand-d)); }
+.node-glyph { width: 20px; height: 20px; }
+.node-done .node-dot { background: var(--c, var(--brand)); color: var(--on-brand); box-shadow: 0 0 0 var(--stop-ring) var(--c-ink, var(--brand-d)); }
+.node-mastered .node-dot { background: var(--gold); color: var(--on-gold-ink); box-shadow: 0 0 0 2px var(--gold-ink); } /* gold is 2:1 on a card: its 2px ring in the darker gold */
+.node-locked .node-dot { background: var(--track); color: var(--ink-3); }
+.node-open .node-dot { background: var(--surface); box-shadow: inset 0 0 0 2.5px var(--c, var(--brand)); }
+.node-current .node-dot { background: radial-gradient(closest-side, var(--surface) 76%, transparent 79%), conic-gradient(var(--c-ink, var(--brand-d)) var(--pct, 0%), var(--track) 0); }
+.node-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.node-title { font-size: 1.0625rem; line-height: 1.35; font-weight: 600; color: var(--ink); }
+.node-sub { font-size: 0.875rem; line-height: 1.4; color: var(--ink-2); }
+.node-locked .node-title { color: var(--ink-2); }
+.is-current .node { padding-inline-end: 112px; }
+.is-review .node-glyph { width: 22px; height: 22px; }
+.node-unlock { inset: 14px auto auto auto; inset-inline-start: 16px; width: 44px; height: 44px; }
+.node-unlock svg { width: 22px; height: 22px; }
+
+/* the current stop's black pill (and the plan's next step, quieter) */
+.node-start, .node-start.node-next {
+  position: absolute; white-space: nowrap; inset-inline-end: 14px; top: 50%; bottom: auto; z-index: 2; translate: 0 -50%; transform: none; padding: 9px 18px;
+  border: 0; border-radius: 999px; background: var(--action); color: var(--on-action); font-size: 0.9375rem; line-height: 1.3; pointer-events: none; box-shadow: none; animation: none;
+}
+.node-start::after { content: none; }
+.node-start.node-next { background: var(--select-tint); color: var(--select-ink); }
+.path-step:has(.node-next) .node { padding-inline-end: 112px; }
+
+/* מדי stands on the current stop's card, over its pill */
+.path-walker, .path-walker.is-left, .path-walker.is-right { position: absolute; top: -20px; bottom: auto; inset-inline-end: 30px; z-index: 3; width: 34px; margin: 0; pointer-events: none; }
+.path-walker .mascot { display: block; max-width: none; width: 34px; height: auto; }
+.path-step.is-here { margin-top: 12px; }
+
+/* the chest halfway: a small card */
+.path-chest { display: flex; justify-content: center; }
+.chest { display: grid; place-items: center; width: 56px; height: 56px; margin: 0; border: 0; border-radius: 18px; background: var(--surface); color: var(--ink-3); box-shadow: var(--shadow-card); }
+.chest.is-open { background: var(--day-tint); color: var(--day-ink); box-shadow: var(--shadow-card); }
+.chest svg { width: 26px; height: 26px; stroke-width: 1.8; }
+.chest:active { translate: none; box-shadow: var(--shadow-card); }
+.chest:active svg { transform: none; }
+
+/* a folded unit: one card row */
+.unit-row { margin: 0; }
+.unit-row-btn { display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 68px; padding: 12px 16px; border: 0; border-radius: 20px; background: var(--card-bg); color: var(--ink); box-shadow: var(--shadow-card); text-align: start; }
+.unit-row .unit-title { color: var(--ink); font-size: 1.0625rem; }
+.unit-row-go { color: var(--ink-3); }
+.unit.is-preview .path { padding-bottom: 0; }
+.unit-more { display: flex; gap: 6px; margin: 0 auto; }
+.path-end { display: flex; flex-direction: column; align-items: center; gap: var(--s2); padding: var(--s2) 0 var(--s4); text-align: center; }
+
+/* the bottom row: the ask bar, frosted, over the bottom of the home screen above the tab bar, and beside it the round
+   way back to the current stop while that stop is out of view */
+.ask-row {
+  position: sticky; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 11; display: flex; align-items: center; gap: 10px;
+  width: calc(100% - 2 * var(--s4)); max-width: 528px; margin: 0 auto var(--s4);
+}
+.ask-bar {
+  display: flex; flex: 1; min-width: 0; align-items: center; gap: 10px; min-height: 54px; padding: 8px 18px 8px 10px; border-radius: 999px;
+  background: var(--glass); color: var(--ink-2); text-decoration: none; box-shadow: var(--shadow-lift);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .ask-bar { background: var(--surface); } }
+.ask-madi { flex: none; }
+.ask-text { flex: 1; min-width: 0; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ask-spark { flex: none; color: var(--select-ink); }
+.ask-soon { flex: none; padding: 2px 10px; border-radius: 999px; background: var(--track); color: var(--ink-2); font-size: 0.875rem; font-weight: 600; }
+.ask-row .jump-current {
+  position: static; inset: auto; display: grid; place-items: center; flex: none; width: 54px; height: 54px; margin: 0; padding: 0; border: 0; border-radius: 50%;
+  background: var(--glass); color: var(--ink); box-shadow: var(--shadow-lift); -webkit-backdrop-filter: blur(20px) saturate(1.8); backdrop-filter: blur(20px) saturate(1.8);
+  transition: scale var(--duration-squash) var(--ease-spring);
+}
+.ask-row .jump-current:active { transform: none; scale: var(--squash-soft); }
+@media (min-width: 960px) { .ask-row { bottom: var(--s5); } }
+
+/* the cards above the plan in the insight's look */
+.next-banner, .repair-card, .install-card { margin: 0; padding: 16px 18px; }
+.repair-card { padding-inline-end: 52px; }
+.next-banner-title { font-size: 1.0625rem; font-weight: 700; }
+.quest-icon, .hub-card-icon, .hub-row-icon, .exam-cta-icon, .qk-repair, .qk-review, .qk-mastery, .qk-new, .qk-continue, .qk-prereq, .qk-exam { border-radius: 50%; box-shadow: none; }
+.node-card { display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4); }
+.node-card .btn-primary { font-size: 1.125rem; min-height: 56px; }

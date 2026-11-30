@@ -1,50 +1,63 @@
-/* Madregot tokens, v6 "clay" (Nov 2026, DESIGN.md): a white page, chunky clay cards, buttons and stops with a light
-   edge on top and a solid lip under them, Fredoka for display. The ink is a navy pen #141A3A, and the one brand colour is
-   an indigo #5A4BFF (white text 5.4:1, 3.1:1 on the night card) for buttons, selection,
-   progress and the current stop. The other colours each keep one job: green correct, red "not yet", gold XP and
-   achievements, orange the streak, and a highlighter yellow (--hl) behind what is new or today. Each unit has its own
-   colour (see units). Rubik for reading (body 17px, nothing below 14px), Fredoka for headings, buttons, numbers and tabs. 4px grid. */
+/* Madregot tokens, v7 "Bevel" (Nov 2026, the owner's reference: Bevel, an iOS health coach). A grouped light-grey page
+   (#f2f2f7) with white cards of a large radius and a very soft wide shadow, hairline dividers, the phone's own font
+   (SF Pro / SF Hebrew on Apple, Roboto and Noto Sans Hebrew on Android, Segoe UI on Windows: no webfont is downloaded).
+   Big confident numbers with small grey units. Neutral everywhere but for a few saturated domain colours on rings, icons
+   and status text: מדרגות's green for "good" and the stair you master, an orange for the day (XP, today's mission) and
+   a blue-violet for the week (the streak). The primary action is a black pill; icon buttons are round and white.
+   The dark theme is a deep navy with translucent cards (dark.css). Units keep their colours (see units). 4px grid. */
 :root {
   color-scheme: light;
 
   /* ground and ink. Every colour on screen comes from a token here (scripts/check-colors.mjs keeps it so). */
-  --paper: #ffffff;     /* the page: html, body, sticky bars and footers that are part of the page */
-  --surface: #ffffff;   /* cards, sheets, chips, node cards, the emblem tile */
-  --ground: #f8f9fe;    /* the panel the maths sits on */
-  --ink: #141a3a;
-  --ink-2: #4c5374;
-  --ink-3: #676e8c;     /* muted icons and chevrons */
-  --rule: #dce1ef;
-  --rule-strong: #c4cbe0;
-  --rule-press: #ced4e8; /* the bottom edge of a white pressable card or button */
-  --control-line: #7d85a3; /* edges of inputs, checkboxes and segmented controls: 3:1 on --ground and on a card */
-  --track: #e6e9f4;     --track-edge: #cdd3e6;  /* locked stops, empty bars, a closed chest */
-  --disabled-bg: #eceef5; --disabled-ink: #616886; --disabled-lip: #dde1ec;
-  --scrim: rgba(20, 26, 58, 0.5); /* behind sheets */
+  --paper: #f2f2f7;     /* the page: iOS's grouped background */
+  --surface: #ffffff;   /* cards, sheets, chips, the emblem tile */
+  --ground: #f4f4f8;    /* the panel the maths sits on, inside a white card */
+  --ink: #111318;
+  --ink-2: #5e6170;     /* grey labels, units, meta lines: 5.5:1 on the page */
+  --ink-3: #686b7a;     /* muted icons and chevrons */
+  --rule: #e4e5eb;      /* hairlines between rows */
+  --rule-strong: #d4d6de;
+  --rule-press: #e4e5eb;
+  --control-line: #7f828f; /* edges of inputs, checkboxes and segmented controls: 3:1 on the page and on a card */
+  --track: #ebebf0;     --track-edge: #d9dae2;  /* a ring's track, empty bars, locked stairs */
+  --disabled-bg: #e9e9ef; --disabled-ink: #626575; --disabled-lip: #e9e9ef;
+  --scrim: rgba(17, 19, 24, 0.36); /* behind sheets (blurred, lazy/sheetDialog.css) */
   --stop-ring: 0px;     /* a ring in the unit's -ink around a done or current stop: none in light, 2px in dark (dark.css) */
 
+  /* the one action: a black pill with white words (a white pill with black words in dark) */
+  --action: #111318;    --on-action: #ffffff;  --action-press: #2a2d36;
+  --page-top: #fbfbfe; /* the page's wash at the top, fading into --paper */
+  --card-bg: #ffffff;   /* a card over the page (translucent in dark) */
+  --glass: rgba(255, 255, 255, 0.72); /* a bar or the ask bar over scrolling content, blurred behind */
+  --shadow-card: 0 1px 2px rgba(17, 19, 36, 0.04), 0 6px 20px rgba(17, 19, 36, 0.06);
+
+  /* the three domain colours of the rings: a light end and a deep end each (the stroke runs from one to the other) */
+  --ring-day-a: #ffd25e;  --ring-day-b: #ff8a1f;   --day-ink: #b4500a;   --day-tint: #fff3e3;   /* the day: XP, today's mission */
+  --ring-good-a: #c9ef5c; --ring-good-b: #34b04a;  /* mastery: the stair you own (its ink is --good-ink) */
+  --ring-week-a: #a3adff; --ring-week-b: #5b55f0;  --week-ink: #4f46e5;  --week-tint: #eeedff;  /* the week: the streak */
+
   /* brand and meaning */
-  --brand: #3e8600;     --brand-d: #2b6000;   --brand-tint: #e7f8d8;  --brand-lip: #2b6000; --on-brand: #ffffff;
-  --brand-line: #a9df7f; /* borders of brand-tinted things */
-  /* v6: what the student picked is blue, as in Duolingo (a choice, a slot, a segment, the open tab); green is "go" and "right" */
-  --select: #1899d6;    --select-tint: #ddf4ff; --select-ink: #1270a8;
-  --bar-fill: #a9df7f;   /* the brand part of a progress bar with its count written over it in --ink (PKG-1: 4.5:1) */
-  --brand-ink: #367a00;  /* the brand blue as text or an icon on the page or a card (lighter in dark) */
-  --p-50: #f3fbec;      --p-400: #58cc02;     --p-600: #346f00; /* three steps of the v4 brand scale still in use (canon.css) */
+  --brand: #3e8600;     --brand-d: #2b6000;   --brand-tint: #eaf6dc;  --brand-lip: #2b6000; --on-brand: #ffffff;
+  --brand-line: #b5dd8f; /* borders of brand-tinted things */
+  /* what the student picked: a blue-violet ring (Bevel's selection); green is "good" */
+  --select: #5b55f0;    --select-tint: #eeedff; --select-ink: #4f46e5; --on-select: #ffffff;
+  --bar-fill: #b5dd8f;   /* the brand part of a progress bar with its count written over it in --ink (PKG-1: 4.5:1) */
+  --brand-ink: #367a00;  /* the brand green as text or an icon on the page or a card (lighter in dark) */
+  --p-50: #f3fbec;      --p-400: #58cc02;     --p-600: #346f00; /* three steps of the brand scale still in use (canon.css) */
   --glow: #3e8600;      --glow-ink: #2b6000;  --on-glow: #ffffff;
-  --good: #2fbf4a;      --good-d: #1a8a34;    --good-tint: #e3f8e7;   --good-ink: #157a41;  --on-good: #000000; --good-line: #bfe9c9;
-  --good-mid: #8fdcab;  --bad-mid: #f28aa2; /* the softer green and red of quest bars and "ready" / "gap" segments */
-  --bad: #c4213b;       --bad-d: #96182c;     --bad-tint: #fde8ec;    --bad-ink: #b3203a;   --on-bad: #ffffff; --bad-line: #f6c3cd;
-  --streak: #1cb0f6;    --streak-ink: #1270a8; --streak-tint: #e3f5ff; --on-streak: #000000; /* v6: the streak is blue (the two colours) */
+  --good: #34b04a;      --good-d: #1d7a33;    --good-tint: #e6f6ea;   --good-ink: #157a41;  --on-good: #000000; --good-line: #bfe6c8;
+  --good-mid: #8fd8a2;  --bad-mid: #f2a08f; /* the softer green and warm red of quest bars and "ready" / "gap" segments */
+  --bad: #d0402b;       --bad-d: #9e2a1b;     --bad-tint: #fdeee9;    --bad-ink: #b3321f;   --on-bad: #ffffff; --bad-line: #f5c9bf;
+  --streak: #1cb0f6;    --streak-ink: #1270a8; --streak-tint: #e3f5ff; --on-streak: #000000; /* the streak is blue (the two colours; its ring is --ring-week) */
   --streak-d: #1270a8;  /* the blue banner of Exam Rescue (white text 5.4:1) */
-  --gold: #58cc02;      --gold-d: #46a302;    --gold-ink: #2b6000;    --gold-tint: #ecf9e1; --on-gold: #000000; /* v6: XP and mastery are the bright green */
+  --gold: #58cc02;      --gold-d: #46a302;    --gold-ink: #2b6000;    --gold-tint: #ecf9e1; --on-gold: #000000; /* XP and mastery are the bright green (the day's ring is --ring-day) */
   --on-gold-ink: #1d4200; /* text and icons on a gold fill */
   --gold-line: #b5e48c; /* the border of gold-tinted boxes */
-  --ai: #1270a8;        --ai-tint: #ddf4ff;   --ai-ink: #0e5a87;
+  --ai: #1a5cf5;        --ai-tint: #e9efff;   --ai-ink: #1546b8;  /* מדי's blue */
 
-  /* the notebook (v5): the squared paper under every page, the highlighter, the sticker cards */
-  --hl: #84d8ff;        --on-hl: #141a3a;     /* the marker: a light blue behind what is now (the current stop, "המשך") */
-  --r-card: 20px;       --card-lip: 4px;      /* a card is a sticker on the page: round corners, a solid edge under it */
+  /* the highlighter: a light violet behind what is now */
+  --hl: #dcdaff;        --on-hl: #111318;
+  --r-card: 22px;       --card-lip: 0px;      /* a card: a large radius and a soft shadow, no edge under it */
 
   /* מדי, the mascot: his own colours, in one place. The brand blue. */
   --madi-hi: #5b8cff;   --madi-lo: #1a5cf5;   --madi-edge: #1246c4; --madi-tread: #c9d9ff;
@@ -61,12 +74,12 @@
   /* older names, kept so every screen reads the new palette */
   --cyan: var(--brand); --cyan-tint: var(--brand-tint);
   --magenta: var(--bad-ink); --magenta-tint: var(--bad-tint);
-  --marker: var(--gold-tint); --marker-strong: #d7f2c2;
+  --marker: var(--gold-tint); --marker-strong: #dcdaff;
   --ok: var(--good-ink); --ok-tint: var(--good-tint);
 
-  /* type: Rubik only; headings at 800, body 17px, nothing below 14px */
-  --font-ui: 'Rubik Variable', 'Rubik', 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
-  --font-display: 'Fredoka Variable', var(--font-ui); /* v6: the rounded face for headings, buttons, numbers and tabs */
+  /* type: the phone's own face (no download). Hebrew falls to the system's Hebrew face; numbers are tabular. */
+  --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Hebrew', 'Arial Hebrew', Arial, system-ui, sans-serif;
+  --font-display: var(--font-ui);
   --t-xs: 0.875rem; --lh-xs: 1.4286;
   --t-sm: 0.9375rem; --lh-sm: 1.4667;
   --t-base: 1.0625rem; --lh-base: 1.5295;
@@ -74,14 +87,16 @@
   --t-lg: 1.375rem; --lh-lg: 1.3637;
   --t-xl: 1.75rem; --lh-xl: 1.2858;
   --t-2xl: 2.125rem; --lh-2xl: 1.2353;
+  /* numbers: big and confident, their unit small and grey beside them */
+  --t-num: 2rem; --t-num-xl: 2.75rem; --t-unit: 0.9375rem;
 
   /* 4px cell grid, rounded geometry */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px;
-  --r-sm: 12px; --r-md: 16px; --r-lg: 20px;
-  /* the chunky edge: a solid lip under buttons and cards that collapses when pressed */
-  --lip: 4px;
-  --shadow-lift: 0 2px 6px rgba(20, 26, 58, 0.06), 0 12px 32px rgba(20, 26, 58, 0.14);
-  --shadow-dock: 0 -2px 6px rgba(20, 26, 58, 0.05), 0 -8px 24px rgba(20, 26, 58, 0.07);
+  --r-sm: 12px; --r-md: 16px; --r-lg: 22px;
+  /* no lip any more: a press scales down a little and springs back (bevel.css) */
+  --lip: 0px;
+  --shadow-lift: 0 2px 6px rgba(17, 19, 36, 0.06), 0 16px 40px rgba(17, 19, 36, 0.12);
+  --shadow-dock: 0 -1px 0 rgba(17, 19, 36, 0.06), 0 -8px 24px rgba(17, 19, 36, 0.05);
 
   /* motion tokens (transitions.dev scale) */
   --duration-stagger: 40ms;
@@ -94,11 +109,16 @@
   --duration-medium: 350ms;
   --duration-slow: 400ms;
   --duration-very-slow: 500ms;
+  --duration-sheet: 420ms;   /* v7: a sheet rising on iOS's curve (it closes in --duration-quick) */
+  --duration-ring: 1000ms;   /* v7: a ring filling as it appears, and its number counting in step */
+  --duration-shimmer: 1400ms; /* v7: one pass of a skeleton's shimmer */
   --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0); /* for anything leaving: a sheet closing gets out of the way (ux-motion 5, 18) */
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* moving from one place on screen to another (ux-motion 5) */
   --ease-out: ease-out;
   --ease-linear: linear;
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1); /* iOS's push, pop and sheet curve */
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1); /* a press springing back, a little past and home */
   --distance-micro: 4px;
   --distance-base: 8px;
   --distance-medium: 12px;
@@ -106,8 +126,8 @@
   /* the squash of a press (ux-motion 1): a little wider and shorter, about the same area. Only on things you press that
      carry no text (a stop, the gift, a switch's knob); a tile with maths or words on it takes half (--squash-soft), so its
      text hardly bends. Under reduced motion they are none (below): a press only sinks. */
-  --squash: 1.04 0.96;
-  --squash-soft: 1.02 0.98;
+  --squash: 0.97;
+  --squash-soft: 0.98;
   --squash-knob: 1.12 0.9;
   --blur-small: 2px;
   --blur-medium: 3px;
@@ -151,7 +171,7 @@ body {
   -webkit-font-smoothing: antialiased;
   caret-color: var(--cyan);
 }
-h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
 p { margin: 0; }
 button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -160,7 +180,7 @@ img, svg { max-width: 100%; }
 
 /* browser surfaces carry the design too */
 ::selection { background: var(--marker-strong); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--select); outline-offset: 2px; border-radius: 6px; }
 * { scrollbar-width: thin; scrollbar-color: var(--rule-strong) transparent; }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 8px; }

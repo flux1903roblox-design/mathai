@@ -13,7 +13,8 @@
 .sheet[data-starting-style] > .sheet-body, .sheet[data-starting-style] > .sheet-foot { translate: 0 var(--distance-medium); }
 .sheet[data-ending-style] > .sheet-body, .sheet[data-ending-style] > .sheet-foot { transition: none; }
 .sheet-foot .tutor-note { margin-top: var(--s2); }
-.sheet-backdrop { background: var(--scrim); }
+.sheet-backdrop { background: var(--scrim); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sheet-head { border-bottom: 0; }
 .photo-prep-sheet .sheet-body { overflow: hidden; padding-bottom: var(--s2); }
 .photo-prep-sheet .sheet-foot { padding-block: var(--s2); }
 @media (max-height: 640px) {

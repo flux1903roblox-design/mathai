@@ -25,6 +25,7 @@ import QuestsStage from '@/components/learn/QuestsStage.jsx';
 import StreakStage from '@/components/learn/StreakStage.jsx';
 import Celebrate from '@/components/learn/Celebrate.jsx';
 import XpCount from '@/components/learn/XpCount.jsx';
+import Ring from '@/components/Ring.jsx';
 
 // the install offer is shown to few, and late: its screen loads when it comes (STUDENT-10)
 const InstallCard = lazy(() => import('@/components/learn/InstallCard.jsx'));
@@ -46,13 +47,21 @@ function useCount(target) {
   return v;
 }
 
-/** A result tile. `xpAt`: the XP tile, whose number counts up (XpCount, PRODUCT2-38) once the tile is in view. */
-function Stat({ tone, icon: Icon, label, value, prefix = '', suffix = '', text, xpAt }) {
+/**
+ * A result tile. `xpAt`: the XP tile, whose number counts up (XpCount, PRODUCT2-38) once the tile is in view. `ring`
+ * (v7, Bevel): the tile is a ring that fills as the screen appears, { value, max, tone, delay }, the number inside.
+ */
+function Stat({ tone, icon: Icon, label, value, prefix = '', suffix = '', text, xpAt, ring }) {
   const v = useCount(value ?? 0);
+  const shown = <span className="stat-value">{!ring && <Icon size={20} aria-hidden="true" />}<span>{xpAt != null ? <XpCount value={value ?? 0} delay={xpAt} unit={false} /> : text ?? <>{prefix}<NumberFlow value={v} />{suffix}</>}</span></span>;
   return (
-    <m.div variants={rise} className={clsx('stat', `stat-${tone}`)}>
-      <span className="stat-label">{label}</span>
-      <span className="stat-value"><Icon size={20} aria-hidden="true" /><span>{xpAt != null ? <XpCount value={value ?? 0} delay={xpAt} unit={false} /> : text ?? <>{prefix}<NumberFlow value={v} />{suffix}</>}</span></span>
+    <m.div variants={rise} className={clsx('stat', `stat-${tone}`, ring && 'stat-ring')}>
+      {ring ? (
+        <>
+          <Ring value={ring.value} max={ring.max} size={96} stroke={9} tone={ring.tone} delay={ring.delay} disc>{shown}</Ring>
+          <span className="stat-label">{label}</span>
+        </>
+      ) : <><span className="stat-label">{label}</span>{shown}</>}
     </m.div>
   );
 }
@@ -105,6 +114,7 @@ export default function LessonDone({ result, award, topic, onExit, onAgain }) {
   const freezes = useApp((s) => s.freezes);
   const path = useApp((s) => s.path);
   const skills = useApp((s) => s.learn.skills);
+  const goalXp = useApp((s) => s.goalXp) || 20;
   // the screens after a lesson, in order: what it earned, a new piece for מדי (STUDENT-3), the daily goal (its own
   // moment), the streak, the day's chest (the streak screen also comes when this lesson kept the streak with an earned
   // repair: STUDENT-5), and last, from the second learning day, the install offer where the browser can (STUDENT-10;
@@ -195,10 +205,12 @@ export default function LessonDone({ result, award, topic, onExit, onAgain }) {
             {badges.map((b) => <span key={b.label} className={`done-earned tone-${b.tone}`}><b.icon size={16} aria-hidden="true" />{b.label}</span>)}
           </m.div>
         )}
-        <m.div className="stats" variants={stagger(0.05)} data-region="answers">
-          <Stat tone="gold" icon={Zap} label="XP" value={result.xp} xpAt={1.15} />
-          <Stat tone="good" icon={Target} label="דיוק" value={result.accuracy} suffix="%" />
-          <Stat tone="brand" icon={Timer} label="זמן" text={fmtTime(result.secs)} />
+        {/* v7: the lesson's three numbers as rings that fill in turn: the XP toward the day's goal, the accuracy, the time
+            against a five-minute lesson */}
+        <m.div className="stats stats-rings" variants={stagger(0.05)} data-region="answers">
+          <Stat tone="gold" icon={Zap} label="XP" value={result.xp} xpAt={1.15} ring={{ value: result.xp, max: Math.max(goalXp, result.xp, 1), tone: 'day', delay: 300 }} />
+          <Stat tone="good" icon={Target} label="דיוק" value={result.accuracy} suffix="%" ring={{ value: result.accuracy, max: 100, tone: 'good', delay: 400 }} />
+          <Stat tone="brand" icon={Timer} label="זמן" text={fmtTime(result.secs)} ring={{ value: Math.min(result.secs, 300), max: 300, tone: 'week', delay: 500 }} />
         </m.div>
         {result.fixed > 0 && <m.p variants={rise} className="muted">כולל {result.fixed * 2} XP על תיקון {result.fixed === 1 ? 'טעות' : `${result.fixed} טעויות`}.</m.p>}
       </m.div>

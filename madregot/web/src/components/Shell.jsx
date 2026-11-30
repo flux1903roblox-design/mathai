@@ -1,13 +1,13 @@
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
+import { NavLink, Outlet, useLocation, useNavigationType } from 'react-router-dom';
 import { m } from 'motion/react';
 import { House, Target, ClipboardCheck, Sparkles, User } from 'lucide-react';
-import { DUR, enter, entrance } from '@/lib/motion.js';
+import { entrance } from '@/lib/motion.js';
 import { useApp, today } from '@/lib/store.js';
 import { chestWaits } from '@/lib/wardrobe.js';
 import { hasNewWork } from '@/lib/classWork.js';
 import { hasUnreadReply } from '@/lib/help.js';
 
-import { localized, t } from '@/lib/i18n.js';
+import { localized, t, dirOf } from '@/lib/i18n.js';
 let TABS = localized(() => ([
   { to: '/', label: t('shell.shell.1'), icon: House, end: true },
   { to: '/quests', label: t('shell.shell.2'), icon: Target },
@@ -22,8 +22,17 @@ let TABS = localized(() => ([
  * reply is not read yet (TEACHER-6 §4); only in a class. And for every student, while a piece for מדי waits in the
  * day's quest chest, not chosen yet (PRODUCT2-36: the end of a lesson or of a teaching stage says it waits there).
  */
+/** iOS's push and pop: 340ms on its curve (tokens.css --ease-ios). */
+const IOS = { duration: 0.34, ease: [0.32, 0.72, 0, 1] };
+
 export default function Shell() {
   const { pathname } = useLocation();
+  const nav = useNavigationType();
+  // v7: a screen pushed on top (a stair, the topics, settings) slides in from the side the reading goes to, with a
+  // short fade, as on iOS; back (a pop) slides in from the other side; a tab's own screen only fades in (a tab switch
+  // does not move sideways). Under reduced motion only the fade stays (lib/motion.js entrance).
+  const tab = TABS.some((x) => x.to === pathname);
+  const dx = tab || nav === 'REPLACE' ? 0 : (nav === 'POP' ? -28 : 28) * (dirOf() === 'rtl' ? -1 : 1);
   // new work from the teacher, or a reply from the teacher not read yet (TEACHER-6 §4)
   const newWork = useApp((s) => !!s.profile?.token && (hasNewWork(s.classWork, s.workOutbox) || hasUnreadReply(s.classWork)));
   const chest = useApp((s) => chestWaits(s.days, s.look, today()));
@@ -40,10 +49,10 @@ export default function Shell() {
         ))}
       </nav>
       <main className="shell-main">
-        {/* each screen fades in as it opens, from a visible start (the first screen, drawn before motion's features
-            have loaded, at once: entrance). Opacity only: a transform here would make every position: fixed element
-            inside the screen (the jump-back button) scroll with the page. */}
-        <m.div key={pathname} className="screen" initial={entrance({ opacity: 0.4 })} animate={{ opacity: 1 }} transition={enter(DUR.fast)}>
+        {/* each screen comes in as it opens, from a visible start (the first screen, drawn before motion's features
+            have loaded, at once: entrance). The slide is short and ends at no transform at all (motion writes none),
+            so a position: fixed element inside the screen (the jump-back button) is fixed again once it has landed. */}
+        <m.div key={pathname} className="screen" initial={entrance({ opacity: 0.4, x: dx })} animate={{ opacity: 1, x: 0 }} transition={IOS}>
           <Outlet />
         </m.div>
       </main>

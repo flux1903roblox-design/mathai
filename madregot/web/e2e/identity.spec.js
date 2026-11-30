@@ -1,5 +1,5 @@
-// STUDENT-1: every unit has its own colour and emblem, on the path (open or folded into its row) and on every screen of
-// the unit, and two calm drawings from its topic beside its path (hidden on the smallest phones so the path is not crowded).
+// STUDENT-1: every unit has its own colour and emblem, on the plan (open or folded into its row) and on every screen of
+// the unit. v7 (Bevel): the plan is white cards; a unit's colour is on its emblem's tile, its bar and its stops' marks.
 import { test, expect } from '@playwright/test';
 import { open, student, livedIn, answer, proceedToNext, expectNoSidewaysScroll, openUnit } from './helpers.js';
 
@@ -21,7 +21,7 @@ const channels = (css) => {
 /** `part` of `colour` on `ground` (color-mix in srgb), channel by channel. */
 
 for (const grade of ['7', '8']) {
-  test(`grade ${grade}: each unit has its own colour and its emblem, open or folded, and its drawings sit beside the path`, async ({ page }, info) => {
+  test(`grade ${grade}: each unit has its own colour and its emblem, open or folded, and its stops wear it`, async ({ page }) => {
     await open(page, '#/', livedIn(grade));
     // every unit of the grade is on the home path: the one the student is on open, the next previewed, the rest folded
     // into a row with the unit's emblem and colour (PRODUCT2-37)
@@ -38,48 +38,37 @@ for (const grade of ['7', '8']) {
     for (let i = 1; i < n; i += 1) expect(colours[i], `units ${i} and ${i + 1}: ${colours.join(' | ')}`).not.toBe(colours[i - 1]);
     expect(new Set(colours).size, `unit colours: ${colours.join(' | ')}`).toBe(Math.min(n, 5));
     for (let i = 0; i < n; i += 1) await expect(all.nth(i).locator('.emblem svg'), `unit ${i + 1} has its emblem`).toHaveCount(1);
-    // a banner is the unit's colour; a folded unit is a slim row over a 2px rule (v6, DESIGN.md "Clay": the home is the
-    // path, as on Duolingo), its colour on its emblem
+    // v7: a unit's heading carries its colour on its bar; a folded unit is a white card with a soft shadow and no edge,
+    // its colour on its emblem
     const head = page.locator('section.unit .unit-head').first();
     const [first] = await unitColours(page.locator('section.unit').first());
-    expect(await head.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(first);
+    expect(await head.locator('.unit-bar > i').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(first);
     const row = page.locator('.unit-row-btn').first();
     const look = await row.evaluate((el) => {
       const s = getComputedStyle(el);
       return { widths: [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth, s.borderLeftWidth], shadow: s.boxShadow };
     });
-    expect(look.widths, 'a folded row is a 2px rule under it').toEqual(['0px', '0px', '2px', '0px']);
-    expect(look.shadow, 'a folded row has no lip').toBe('none');
-    // the emblem is decoration: the banner's name is the unit's name
+    expect(look.widths, 'a folded row is a card with no edge').toEqual(['0px', '0px', '0px', '0px']);
+    expect(look.shadow, 'a folded row has a soft shadow').not.toBe('none');
+    // the emblem is decoration: the heading's name is the unit's name
     await expect(head.locator('.emblem')).toHaveAttribute('aria-hidden', 'true');
     await expect(row.locator('.emblem')).toHaveAttribute('aria-hidden', 'true');
 
-    // every unit opened, one tap each: two drawings from its topic beside its path
+    // every unit opened, one tap each: a done stop's mark is filled with its unit's colour
     for (const title of await page.locator('section.unit-row .unit-title, section.unit.is-preview h2.unit-title').allTextContents()) await openUnit(page, title);
     const units = page.locator('section.unit');
     await expect(units).toHaveCount(n);
-    const small = info.project.name === 'phone-small';
     for (let i = 0; i < n; i += 1) {
-      const art = units.nth(i).locator('.path-art');
-      await expect(art, `unit ${i + 1}: two drawings beside the path`).toHaveCount(2);
-      await expect(art.locator('svg')).toHaveCount(2);
-      for (let k = 0; k < 2; k += 1) {
-        if (small) await expect(art.nth(k), 'hidden on a 320px phone').toBeHidden();
-        else {
-          await expect(art.nth(k)).toHaveAttribute('aria-hidden', 'true');
-          expect(await art.nth(k).evaluate((el) => getComputedStyle(el).pointerEvents)).toBe('none');
-        }
-      }
+      const [c] = await unitColours(units.nth(i));
+      for (const fill of await bg(units.nth(i).locator('.node-done:not(.node-mastered) .node-dot'))) expect(fill, `unit ${i + 1}: a done stop in its colour`).toBe(c);
     }
-    if (!small) {
-      // a drawing never covers a stop: every stop's centre is still the stop itself
-      const covered = await page.locator('.path .node').evaluateAll((nodes) => nodes.filter((el) => {
-        el.scrollIntoView({ block: 'center' });
-        const r = el.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-        return !(hit && (el === hit || el.contains(hit)));
-      }).length);
-      expect(covered, 'stops covered by something').toBe(0);
-    }
+    // nothing covers a stop: every stop's centre is still the stop itself (the pill and מדי let a tap through)
+    const covered = await page.locator('.path .node').evaluateAll((nodes) => nodes.filter((el) => {
+      el.scrollIntoView({ block: 'center' });
+      const r = el.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return !(hit && (el === hit || el.contains(hit)));
+    }).length);
+    expect(covered, 'stops covered by something').toBe(0);
     await page.evaluate(() => window.scrollTo(0, 0));
     await expectNoSidewaysScroll(page);
   });
@@ -93,14 +82,18 @@ test('the unit\'s colour and emblem follow it to its guide, its stair page and t
   await open(page, '#/topic/eq', livedIn('7'));
   const guide = page.locator('.guide-banner');
   await expect(guide.locator('.emblem svg')).toHaveCount(1);
-  expect(await guide.evaluate((el) => getComputedStyle(el).backgroundColor), 'the guide banner is the unit\'s colour').toBe(pathColour);
+  // v7: the guide opens on a wash of the unit's tint
+  const tint = await guide.evaluate((el) => { const p = document.createElement('i'); p.style.color = 'var(--c-tint)'; el.append(p); const c = getComputedStyle(p).color; p.remove(); return c; });
+  expect(await guide.evaluate((el) => getComputedStyle(el).backgroundImage), 'the guide banner is a wash of the unit\'s tint').toContain(tint);
+  expect(pathColour).toBeTruthy();
   await expectNoSidewaysScroll(page);
 
   await open(page, '#/learn/eq/1', livedIn('7'));
   const head = page.locator('.journey-head');
   await expect(head.locator('.emblem svg')).toHaveCount(1);
-  const top = await head.evaluate((el) => { const s = getComputedStyle(el); return { w: s.borderTopWidth, c: s.borderTopColor }; });
-  expect(top).toEqual({ w: '6px', c: pathColour });
+  // v7: the stair's unit is its coloured kicker over the stair's name, in the unit's ink
+  const ink = await head.evaluate((el) => { const p = document.createElement('i'); p.style.color = 'var(--c-ink)'; el.append(p); const c = getComputedStyle(p).color; p.remove(); return c; });
+  expect(await head.locator('.journey-topic').evaluate((el) => getComputedStyle(el).color)).toBe(ink);
   await expectNoSidewaysScroll(page);
 
   await open(page, '#/topics', livedIn('7'));

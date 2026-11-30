@@ -2289,7 +2289,7 @@ test.describe('the product2 lane', () => {
     await open(page, '#/', dressed());
     const angles = await openUnit(page, 'זוויות');
     await angles.getByRole('button', { name: /^תיבת אוצר\. פתוחה/ }).click();
-    await expect(angles.locator('.node-card')).toContainText('פתחתם: כתר מד־זווית.');
+    await expect(page.locator('.node-card')).toContainText('פתחתם: כתר מד־זווית.');
     await scan(page, 'the path\'s chest, open, with its piece');
   });
 

@@ -44,9 +44,12 @@ describe('motion lint (ux-motion)', () => {
     expect(read('tokens.css')).toMatch(/--ease-in-out: cubic-bezier\(0\.65, 0, 0\.35, 1\);/);
   });
 
-  it('a sheet opens in 400ms ease-out and closes in 150ms ease-in, and its backdrop goes with it (principle 18)', () => {
+  it('a sheet rises from below the screen in 420ms on iOS\'s curve and closes in 150ms ease-in, and its backdrop goes with it (v7; principle 18)', () => {
     const app = read('app.css');
-    expect(app).toMatch(/\.sheet \{[^}]*transition: transform var\(--duration-slow\) var\(--ease-smooth-out\)/);
+    expect(app).toMatch(/\.sheet \{[^}]*transition: transform var\(--duration-sheet\) var\(--ease-ios\)/);
+    expect(app).toContain('.sheet[data-starting-style] { transform: translateY(100%); }');
+    expect(tokenTimes()['--duration-sheet']).toBe(420);
+    expect(read('tokens.css')).toMatch(/--ease-ios: cubic-bezier\(0\.32, 0\.72, 0, 1\);/);
     expect(app).toMatch(/\.sheet\[data-ending-style\] \{[^}]*transition-duration: var\(--duration-quick\); transition-timing-function: var\(--ease-in\);/);
     expect(read('lazy/sheetDialog.css')).toMatch(/\.sheet-backdrop\[data-ending-style\] \{ transition-duration: var\(--duration-quick\); transition-timing-function: var\(--ease-in\); \}/);
     // follow-through (principle 4): the content lags the sheet by 40ms on the way in, and goes with it on the way out
@@ -59,7 +62,10 @@ describe('motion lint (ux-motion)', () => {
   it('the keypad and the check button answer a tap at once: no keyframes, a press of 60 to 80ms (principle 20)', () => {
     const app = read('app.css');
     expect(app).toMatch(/\.keypad \.key \{[^}]*transition: transform var\(--duration-tap\) var\(--ease-out\), box-shadow var\(--duration-tap\) var\(--ease-out\);/);
-    expect(app).toMatch(/\.btn \{[^}]*transition: transform var\(--duration-press\) var\(--ease-out\)/);
+    // the lesson's own keys (v7, white keys): the tap's speed too
+    expect(read('lazy/lesson.css')).toMatch(/\.pad-panel \.key \{[^}]*transition: transform var\(--duration-tap\) var\(--ease-out\), scale var\(--duration-tap\) var\(--ease-out\)/);
+    // a button shrinks as it is pressed and springs back (v7, bevel.css)
+    expect(read('bevel.css')).toMatch(/\.btn \{[^}]*transition: scale var\(--duration-squash\) var\(--ease-spring\), transform var\(--duration-press\) var\(--ease-out\)/);
     // the check button and the feedback's button take the keypad's speed, not a button's
     expect(read('canon.css')).toMatch(/\.check-btn, \.fb-actions \.btn \{ transition-duration: var\(--duration-tap\); \}/);
     // the press is a transition (retargets at once); a keyframe would replay on every tap
@@ -67,18 +73,20 @@ describe('motion lint (ux-motion)', () => {
     expect(pressed.map((r) => `${r.file}:${r.line} ${r.selector}`)).toEqual([]);
   });
 
-  it('one press: a tile, a stop and a switch\'s knob squash by the tokens, from their bottom edge; text never takes the full squash (principles 1, 8)', () => {
-    const app = read('app.css'); const canon = read('canon.css'); const tokens = read('tokens.css');
-    expect(tokens).toMatch(/--squash: 1\.04 0\.96;/);
-    expect(tokens).toMatch(/--squash-soft: 1\.02 0\.98;/);
-    // under reduced motion a press only sinks
+  it('one press (v7, Bevel): a card, a stop and a button shrink a little by the tokens and spring back; text never takes the full squash (principles 1, 8)', () => {
+    const app = read('app.css'); const canon = read('canon.css'); const tokens = read('tokens.css'); const bevel = read('bevel.css');
+    expect(tokens).toMatch(/--squash: 0\.97;/);
+    expect(tokens).toMatch(/--squash-soft: 0\.98;/);
+    expect(tokens).toMatch(/--ease-spring: cubic-bezier\(0\.34, 1\.4, 0\.64, 1\);/);
+    // under reduced motion a press does not move
     expect(tokens).toMatch(/prefers-reduced-motion: reduce\) \{\s*:root \{ --squash: none; --squash-soft: none; --squash-knob: none; \}/);
-    expect(app).toMatch(/\.lesson \.choice:active:not\(:disabled\) \{ translate: 0 4px; scale: var\(--squash-soft\);/);
+    expect(app).toMatch(/\.lesson \.choice:active:not\(:disabled\) \{ scale: var\(--squash-soft\); \}/);
     // the lesson's choices are motion buttons: their press is the CSS one, not a whileTap scale of their own
     expect(read('../screens/Lesson.jsx')).not.toMatch(/whileTap/);
-    expect(app).toMatch(/\.ob-opt:active \{ transform: translateY\(4px\); scale: var\(--squash-soft\);/);
-    expect(canon).toMatch(/\.node:active \{ transform: translateY\(var\(--lip\)\); scale: var\(--squash\);/);
-    expect(canon).toMatch(/\.ls-choice:active:not\(:disabled\) \{ transform: translateY\(4px\); scale: var\(--squash-soft\);/);
+    expect(app).toMatch(/\.ob-opt:active \{ scale: var\(--squash-soft\); \}/);
+    expect(bevel).toMatch(/\.node:active, [^{]*\{ scale: var\(--squash-soft\); \}/);
+    expect(bevel).toMatch(/\.btn:active:not\(:disabled\) \{ transform: none; scale: var\(--squash-soft\);/);
+    expect(canon).toMatch(/\.ls-choice:active:not\(:disabled\) \{ transform: none; scale: var\(--squash-soft\); \}/);
     expect(canon).toMatch(/input\[role="switch"\]:active:not\(:disabled\)::after \{ scale: var\(--squash-knob\); \}/);
     // every press in the app moves in a press token (the lint): none left on --duration-micro
     const micro = rules().filter((r) => /transition/.test(r.body) && /--duration-micro/.test(r.body));
@@ -172,11 +180,14 @@ describe('motion lint (ux-motion)', () => {
     for (const f of ['teacher/TomorrowTab.jsx', 'teacher/WorkTab.jsx', 'teacher/HelpTab.jsx', 'teacher/Library.jsx']) expect(screen(f), f).toMatch(/className="[^"]*\bcascade\b/);
   });
 
-  it('a wait shows at once, and past 400ms a bar runs under it (principle 16)', () => {
+  it('a wait shows at once (for a screen reader), and past 400ms the screen\'s shape shimmers in soft blocks (v7, Bevel\'s skeletons; principle 16)', () => {
     const canon = read('canon.css');
-    expect(canon).toMatch(/\.loading-bar \{[^}]*opacity: 0; animation: loading-show var\(--duration-fast\) var\(--ease-out\) var\(--duration-slow\) forwards; \}/);
+    expect(canon).toMatch(/\.loading-state > \.skeleton \{ opacity: 0; animation: loading-show var\(--duration-fast\) var\(--ease-out\) var\(--duration-slow\) forwards, shimmer var\(--duration-shimmer\)/);
+    expect(canon).toMatch(/prefers-reduced-motion: reduce\) \{ \.loading-state > \.skeleton \{ animation: none; opacity: 1; \} \}/);
     expect(tokenTimes()['--duration-slow']).toBe(400);
-    expect(readFileSync(path.join(here, '../components/Screen.jsx'), 'utf8')).toMatch(/<span className="loading-bar" aria-hidden="true"><i \/><\/span>/);
+    const screen = readFileSync(path.join(here, '../components/Screen.jsx'), 'utf8');
+    expect(screen).toMatch(/<p className="visually-hidden">\{text\}<\/p>/);
+    expect(screen.match(/className="skeleton sk-row"/g)).toHaveLength(3);
   });
 
   it('the end of a flow gets a moment: an assignment sent draws its check once (principle 19)', () => {
@@ -186,12 +197,13 @@ describe('motion lint (ux-motion)', () => {
     expect(readFileSync(path.join(here, '../components/teacher/AssignSheet.jsx'), 'utf8')).toMatch(/<span className="as-sent-mark" aria-hidden="true">/);
   });
 
-  it('a stop\'s card grows from the stop that was tapped, at its arrow\'s tip, and is gone at once when closed (principles 11, 18)', () => {
-    const app = read('app.css');
-    expect(app).toMatch(/\.node-card \{ transform-origin: calc\(50% \+ var\(--x\)\) -10px; transition: opacity var\(--duration-fast\) var\(--ease-smooth-out\), scale var\(--duration-fast\) var\(--ease-smooth-out\)/);
-    expect(app).toMatch(/@starting-style \{ \.node-card \{ opacity: 0; scale: 0\.9; \} \}/);
-    // the arrow it hangs from is at the same place: 50% plus the stop's swing
-    expect(app).toMatch(/\.node-card::before \{[^}]*left: calc\(50% \+ var\(--x\) - 10px\);/);
+  it('a stop\'s card opens in a sheet that rises from the bottom, and closes faster than it came (v7, the lesson\'s start; principles 11, 18)', () => {
+    const learn = readFileSync(path.join(here, '../screens/Learn.jsx'), 'utf8');
+    expect(learn).toMatch(/<StairSheet open=\{isOpen\} onClose=\{\(\) => setOpen\(null\)\}[^>]*>\s*<NodeCard /);
+    const sheet = readFileSync(path.join(here, '../components/learn/StairSheet.jsx'), 'utf8');
+    expect(sheet).toMatch(/<Sheet open=\{open\}/);
+    // the wind-up before its lesson opens stays (ux-motion 2): the card dips and gives a little
+    expect(read('app.css')).toMatch(/\.node-card\.is-launching \{/);
   });
 
   it('wants the global reduced-motion rule in tokens.css', () => {

@@ -261,9 +261,9 @@ test('the first teaching step has no "previous" button; the second has a working
 });
 
 // STUDENT-9 §3, as PRODUCT2-41 set it: flat maths in a sentence is in the sentence's font. In "כש־$x = -3$" the 3 and
-// the x are Rubik, the x upright (canon.css .mt-ui; a fraction or a root keeps KaTeX, voice.spec.js); a bare number
-// ($16$ on a card) is plain Rubik text.
-test('inline maths in a sentence is in the sentence\'s font: digits and letters Rubik, letters upright', async ({ page }) => {
+// the x are in the sentence's face (the phone's own since v7, tokens.css --font-ui), the x upright (canon.css .mt-ui; a
+// fraction or a root keeps KaTeX, voice.spec.js); a bare number ($16$ on a card) is plain text in that face.
+test('inline maths in a sentence is in the sentence\'s font: digits and letters in the sentence\'s face, letters upright', async ({ page }) => {
   await open(page, '#/learn/expr/1/A', student('7'));
   for (let i = 0; i < 12; i += 1) {
     await expect.poll(() => page.evaluate(() => window.__madregotStep)).toBeTruthy();
@@ -280,12 +280,12 @@ test('inline maths in a sentence is in the sentence\'s font: digits and letters 
     const x = leaves.find((el) => el.textContent === 'x');
     return { three: three && getComputedStyle(three).fontFamily, x: x && getComputedStyle(x).fontFamily, xStyle: x && getComputedStyle(x).fontStyle };
   });
-  expect(fonts.three, 'the digit 3 of x = -3').toMatch(/^"?Rubik/);
-  expect(fonts.x, 'the letter x').toMatch(/^"?Rubik/);
+  expect(fonts.three, 'the digit 3 of x = -3').toMatch(/^-apple-system\b.*system-ui/);
+  expect(fonts.x, 'the letter x').toMatch(/^-apple-system\b.*system-ui/);
   expect(fonts.xStyle, 'the letter x, upright').toBe('normal');
   // the answer cards are bare numbers: plain text, no KaTeX
   await expect(page.locator('.ls-choice bdi.num').first()).toBeVisible();
   await expect(page.locator('.ls-choice .katex')).toHaveCount(0);
   const card = await page.locator('.ls-choice bdi.num').first().evaluate((el) => getComputedStyle(el).fontFamily);
-  expect(card).toMatch(/^"?Rubik/);
+  expect(card).toMatch(/^-apple-system\b.*system-ui/);
 });

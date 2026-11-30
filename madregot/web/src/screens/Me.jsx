@@ -9,7 +9,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Settings as Gear, Flame, Footprints, Award, CalendarCheck, ChevronLeft, Shirt, Users } from 'lucide-react';
-import { useApp, useStreak } from '@/lib/store.js';
+import { useApp, useStreak, today } from '@/lib/store.js';
 import { learnDaysTotal } from '@/lib/streak.js';
 import { hasServer } from '@/lib/api.js';
 import { TOPICS } from '@/content/topics.js';
@@ -57,6 +57,7 @@ function ReportCard() {
 }
 
 import Mascot from '@/components/Mascot.jsx';
+import Ring, { Count } from '@/components/Ring.jsx';
 import '@/styles/lazy/shared.css'; // the rules this screen shares with other screens loaded on demand, out of the first load (COUNCIL2-20)
 import '@/styles/lazy/me.css'; // this screen's own rules, loaded with it (STUDENT-15)
 
@@ -75,6 +76,17 @@ export default function Me() {
     counts.due && (counts.due === 1 ? 'מדרגה אחת מחכה לבדיקת זיכרון' : `${counts.due} מדרגות מחכות לבדיקת זיכרון`),
     counts.strengthen && (counts.strengthen === 1 ? 'מדרגה אחת שכדאי לחזק' : `${counts.strengthen} מדרגות שכדאי לחזק`),
   ].filter(Boolean).join(' · ');
+  // the week's ring (v7, Bevel): the days with learning among the last seven, the streak's number inside
+  const week = (() => {
+    const d = new Date(`${today()}T12:00:00Z`);
+    let n = 0;
+    for (let i = 0; i < 7; i += 1) {
+      const k = d.toISOString().slice(0, 10);
+      if ((days[k]?.lessons || 0) + (days[k]?.stages || 0) > 0 || (days[k]?.xp || 0) > 0) n += 1;
+      d.setUTCDate(d.getUTCDate() - 1);
+    }
+    return n;
+  })();
   return (
     <div className="page profile">
       <header className="profile-top" data-region="header">
@@ -88,6 +100,16 @@ export default function Me() {
         <ShareChip />
         <Link to="/me/madi" className="btn btn-secondary btn-sm profile-madi-btn"><Shirt size={18} aria-hidden="true" />עיצוב מדי</Link>
       </section>
+      <Link to="/quests" className="profile-streak" aria-label={`${streak} ימים ברצף. השבוע: ${week} מתוך 7 ימים עם לימוד`}>
+        <Ring value={week} max={7} size={112} stroke={11} tone="week" disc>
+          <Count value={streak} className="ring-num" /><span className="ring-unit">ימים</span>
+        </Ring>
+        <span className="profile-streak-text" aria-hidden="true">
+          <b><Flame size={18} strokeWidth={2} />{streak === 1 ? 'יום אחד ברצף' : `${streak} ימים ברצף`}</b>
+          <span>השבוע: {week} מתוך 7 ימים עם לימוד</span>
+        </span>
+        <ChevronLeft className="chev" size={20} aria-hidden="true" />
+      </Link>
       <section className="section" aria-labelledby="stats-title" data-region="content">
         <h2 id="stats-title" className="h-section">סטטיסטיקה</h2>
         <div className="profile-stats cascade">

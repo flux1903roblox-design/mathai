@@ -190,7 +190,7 @@ describe('landing-build', () => {
         expect(img).toContain(`width="${size.width}" height="${size.height}"`);
       }
       // a theme colour for each scheme, from the tokens
-      expect(html).toContain('<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">');
+      expect(html).toContain('<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">'); // the app's --paper (v7)
       expect(html).toContain('<meta name="theme-color" content="#0e1024" media="(prefers-color-scheme: dark)">');
     }
   });

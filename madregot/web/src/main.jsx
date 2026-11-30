@@ -5,12 +5,12 @@ import './lib/pathToHash.js';
 import './lib/historySeed.js';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-// Rubik's Hebrew and Latin subsets only (DURABLE-11)
-import './styles/fonts.css';
+// no webfont: the words are in the phone's own face (tokens.css --font-ui, v7)
 import './styles/tokens.css';
 import './styles/app.css';
 import './styles/motion.css';
 import './styles/canon.css';
+import './styles/bevel.css'; // v7: the Bevel layer over the primitives (cards, pills, rings, the tab bar)
 import './styles/dark.css'; // last: the dark values of the tokens (STUDENT-2)
 import { toast } from 'sonner';
 import App from './App.jsx';

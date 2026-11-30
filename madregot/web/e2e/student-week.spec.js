@@ -142,7 +142,7 @@ async function walkEnd(page, at = {}) {
 async function openStair(page, unitTitle, level) {
   const u = await openUnit(page, unitTitle);
   await u.getByRole('button', { name: new RegExp(`^מדרגה ${level}:`) }).click();
-  await u.locator('.node-card').getByRole('button', { name: 'כל חמשת השלבים' }).click();
+  await page.locator('.node-card').getByRole('button', { name: 'כל חמשת השלבים' }).click();
   await expect(page.locator('.journey')).toBeVisible();
 }
 
@@ -499,15 +499,16 @@ test.describe('a week in a student\'s life', { tag: '@student' }, () => {
     // the chest on the path says what it gave
     const angles = await openUnit(page, 'זוויות');
     await angles.getByRole('button', { name: /^תיבת אוצר\. פתוחה/ }).click();
-    await expect(angles.locator('.node-card')).toContainText('פתחתם: כתר מד־זווית.');
-    await expect(angles.locator('.node-card [data-item="protractor-crown"]')).toHaveCount(1); // its picture loads on demand
+    await expect(page.locator('.node-card')).toContainText('פתחתם: כתר מד־זווית.');
+    await expect(page.locator('.node-card [data-item="protractor-crown"]')).toHaveCount(1); // its picture loads on demand
     // the card just above the tab bar, clear of the unit's banner that stays on top while the path scrolls
-    await angles.locator('.node-card').evaluate((el) => {
+    await page.locator('.node-card').evaluate((el) => {
       const bar = document.querySelector('.tabbar')?.getBoundingClientRect().height || 0;
       window.scrollBy(0, el.getBoundingClientRect().bottom - (window.innerHeight - bar - 12));
     });
     await snap(page, shots, '5b-thursday-chest');
-    // and the wardrobe: the crown is on, the class scarf waits for the class
+    // and the wardrobe: the crown is on, the class scarf waits for the class (the chest's sheet closed first, v7)
+    await page.keyboard.press('Escape');
     await page.getByRole('link', { name: 'אני', exact: true }).click();
     await page.getByRole('link', { name: 'עיצוב מדי' }).click();
     await settled(page);
@@ -699,7 +700,7 @@ test.describe('also captured: what the council could not finish end to end', { t
     await open(page, '#/', st);
     const coord = await openUnit(page, 'מערכת צירים');
     await coord.getByRole('button', { name: /^חזרה על היחידה/ }).click();
-    await coord.locator('.node-card').getByRole('button', { name: 'התחלה' }).click();
+    await page.locator('.node-card').getByRole('button', { name: 'התחלה' }).click();
     await playLesson(page);
     await expect(page.locator('.done-screen h1').first()).toHaveText('סיימתם חזרה על היחידה!');
     await expect(page.locator('.done-screen .badges')).toContainText('מערכת צירים: היחידה הושלמה');

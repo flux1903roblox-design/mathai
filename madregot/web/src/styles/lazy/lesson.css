@@ -55,8 +55,8 @@
   background:
     linear-gradient(var(--paper) 30%, transparent) top / 100% 28px no-repeat local,
     linear-gradient(transparent, var(--paper) 70%) bottom / 100% 28px no-repeat local,
-    radial-gradient(farthest-side at 50% 0, rgba(36, 45, 58, 0.14), transparent) top / 100% 10px no-repeat scroll, /* colour-ok: shadow */
-    radial-gradient(farthest-side at 50% 100%, rgba(36, 45, 58, 0.14), transparent) bottom / 100% 10px no-repeat scroll, /* colour-ok: shadow */
+    radial-gradient(farthest-side at 50% 0, rgba(36, 45, 58, 0.08), transparent) top / 100% 10px no-repeat scroll, /* colour-ok: shadow */
+    radial-gradient(farthest-side at 50% 100%, rgba(36, 45, 58, 0.08), transparent) bottom / 100% 10px no-repeat scroll, /* colour-ok: shadow */
     var(--paper);
 }
 .lesson-foot {
@@ -180,3 +180,71 @@
 @media (max-width: 19.99em) {
   .lesson .answer-row { flex-wrap: wrap; }
 }
+
+/* ======================================================================================================
+   v7: the exercise in the Bevel look. The page's grey; the question in a large white card (מדי small at its side),
+   the maths on a white panel; answers as white rounded option cards whose chosen one wears a blue-violet ring; the
+   answer slot a white field; the keypad clean rounded white keys; the check a full-width black pill; the feedback a
+   calm white card that rises from the bottom: a green "נכון" with its check drawn, or the mistake's name in a warm
+   colour, and its button the same black pill. The progress is a thin bar. Every selector here names a class only
+   Lesson.jsx writes (styles/lazy.test.js).
+   ====================================================================================================== */
+.lesson-head .lesson-bar { height: 8px; border-radius: 999px; background: var(--track); }
+.lesson-head .lesson-bar i { background: linear-gradient(90deg, var(--ring-good-a), var(--ring-good-b)); box-shadow: none; }
+.lesson-head .lesson-bar i::after { content: none; }
+.lesson-head .lesson-top .tool { border-radius: 50%; border: 0; background: var(--surface); box-shadow: var(--shadow-card); color: var(--ink); }
+.lesson-head { background: transparent; }
+.lesson-head .q-bubble, .lesson-say .q-bubble {
+  padding: 10px 14px; border: 0; border-radius: 20px; background: var(--card-bg); box-shadow: var(--shadow-card); color: var(--ink);
+}
+.lesson-head .q-bubble::before, .lesson-head .q-bubble::after, .lesson-say .q-bubble::before, .lesson-say .q-bubble::after { content: none; }
+.lesson-head .q-title { font-size: 1.25rem; line-height: 1.4; font-weight: 700; }
+.lesson-choices .choice {
+  min-height: 56px; border: 2px solid transparent; border-radius: 18px; background: var(--card-bg); color: var(--ink); box-shadow: var(--shadow-card);
+  transition: border-color var(--duration-fast) var(--ease-out), box-shadow var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), scale var(--duration-squash) var(--ease-spring);
+}
+.lesson-choices .choice:active:not(:disabled) { scale: var(--squash-soft); }
+.lesson-choices .choice[aria-checked="true"] { border-color: var(--select); background: var(--card-bg); color: var(--ink); box-shadow: 0 0 0 4px var(--select-tint), var(--shadow-card); }
+.lesson-choices .choice-key { border: 0; border-radius: 50%; background: var(--track); color: var(--ink-2); transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out); }
+.lesson-choices .choice[aria-checked="true"] .choice-key { background: var(--select); color: var(--on-select); }
+.lesson-choices .choice.good { border-color: var(--good); background: var(--good-tint); color: var(--good-ink); box-shadow: var(--shadow-card); }
+.lesson-choices .choice.good .choice-key { background: var(--good); color: var(--on-good); }
+.lesson-choices .choice.bad { border-color: var(--bad-line); background: var(--bad-tint); color: var(--bad-ink); box-shadow: none; }
+.lesson-foot { border-top: 0; box-shadow: none; background: transparent; }
+.answer-bar .slot { border: 2px solid var(--control-line); border-radius: 16px; background: var(--card-bg); box-shadow: var(--shadow-card); font-weight: 600; }
+.answer-bar .slot.active, .answer-bar .slot:focus { border-color: var(--select); box-shadow: 0 0 0 4px var(--select-tint); }
+.pad-panel .keypad { gap: 8px; }
+.pad-panel .key {
+  margin: 0; border: 0; border-radius: 14px; background: var(--card-bg); color: var(--ink); box-shadow: 0 1px 0 var(--rule-strong), var(--shadow-card);
+  font-weight: 500; transition: transform var(--duration-tap) var(--ease-out), scale var(--duration-tap) var(--ease-out), background-color var(--duration-tap) var(--ease-out);
+}
+.pad-panel .key:active { transform: none; scale: var(--squash-soft); background: var(--track); box-shadow: none; }
+.pad-panel .key-minus { color: var(--ink); }
+.pad-panel .key-del { color: var(--ink-2); }
+.lesson .pad-panel { background: transparent; border: 0; }
+.lesson-foot .lesson-dock .btn { margin-bottom: 0; }
+
+/* the feedback: a white card rising from the bottom (the spring in Lesson.jsx), the colour on its mark and title */
+.lesson-foot .fb {
+  border: 0; border-radius: 26px 26px 0 0; background: var(--card-bg);
+  box-shadow: 0 -1px 0 var(--rule), 0 -12px 32px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.fb-open .lesson-foot, .lesson-foot:has(.fb-good), .lesson-foot:has(.fb-retry), .lesson-foot:has(.fb-reveal) { --fb-foot: transparent; background: transparent; border-top-color: transparent; }
+.lesson-foot .fb-good { --fb-ink: var(--good-ink); --fb-mark: var(--good); }
+.lesson-foot .fb-retry, .lesson-foot .fb-reveal { --fb-ink: var(--day-ink); --fb-mark: var(--day-tint); }
+.lesson-foot .fb-body { color: var(--ink); }
+.lesson-foot .fb-body .link-btn { color: var(--select-ink); }
+.lesson-foot .fb-actions .btn { --btn-bg: var(--action); --btn-ink: var(--on-action); background: var(--action); color: var(--on-action); margin-bottom: 0; }
+.lesson-foot .fb-combo { background: var(--week-tint); color: var(--week-ink); }
+.lesson-foot .fb-combo svg { color: var(--week-ink); fill: none; }
+.lesson-foot .fb-badge.is-bad { color: var(--day-ink); }
+/* the question: one white card beside מדי (no second bubble around it) */
+.lesson .lesson-say { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.lesson .lesson-say::before, .lesson .lesson-say::after { content: none; }
+/* the end of a lesson (LessonDone.jsx): its three numbers as rings on white discs, their names under them */
+.stats-rings { gap: var(--s2); }
+.stats-rings .stat-ring { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; border: 0; background: none; box-shadow: none; }
+.stats-rings .stat-ring .stat-value { font-size: 1.25rem; font-weight: 700; color: var(--ink); gap: 0; }
+.stats-rings .stat-ring .stat-label { font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); text-transform: none; letter-spacing: 0; }
+/* the right answer's small ring (LessonParts.jsx FeedbackBadge): it fills in half a second round the check */
+.lesson-foot .fb-badge .fb-ring { position: absolute; inset: -2px; --duration-ring: var(--duration-very-slow); }

@@ -9,13 +9,14 @@ import swPlugin, { precacheFilter, precacheList, workerSource, SW_SOURCE, KATEX_
 describe('the precache filter', () => {
   it('keeps the page, the manifest, the icons, every script and stylesheet, and the fonts the app shows', () => {
     for (const f of ['index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-maskable-512.png', 'assets/index-x.js',
-      'assets/Settings-B_itlKvE.js', 'assets/index-DMjAjd1t.css', 'assets/katex-BCx1q_2Y.css', 'assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2',
-      'assets/rubik-latin-wght-normal-CnQIisVs.woff2', 'assets/KaTeX_Main-Regular-B22Nviop.woff2', 'assets/KaTeX_AMS-Regular-BQhdFMY1.woff2']) {
+      'assets/Settings-B_itlKvE.js', 'assets/index-DMjAjd1t.css', 'assets/katex-BCx1q_2Y.css',
+      'assets/KaTeX_Main-Regular-B22Nviop.woff2', 'assets/KaTeX_AMS-Regular-BQhdFMY1.woff2']) {
       expect(precacheFilter(f), f).toBe(true);
     }
   });
   it('drops source maps, .ttf and .woff, the subsets the app never shows, and what is not the app', () => {
     for (const f of ['assets/index-x.js.map', 'assets/KaTeX_Main-Regular-x.ttf', 'assets/KaTeX_Main-Regular-x.woff',
+      'assets/rubik-hebrew-wght-normal-BIkpbuMU.woff2', 'assets/rubik-latin-wght-normal-CnQIisVs.woff2',
       'assets/rubik-arabic-wght-normal-CGnJ-sf6.woff2', 'assets/rubik-cyrillic-wght-normal-DveCct9I.woff2',
       'assets/rubik-cyrillic-ext-wght-normal-BjodpZir.woff2', 'assets/rubik-latin-ext-wght-normal-OacczzuJ.woff2', '_headers', 'sw.js',
       'api/health', 'assets/sub/x.js', 'notes.txt']) {

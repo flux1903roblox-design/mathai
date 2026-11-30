@@ -205,7 +205,7 @@ describe('the first load (FOLLOWUP-23, COUNCIL2-20)', () => {
 
   it('main.jsx imports no lazy stylesheet, and one layer: fonts, tokens, app, motion, canon, dark (v4.css merged)', () => {
     expect(main).not.toMatch(/styles\/lazy\//);
-    expect([...main.matchAll(/import '\.\/styles\/([\w.]+)'/g)].map((m) => m[1])).toEqual(['fonts.css', 'tokens.css', 'app.css', 'motion.css', 'canon.css', 'dark.css']);
+    expect([...main.matchAll(/import '\.\/styles\/([\w.]+)'/g)].map((m) => m[1])).toEqual(['tokens.css', 'app.css', 'motion.css', 'canon.css', 'bevel.css', 'dark.css']);
     expect(existsSync(join(SRC, 'styles/v4.css'))).toBe(false);
   });
 

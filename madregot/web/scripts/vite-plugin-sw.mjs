@@ -38,8 +38,8 @@ export const KATEX_UNUSED_COMMANDS = /\\(mathcal|mathfrak|mathsf|mathscr|mathtt|
 /**
  * Which built file the worker keeps (the path is relative to the build folder):
  * index.html, the manifest, the icons and theme-boot.js; every script and style sheet directly under assets/ but pdf.js
- * (PDF_ENGINE); the woff2 fonts of Rubik's Hebrew and Latin parts and of KaTeX. Not source maps, not the .ttf/.woff
- * copies (browsers take the woff2), not Rubik's Cyrillic or Latin-extended parts (the app never shows them), not other
+ * (PDF_ENGINE); the woff2 fonts of KaTeX (the app's words are in the phone's own face since v7: no webfont of its own). Not
+ * source maps, not the .ttf/.woff copies (browsers take the woff2), no Rubik part (none is built any more), not other
  * public files (store screenshots, _headers). Not the Arabic files either (COUNCIL2-34): Rubik's Arabic part and the
  * Arabic words (locales/*.ar.json, content *.ar.*, built as <name>.ar-<hash>.js), so a Hebrew device keeps nothing it
  * never shows. An Arabic device keeps them as it first uses them (sw.js saves every /assets/ file it fetches). Not the
@@ -68,7 +68,7 @@ export function precacheFilter(file) {
   const font = /^(.+)\.woff2$/.exec(name);
   if (!font) return false;
   // KaTeX: the families the app's maths is set in. Its five ornamental families (KATEX_UNUSED) are left out
-  return (/^KaTeX_/.test(font[1]) && !KATEX_UNUSED.test(font[1])) || /^rubik-(hebrew|latin)-wght-/.test(font[1]);
+  return /^KaTeX_/.test(font[1]) && !KATEX_UNUSED.test(font[1]); // the app's own words are in the phone's face (no webfont)
 }
 
 /** The precache list: kept files, once each, in one order (so two builds of the same files make the same worker). */

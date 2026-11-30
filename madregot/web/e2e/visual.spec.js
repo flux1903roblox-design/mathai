@@ -22,10 +22,9 @@ test('visual: welcome', async ({ page }) => {
 
 test('visual: learn screen', async ({ page }) => {
   await open(page, '#/', livedIn('7'));
-  // the two drawings beside the open unit's path (Scenery.jsx) and Madi on the current stop (Walker.jsx) load after the
-  // first screen: the picture waits for them, or a slow machine photographs the compass's empty place
-  await expect(page.locator('.path-art')).toHaveCount(2);
-  await expect(page.locator('.path-art svg')).toHaveCount(2);
+  // v7 (Bevel): the day's three rings and Madi on the current stop's card (Walker.jsx loads after the first screen): the
+  // picture waits for them
+  await expect(page.locator('.day-rings .ring')).toHaveCount(3);
   await expect(page.locator('.path-walker')).toHaveCount(1);
   await shot(page, 'learn', '.learn-top');
 });

@@ -39,10 +39,10 @@ describe('applyTheme', () => {
     expect(page.events).toEqual([THEME_EVENT]);
   });
 
-  it('"בהיר" sets data-theme and paints both bars white', () => {
+  it('"בהיר" sets data-theme and paints both bars the light page\'s grey (v7)', () => {
     applyTheme('light');
     expect(page.attrs['data-theme']).toBe('light');
-    expect(page.metas.map((m) => m.content)).toEqual(['#ffffff', '#ffffff']);
+    expect(page.metas.map((m) => m.content)).toEqual(['#f2f2f7', '#f2f2f7']);
     expect(page.store.get(THEME_KEY)).toBe('light');
   });
 
@@ -51,7 +51,7 @@ describe('applyTheme', () => {
     applyTheme('system');
     expect('data-theme' in page.attrs).toBe(false);
     expect(page.store.has(THEME_KEY)).toBe(false);
-    expect(page.metas.map((m) => m.content)).toEqual(['#ffffff', '#0e1024']);
+    expect(page.metas.map((m) => m.content)).toEqual(['#f2f2f7', '#0e1024']);
   });
 
   it('treats anything unknown as the phone\'s setting', () => {

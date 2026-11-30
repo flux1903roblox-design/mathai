@@ -74,16 +74,17 @@ describe('tokens (STUDENT-2 §2, light values)', () => {
   const root = css.slice(css.indexOf(':root {'), css.indexOf('\n}', css.indexOf(':root {')));
   const value = (name) => root.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1].trim().toLowerCase();
   it.each([
-    // v6, clay (DESIGN.md): a white page, a navy pen, Duolingo-like green for action and blue for what is picked
-    ['paper', '#ffffff'], ['surface', '#ffffff'], ['ground', '#f8f9fe'], ['ink', '#141a3a'], ['ink-2', '#4c5374'], ['ink-3', '#676e8c'],
-    ['control-line', '#7d85a3'] /* 3:1 on the card and on --ground */, ['track', '#e6e9f4'], ['track-edge', '#cdd3e6'],
-    ['disabled-bg', '#eceef5'], ['disabled-ink', '#616886'], ['disabled-lip', '#dde1ec'],
-    ['brand', '#3e8600'], ['brand-lip', '#2b6000'], ['brand-d', '#2b6000'], ['brand-tint', '#e7f8d8'], ['brand-line', '#a9df7f'],
-    ['hl', '#84d8ff'], ['on-hl', '#141a3a'],
-    ['good-ink', '#157a41'], ['good-tint', '#e3f8e7'], ['good-line', '#bfe9c9'],
-    ['bad-ink', '#b3203a'], ['bad-tint', '#fde8ec'], ['bad-line', '#f6c3cd'],
+    // v7, Bevel (the owner's reference): a grouped grey page, white cards, a near-black ink, black pills, a blue-violet
+    // for what is picked; מדרגות's yellow-green for "good"; XP and the streak keep the two colours (the rings have their own)
+    ['paper', '#f2f2f7'], ['surface', '#ffffff'], ['ground', '#f4f4f8'], ['ink', '#111318'], ['ink-2', '#5e6170'], ['ink-3', '#686b7a'],
+    ['control-line', '#7f828f'] /* 3:1 on the card and on the page */, ['track', '#ebebf0'], ['track-edge', '#d9dae2'],
+    ['disabled-bg', '#e9e9ef'], ['disabled-ink', '#626575'], ['disabled-lip', '#e9e9ef'],
+    ['brand', '#3e8600'], ['brand-lip', '#2b6000'], ['brand-d', '#2b6000'], ['brand-tint', '#eaf6dc'], ['brand-line', '#b5dd8f'],
+    ['hl', '#dcdaff'], ['on-hl', '#111318'], ['action', '#111318'], ['on-action', '#ffffff'],
+    ['good-ink', '#157a41'], ['good-tint', '#e6f6ea'], ['good-line', '#bfe6c8'],
+    ['bad-ink', '#b3321f'], ['bad-tint', '#fdeee9'], ['bad-line', '#f5c9bf'],
     ['gold-ink', '#2b6000'], ['gold-tint', '#ecf9e1'], ['on-gold-ink', '#1d4200'],
-    ['streak-ink', '#1270a8'], ['streak-tint', '#e3f5ff'], ['on-brand', '#ffffff'], ['scrim', 'rgba(20, 26, 58, 0.5)'],
+    ['streak-ink', '#1270a8'], ['streak-tint', '#e3f5ff'], ['on-brand', '#ffffff'], ['scrim', 'rgba(17, 19, 24, 0.36)'],
   ])('--%s is %s', (name, light) => expect(value(name)).toBe(light));
   it('keeps the lift shadow', () => expect(value('shadow-lift')).toMatch(/^0 2px 6px/));
 });
@@ -147,8 +148,8 @@ describe('the dark theme (STUDENT-2 §4, §8)', () => {
   it('the stops: no ring in light, a 2px ring in their -ink in dark', () => {
     expect(light['--stop-ring']).toBe('0px');
     expect(darkTokens['--stop-ring']).toBe('2px');
-    const canon = read('canon.css');
-    expect(canon).toMatch(/\.node-current, \.node-done \{ box-shadow: 0 0 0 var\(--stop-ring\) var\(--c-ink/);
+    // v7: a stop is a card in the plan; its mark (a done stop's filled circle) carries the ring
+    expect(read('bevel.css')).toMatch(/\.node-done \.node-dot \{[^}]*box-shadow: 0 0 0 var\(--stop-ring\) var\(--c-ink/);
   });
 
   it('the measurement objects (grid, net, circle) draw their lines and words in the unit\'s ink, not the buttons\' lip', () => {
@@ -184,7 +185,7 @@ describe('the dark theme (STUDENT-2 §4, §8)', () => {
   it('index.html: no fixed theme, a bar colour for each scheme, and the boot script before the app', () => {
     const html = readFileSync(path.join(here, '../../index.html'), 'utf8');
     expect(html).not.toMatch(/data-theme=/);
-    expect(html).toMatch(/<meta name="theme-color" content="#ffffff" media="\(prefers-color-scheme: light\)" \/>/);
+    expect(html).toMatch(/<meta name="theme-color" content="#f2f2f7" media="\(prefers-color-scheme: light\)" \/>/);
     expect(html).toMatch(/<meta name="theme-color" content="#0e1024" media="\(prefers-color-scheme: dark\)" \/>/);
     expect(html).toMatch(/<meta name="madregot-store-key" content="%VITE_STORE_KEY%" \/>/);
     expect(html.indexOf('theme-boot.js')).toBeGreaterThan(0);

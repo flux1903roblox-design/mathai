@@ -281,7 +281,9 @@ test('a signed-number unit with seven stairs: the new sixth stair is current and
   await card.locator('.node-start-btn').scrollIntoViewIfNeeded();
   await expectUsable(page, card.locator('.node-start-btn'), 'the start button');
   await expectNoSidewaysScroll(page);
-  // a stair already climbed says nothing about it
+  // a stair already climbed says nothing about it (the sheet closed first: it covers the plan, v7)
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.node-card')).toHaveCount(0);
   await nodes.nth(4).click();
   await expect(page.locator('.node-card')).toHaveCount(1);
   await expect(page.locator('.node-card-added')).toHaveCount(0);

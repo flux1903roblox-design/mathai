@@ -146,8 +146,8 @@ test('flat inline maths in a sentence is in the sentence\'s font; a fraction kee
     const letter = el.querySelector('.mathnormal');
     return { box: getComputedStyle(el).fontFamily, letter: letter && getComputedStyle(letter).fontFamily, style: letter && getComputedStyle(letter).fontStyle };
   });
-  expect(font.box).toMatch(/Rubik/);
-  if (font.letter) { expect(font.letter).toMatch(/Rubik/); expect(font.style).toBe('normal'); }
+  expect(font.box).toMatch(/system-ui/);
+  if (font.letter) { expect(font.letter).toMatch(/system-ui/); expect(font.style).toBe('normal'); }
   const frac = page.locator('.mt-inline:not(.mt-ui) .katex .mfrac').first();
   if (await frac.count()) expect(await frac.evaluate((el) => getComputedStyle(el.closest('.katex')).fontFamily)).toMatch(/KaTeX/);
 });

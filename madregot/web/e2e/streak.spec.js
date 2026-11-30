@@ -81,7 +81,7 @@ test('two lessons keep the streak: the second says "הרצף נשמר", and the 
   await expect(page.locator('.week-day.frozen .visually-hidden')).toHaveText('הרצף נשמר');
   await expect(page.locator('body')).not.toContainText(BLAME);
   await page.locator('.streak-screen .done-actions .btn').click();
-  await expect(page.locator('.top-stat.streak')).toHaveText('4');
+  await expect(page.locator('.top-stat.streak .ring-num')).toHaveText('4'); // the week's ring (v7)
   await expect(page.locator('.repair-card')).toHaveCount(0);
   const st = await saved(page);
   expect(st.days['2026-11-04']).toEqual({ frozen: 'repair' });
@@ -216,9 +216,9 @@ test.describe(RETURNING, () => {
     await open(page, '#/', back(), '424242', WED);
     const card = page.locator('.repair-card');
     await expect(card.locator('.repair-text')).toHaveText('אתמול לא יצא ללמוד. עוד שני שיעורים היום, והרצף של 4 ימים נשמר.');
-    // the flame: the same 4, marked as waiting for today; never 0
-    const flame = page.locator('.learn-top .top-stat.streak');
-    await expect(flame).toHaveText('4מחכה');
+    // the week's ring (the header's flame before v7): the same 4, marked as waiting for today; never 0
+    const flame = page.locator('.day-rings .top-stat.streak');
+    await expect(flame.locator('.ring-in')).toHaveText('4מחכה');
     await expect(flame).toHaveAccessibleName('רצף של 4 ימים, מחכה לשיעור היום. עוד שני שיעורים היום שומרים עליו.');
     await expect(flame).toHaveClass(/at-risk/);
     // one card above the path: the repair card; the iPhone's Home Screen guide waits under the path
@@ -229,18 +229,22 @@ test.describe(RETURNING, () => {
     await expect(install).toHaveCount(1);
     const lastUnit = await page.locator('.unit, .unit-row').last().boundingBox();
     expect((await install.boundingBox()).y).toBeGreaterThan(lastUnit.y + lastUnit.height - 1);
-    // the screen opens at the top: the card whole, then the unit's banner and the start of the path. On an iPhone 13 the
-    // current stop is above the tab bar, usable; on the 320x568 phone its "התחלה" is (the stop itself is just below)
+    // the screen opens at the top (v7, Bevel's home: the day leads, the plan follows): the day's three rings and the card
+    // whole above the tab bar. The current stop is one tap away when it is below them: the round button points down to it
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
     const fold = (await page.locator('.tabbar').boundingBox()).y;
     const bottom = async (loc) => { const b = await loc.boundingBox(); return b.y + b.height; };
+    expect(await bottom(page.locator('.day-rings'))).toBeLessThanOrEqual(fold);
     expect(await bottom(card)).toBeLessThanOrEqual(fold);
-    expect(await bottom(page.locator('.unit-head').first())).toBeLessThanOrEqual(fold);
-    expect(await bottom(page.locator('.node-start').first())).toBeLessThanOrEqual(fold);
-    if (!small) {
-      expect(await bottom(page.locator('.node-anchor.is-current .node').first())).toBeLessThanOrEqual(fold);
-      await expectUsable(page, page.locator('.node-anchor.is-current .node').first(), 'the current stop');
-      await expect(page.locator('.jump-current')).toHaveCount(0);
+    const stop = page.locator('.node-anchor.is-current .node').first();
+    if ((await bottom(stop)) > fold) {
+      const jump = page.locator('.jump-current');
+      await expectUsable(page, jump, 'the way down to the current stop');
+      await jump.click();
+      await expect.poll(async () => bottom(stop)).toBeLessThanOrEqual(fold);
+      await page.evaluate(() => window.scrollTo(0, 0));
+    } else {
+      await expectUsable(page, stop, 'the current stop');
     }
     await evidence(page, small ? 'repair-card-320x568' : 'repair-card');
     if (!small) {
@@ -256,9 +260,10 @@ test.describe(RETURNING, () => {
     await expect(page.locator('.profile-stats .kpi').filter({ hasText: 'ימים ברצף' }).locator('.kpi-num')).toHaveText('4');
   });
 
-  test('the scroll-to-current button never covers a unit banner\'s emblem', async ({ page }) => {
-    // a short screen puts the unit's banner where the button floats while the current stop is below, as the council saw
-    // it on an iPhone 13 under two cards; then the whole home is scrolled through, both ways
+  test('the scroll-to-current button sits in the bottom row beside the ask bar, never floating over the plan (v7)', async ({ page }) => {
+    // a short screen puts the current stop below the fold under the card, as the council saw it on an iPhone 13; then the
+    // whole home is scrolled through, both ways: whenever the button shows, it is inside the bottom row (the plan scrolls
+    // under that row, as under the tab bar), and the row keeps clear of the tab bar
     await page.setViewportSize({ width: page.viewportSize().width, height: 440 });
     await open(page, '#/', back(), '424242', WED);
     const jump = page.locator('.jump-current');
@@ -266,14 +271,16 @@ test.describe(RETURNING, () => {
       const b = document.querySelector('.jump-current');
       if (!b || getComputedStyle(b).visibility === 'hidden') return null;
       const r = b.getBoundingClientRect();
-      return [...document.querySelectorAll('.unit-head .emblem, .unit-row .emblem, .unit-guide')].filter((el) => {
-        const e = el.getBoundingClientRect();
-        return e.bottom > r.top && e.top < r.bottom && e.right > r.left && e.left < r.right;
-      }).map((el) => el.className);
+      const row = b.closest('.ask-row')?.getBoundingClientRect();
+      const tab = document.querySelector('.tabbar').getBoundingClientRect();
+      const out = [];
+      if (!row || r.top < row.top - 1 || r.bottom > row.bottom + 1) out.push('outside the bottom row');
+      if (r.bottom > tab.top + 1) out.push('over the tab bar');
+      return out;
     });
     let shown = 0;
     const height = await page.evaluate(() => document.documentElement.scrollHeight);
-    const steps = [...Array(Math.ceil(height / 24)).keys()].map((i) => i * 24);
+    const steps = [...Array(Math.ceil(height / 48)).keys()].map((i) => i * 48);
     for (const y of [...steps, ...steps.reverse()]) {
       await page.evaluate((top) => window.scrollTo(0, top), y);
       // what stays on the screen once the scroll has settled (two frames and a moment)

@@ -704,7 +704,7 @@ export default function Lesson() {
   const question = talk ? (
     <div className="lesson-q is-talk" data-region="question">
       <Mascot mood={mood} size={64} still={!feedback} className="q-madi" />
-      <div className="q-say"><h1 className="qtext q-bubble" id="qtext"><MathText text={words.lead} /></h1></div>
+      <div className="q-say lesson-say"><h1 className="qtext q-bubble" id="qtext"><MathText text={words.lead} /></h1></div>
     </div>
   ) : (
     <div className="lesson-q is-title" data-region="question">
@@ -740,7 +740,7 @@ export default function Lesson() {
         )}
         {isManip && !nbOn && <Manip item={item} value={mv} onChange={onManip} locked={locked} reveal={feedback === 'reveal'} good={feedback === 'good'} touched={touched} mood={mood} hint={!!s.hint} test={isTest(s.kind) || (!!qaCheck && qaCheck === mkey)} checked={feedback === 'retry'} firstTry={readoutHidden} />}
         {item.form === 'mc' && (
-          <div className={clsx('choices', inlineChoices(item) && 'inline', figChoices(item) && 'figs')} role="radiogroup" aria-label="אפשרויות" onKeyDown={onChoiceKeys} data-region="answers">
+          <div className={clsx('choices', 'lesson-choices', inlineChoices(item) && 'inline', figChoices(item) && 'figs')} role="radiogroup" aria-label="אפשרויות" onKeyDown={onChoiceKeys} data-region="answers">
             {item.choices.map((c, i) => {
               const state = locked && i === item.answer ? 'good' : (feedback && choice === i && i !== item.answer) || s.wrong.includes(i) ? 'bad' : '';
               return (

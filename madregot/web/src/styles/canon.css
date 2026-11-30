@@ -20,7 +20,7 @@
 .segs { display: flex; align-items: stretch; gap: 4px; }
 .segs.segs-thin { height: 8px; }
 .segs.segs-thick { height: 16px; gap: 3px; }
-.segs .seg-step { flex: 1; min-width: 4px; height: 100%; border-radius: 999px; background: var(--line); transition: background-color var(--duration-slow) var(--ease-smooth-out); }
+.segs .seg-step { flex: 1; min-width: 4px; height: 100%; border-radius: 999px; transition: background-color var(--duration-slow) var(--ease-smooth-out); }
 .segs.segs-thick .seg-step { border-radius: 4px; }
 .segs.segs-thick .seg-step:first-child { border-start-start-radius: 999px; border-end-start-radius: 999px; }
 .segs.segs-thick .seg-step:last-child { border-start-end-radius: 999px; border-end-end-radius: 999px; }
@@ -37,7 +37,7 @@
 .qbar > i { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 999px; background: var(--good-mid); transition: width var(--duration-slow) var(--ease-smooth-out); }
 .qbar > i::after { content: ""; position: absolute; inset: 4px 8px auto; height: 4px; border-radius: 999px; background: color-mix(in srgb, var(--on-brand) 50%, transparent); }
 .qbar-brand > i { background: var(--bar-fill); }
-.qbar-text { position: relative; display: block; text-align: center; font-size: 0.78125rem; line-height: 1.76; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.qbar-text { position: relative; display: block; text-align: center; font-size: 0.78125rem; line-height: 1.76; color: var(--ink); font-variant-numeric: tabular-nums; }
 
 /* ---------------------------------------------------------------- badges */
 .badge { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 0 10px; border-radius: 999px; font-size: var(--fs-xs); line-height: var(--lh-xs2); white-space: nowrap; }
@@ -49,11 +49,12 @@
 .badge-neutral, .badge-new { background: var(--surface); color: var(--ink-2); box-shadow: inset 0 0 0 2px var(--line); }
 
 /* ---------------------------------------------------------------- stat tiles (as on a Duolingo profile) */
-.kpi { display: flex; align-items: center; gap: 10px; padding: 12px 14px; min-width: 0; }
-.kpi-icon { flex: none; }
-.kpi-text { display: flex; flex-direction: column; min-width: 0; }
-.kpi-num { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.1819; color: var(--ink); }
-.kpi-cap { font-size: var(--fs-xs); line-height: var(--lh-xs2); color: var(--ink-2); font-weight: 600; }
+/* v7: a tile is a metric card (Bevel's): the small grey label with its line icon on top, the big number under it */
+.kpi { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "icon cap" "num num"; align-items: center; column-gap: 6px; row-gap: 6px; padding: 12px 16px 14px; min-width: 0; }
+.kpi-icon { grid-area: icon; flex: none; width: 16px; height: 16px; stroke-width: 1.9; }
+.kpi-text { display: contents; }
+.kpi-num { grid-area: num; font-weight: 700; font-size: var(--t-num); line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.kpi-cap { grid-area: cap; font-size: 0.9375rem; line-height: 1.3; color: var(--ink-2); font-weight: 600; }
 
 /* ---------------------------------------------------------------- empty, error, celebration */
 .state-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s3); }
@@ -127,7 +128,7 @@
 .today .quest-rows li { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) 0; background: none; border: 0; border-radius: 0; border-top: 2px solid var(--line); }
 .today .quest-rows li.done { color: var(--ink); }
 .today .quest-rows li.done .today-item-title { text-decoration: none; }
-.quest-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; }
+.quest-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; }
 .quest-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .quest-mascot { position: absolute; inset-block-start: -18px; inset-inline-end: 8px; }
 .exam-cta {
@@ -136,17 +137,13 @@
   transition: transform var(--duration-press) var(--ease-out), box-shadow var(--duration-press) var(--ease-out);
 }
 .exam-cta:active { transform: translateY(4px); box-shadow: 0 0 0 var(--line); }
-.exam-cta-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; }
+.exam-cta-icon { flex: none; display: grid; place-items: center; width: 46px; height: 46px; }
 .exam-cta-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .exam-cta-title { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; line-height: 1.2942; }
 .exam-cta-sub { font-size: var(--fs-xs); line-height: var(--lh-xs2); color: var(--ink-2); }
 .exam-cta-go { flex: none; color: var(--ink-2); }
 .today .continue-links { justify-content: center; }
 /* the unit's banner on the path */
-.unit-head { gap: var(--s3); }
-.unit-label { margin: 0; color: var(--on-brand); }
-.unit-guide { min-height: 48px; padding: 0 0 0 0; padding-inline-start: var(--s3); border: 0; border-radius: 0; }
-@media (max-width: 400px) { .unit-guide { padding-inline-start: var(--s2); } }
 
 /* =============================================================== the stair page: Brilliant's course outline */
 
@@ -199,7 +196,7 @@
 .shell:has(.ob-flow) .shell-main { padding-bottom: 0; }
 
 /* ---- welcome (Duolingo): the character in the middle, the two ways in pinned to the bottom */
-.hello-duo { justify-content: space-between; gap: 0; padding: 0; max-width: none; }
+.hello-duo { justify-content: space-between; gap: 0; padding: 0; max-width: none; background: radial-gradient(120% 60% at 50% 18%, var(--week-tint), transparent 70%); }
 .hello-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--s3); padding: var(--s6) var(--gutter); }
 .hello-center .hello-title { max-width: 22ch; margin: 0; }
 .hello-center .hello-fact { margin: 0; }
@@ -207,7 +204,7 @@
 .hello-foot .btn { margin-inline: 0; }
 
 /* ---- a screen's own bar (settings, topics): back, the title in the middle */
-.screen-bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin: calc(-1 * var(--s2)) 0 0; }
+.screen-bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; }
 .screen-bar-title { margin: 0; text-align: center; }
 
 /* ---- settings (Duolingo): small headings over bordered groups */
@@ -285,8 +282,6 @@
 .screen-foot .btn { width: 100%; margin-inline: 0; }
 .foot-link { align-self: center; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); text-decoration: none; }
 .foot-link:hover { text-decoration: underline; }
-.icon-btn-spacer { width: 44px; }
-.screen-bar .icon-btn { color: var(--ink); }
 
 /* nothing here yet / this needs something first: מדי in the middle, a title, a line */
 .empty-state { padding: var(--s6) var(--s2) var(--s4); gap: var(--s3); }
@@ -299,7 +294,7 @@
 /* ---- the exams tab (Duolingo's practice hub): one featured card with its button, then plain rows */
 .hub-card { display: flex; flex-direction: column; }
 .hub-card-head { display: flex; align-items: flex-start; gap: var(--s3); }
-.hub-card-icon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; }
+.hub-card-icon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; }
 .hub-plan .hub-card-icon { background: color-mix(in srgb, var(--ch-petrol) 14%, var(--surface)); color: var(--ch-petrol-ink); }
 .hub-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .hub-card-title { margin: 0; }
@@ -307,7 +302,7 @@
 .hub-card .btn { margin-inline: 0; }
 .hub-rows { list-style: none; margin: 0; padding: 0; overflow: hidden; }
 .hub-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s3); text-decoration: none; }
-.hub-row-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; }
+.hub-row-icon { display: grid; place-items: center; width: 44px; height: 44px; }
 .hub-row-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .hub-row-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
 .hub-row .score-chip { min-width: 60px; height: 40px; }
@@ -361,14 +356,14 @@
 /* ---- one confirmation sheet (the quit sheet's build), loading and error screens */
 .confirm-sheet { padding-bottom: var(--s2); }
 .confirm-text p { margin: 0; }
-.loading-state { min-height: 60dvh; align-items: center; justify-content: center; text-align: center; gap: var(--s3); }
-.loading-text { margin: 0; color: var(--ink-2); font-weight: 600; }
-/* past 400ms of waiting, a bar runs under the words (ux-motion 16: a wait never looks stuck); still under reduced motion */
-.loading-bar { display: block; width: 160px; height: 6px; border-radius: 999px; background: var(--track); overflow: hidden; opacity: 0; animation: loading-show var(--duration-fast) var(--ease-out) var(--duration-slow) forwards; }
-.loading-bar i { display: block; width: 40%; height: 100%; border-radius: inherit; background: var(--brand); animation: loading-run var(--think-shimmer) linear infinite; }
+/* v7: a screen on its way shows its shape in soft shimmering blocks (Bevel's skeletons), after 400ms of waiting so a quick
+   load never flashes them (ux-motion 16); the words are for a screen reader */
+.loading-state { min-height: 60dvh; gap: 12px; }
+.loading-state > .skeleton { opacity: 0; animation: loading-show var(--duration-fast) var(--ease-out) var(--duration-slow) forwards, shimmer var(--duration-shimmer) var(--ease-in-out) var(--duration-slow) infinite; }
+.loading-state > .sk-head { height: 120px; border-radius: 26px; }
+.loading-state > .sk-row { height: 76px; }
 @keyframes loading-show { to { opacity: 1; } }
-@keyframes loading-run { from { translate: -100% 0; } to { translate: 250% 0; } }
-@media (prefers-reduced-motion: reduce) { .loading-bar { animation: none; opacity: 1; } .loading-bar i { animation: none; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .loading-state > .skeleton { animation: none; opacity: 1; } }
 .error-screen { justify-content: space-between; }
 /* On a tablet or a computer a short pushed screen does not stretch to the bottom: its one button follows the content
    (still sticky when the content is long), so there is no empty field between the question and the button. */
@@ -379,32 +374,30 @@
 }
 
 /* ---- the welcome copy (Electric Premium) */
-.hello-center .wordmark { font-size: 3rem; line-height: 1.0834; letter-spacing: -0.01em; }
+.hello-center .wordmark { font-size: 2.5rem; line-height: 1.1; letter-spacing: -0.03em; }
 .hello-center .hello-title { font-size: 1.75rem; line-height: 1.2143; }
 .hello-center .hello-fact { font-size: 1.0625rem; color: var(--ink-2); }
 
 /* ------------------------------------------------------------------ base */
-html, body { background: var(--paper); }
+
 body { color: var(--ink); font-size: var(--t-base); line-height: 1.625rem; }
 .muted, .lead { color: var(--ink-2); }
 .lead { font-size: var(--t-md); line-height: var(--lh-md); }
 ::selection { background: var(--marker-strong); color: var(--ink); }
 :focus-visible { outline: 3px solid var(--brand-d); outline-offset: 2px; } /* 7.8:1 on white, 8.8:1 on the dark page */
-a { color: var(--brand-d); }
 
 /* ------------------------------------------------------------------ buttons */
-.btn { --lip: 5px; min-height: 52px; border-radius: 18px; font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: 0; }
-.btn-lg { min-height: 56px; font-size: 1.125rem; }
-.btn-sm { min-height: 44px; font-size: 1rem; border-radius: 14px; }
-.btn-primary { --btn-bg: var(--brand); --btn-ink: var(--on-brand); --btn-lip: var(--brand-lip); --btn-line: var(--brand); }
-.btn-secondary { --btn-bg: var(--surface); --btn-ink: var(--brand-d); --btn-line: var(--rule-strong); --btn-lip: var(--rule-press); }
-.btn-ghost { --btn-bg: transparent; --btn-line: transparent; --btn-lip: transparent; color: var(--brand-d); }
-.btn:disabled { --btn-bg: var(--disabled-bg); --btn-ink: var(--disabled-ink); --btn-lip: var(--disabled-lip); --btn-line: var(--disabled-bg); }
-.btn:focus-visible { outline: 3px solid var(--brand-d); outline-offset: 2px; }
+.btn { font-family: var(--font-display); }
+
+.btn-primary { --btn-lip: var(--brand-lip); }
+.btn-secondary { --btn-line: var(--rule-strong); --btn-lip: var(--rule-press); }
+.btn-ghost { --btn-bg: transparent; --btn-line: transparent; --btn-lip: transparent; }
+.btn:disabled { --btn-lip: var(--disabled-lip); --btn-line: var(--disabled-bg); }
+
 /* a button doing its job (STUDENT-15 A1): a spinner while busy, a check drawn when done; it keeps its colours and its
    focus. One turn of the spinner takes --duration-slow; under reduced motion neither moves (the words change instead). */
 .btn.is-busy, .btn.is-done { cursor: default; }
-.btn.is-busy:active, .btn.is-done:active { transform: none; box-shadow: 0 var(--lip) 0 var(--btn-lip); }
+
 .btn-spin { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-inline-start-color: transparent; animation: btn-spin var(--duration-slow) linear infinite; }
 @keyframes btn-spin { to { transform: rotate(1turn); } }
 .btn-check { flex: none; }
@@ -413,29 +406,28 @@ a { color: var(--brand-d); }
   .btn-spin { animation: none; }
   .btn-check path { animation: none; stroke-dashoffset: 0; }
 }
-.icon-btn { color: var(--ink-2); }
 
 /* ------------------------------------------------------------------ the tab bar: icon and name, the active tab in brand */
-.tabbar { background: var(--surface); border-top: 2px solid var(--rule); box-shadow: none; }
-.tab { flex-direction: column; gap: 2px; min-height: 56px; padding: 6px 4px 4px; border: 0; border-radius: 14px; color: var(--ink-3); background: transparent; font-size: 0.75rem; font-weight: 700; line-height: 1.3334; }
+
+.tab { flex-direction: column; border: 0; line-height: 1.3334; }
 .tab span { display: block; }
 .tab svg { width: 24px; height: 24px; }
 .tab.active { color: var(--brand-ink); background: transparent; border-color: transparent; }
 .tab.active svg { transform: none; stroke-width: 2.4; }
 @media (min-width: 960px) {
-  .tab { flex-direction: row; gap: 12px; font-size: 1rem; padding: 10px 14px; justify-content: flex-start; }
+  .tab { flex-direction: row; justify-content: flex-start; }
   .tab.active { background: var(--select-tint); }
   .tabbar-brand { color: var(--brand-ink); font-weight: 800; font-size: 1.625rem; }
 }
 
 /* section headings inside a screen: 20px, ink, with room above */
-.set-head, .h-section, .section > h2 { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: var(--ink); letter-spacing: -0.01em; margin: 0 0 var(--s3); text-transform: none; }
+.set-head, .h-section, .section > h2 { font-family: var(--font-display); margin: 0 0 var(--s3); text-transform: none; }
 .section { margin-top: var(--s6); }
 
 /* pushed screens: the bar with the way back and the title */
-.screen-bar { background: var(--surface); border-bottom: 2px solid var(--rule); min-height: 56px; }
-.screen-bar-title { font-family: var(--font-display); font-size: 1.125rem; line-height: 1.3334; font-weight: 700; color: var(--ink); }
-.screen-foot { background: var(--surface); border-top: 1px solid var(--rule); }
+
+.screen-bar-title { font-family: var(--font-display); color: var(--ink); }
+
 .foot-link { color: var(--brand-d); font-weight: 600; }
 
 /* ------------------------------------------------------------------ one card */
@@ -446,108 +438,57 @@ a { color: var(--brand-d); }
 .hub-card { gap: var(--s4); }
 .hub-card-title, .card-title, .quest-card .continue-title { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; font-weight: 700; color: var(--ink); }
 .hub-card-desc, .quest-card .continue-sub { font-size: var(--t-base); line-height: var(--lh-base); color: var(--ink-2); }
-.hub-card-icon, .hub-row-icon, .exam-cta-icon, .quest-icon, .qk-repair, .qk-review, .qk-mastery, .qk-new, .qk-continue, .qk-prereq, .qk-exam {
-  --tile: var(--brand); --tile-d: var(--brand-lip);
-  background: var(--tile); color: var(--on-brand); border: 0; border-radius: 14px; box-shadow: 0 3px 0 var(--tile-d);
-}
+.hub-card-icon, .hub-row-icon, .exam-cta-icon, .quest-icon, .qk-repair, .qk-review, .qk-mastery, .qk-new, .qk-continue, .qk-prereq, .qk-exam { --tile: var(--brand); --tile-d: var(--brand-lip); background: var(--tile); color: var(--on-brand); border: 0; }
 .qk-repair { --tile: var(--streak-d); --tile-d: var(--streak-ink); } .qk-review { --tile: var(--ch-sky); --tile-d: var(--ch-sky-d); }
 .qk-mastery { --tile: var(--gold-d); --tile-d: var(--gold-ink); } .qk-continue { --tile: var(--good-d); --tile-d: var(--good-ink); }
 .qk-prereq { --tile: var(--ch-violet); --tile-d: var(--ch-violet-d); } .qk-exam { --tile: var(--ch-fuchsia); --tile-d: var(--ch-fuchsia-d); }
-.hub-rows > li + li { border-top: 2px solid var(--rule); }
+
 .hub-row { min-height: 72px; padding: var(--s3) var(--s4); color: var(--ink); }
 .hub-row-title { font-size: 1.0625rem; line-height: 1.4118; font-weight: 700; color: var(--ink); }
 .hub-row-desc { font-size: 0.9375rem; line-height: 1.4667; color: var(--ink-2); }
 .hub-row .chev { color: var(--ink-3); }
 .hub-empty { border: 2px dashed var(--rule-strong); border-radius: 16px; padding: var(--s4); color: var(--ink-2); font-size: 1rem; line-height: 1.5; background: var(--surface); }
 .empty-state { border: 0; background: transparent; }
-.empty-title { font-size: 1.375rem; line-height: 1.2728; font-weight: 800; }
+.empty-title { font-size: 1.375rem; line-height: 1.2728; }
 .empty-text { color: var(--ink-2); font-size: 1.0625rem; line-height: 1.5295; }
 
 /* ------------------------------------------------------------------ home: the path */
-.learn { background: var(--paper); }
-.learn-top { background: var(--paper); border-bottom: 2px solid var(--rule); box-shadow: none; min-height: 60px; gap: var(--s4); }
-.grade-switch { min-height: 44px; padding: 0 var(--s3); border: 2px solid var(--rule); border-radius: 14px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 1rem; box-shadow: 0 3px 0 var(--rule-press); }
-.top-stat { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; color: var(--ink-2); gap: 6px; padding: 4px 6px; background: none; box-shadow: none; }
-.top-stat.streak.on { color: var(--streak-ink); } .top-stat.xp { color: var(--gold-ink); }
-.top-stat svg { width: 26px; height: 26px; }
-.top-stat.streak svg { color: var(--ink-3); fill: none; }
-.top-stat.streak.on svg { color: var(--streak); fill: var(--streak); }
-.top-stat.xp svg { color: var(--gold); fill: var(--gold); }
-.top-stat-of { color: var(--ink-2); font-weight: 600; font-size: 0.9375rem; }
+
+ 
+
 /* the daily goal reached (lib/quests.js goalProgress): the pill stops at the goal and wears a gold check */
-.top-stat-check { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--gold); }
-.top-stat.xp .top-stat-check svg { color: var(--on-gold-ink); fill: none; }
+
 /* the streak while a missed school day can still be repaired (PRODUCT2-40): the kept number, the flame outlined in the
    streak colour, and a calm "מחכה" pill, as the repair card says it; no red */
-.top-stat.streak.at-risk svg { color: var(--streak); fill: none; }
-.top-stat-risk { padding: 1px 8px; border-radius: 999px; background: var(--streak-tint); color: var(--streak-ink); font-size: 0.875rem; line-height: 1.4286; font-weight: 700; }
+
 .side-streak svg.at-risk { color: var(--streak); fill: none; }
 .streak-flame.at-risk { color: var(--streak); }
 
-.unit-head { margin: var(--s4) var(--gutter) 0; padding: var(--s4) var(--s5); border-radius: var(--r-card); color: var(--on-brand); border: 0;
-  background: var(--c, var(--brand)); box-shadow: inset 0 3px 0 color-mix(in srgb, var(--on-brand) 20%, transparent), 0 var(--card-lip) 0 var(--c-d, var(--brand-lip)); }
 .unit-head-text { gap: 2px; }
 /* the practice surface is the same in every unit: the lesson and teaching screens keep the brand blue, whatever the
    unit's colour (council, Nov 2026) */
 .lesson, .teach { --c: var(--brand); --c-d: var(--brand-lip); --c-tint: var(--brand-tint); --c-ink: var(--brand-d); }
 /* small phones: the banner takes the full width and a tighter padding, so the unit's name stays on one line beside
    its emblem and the sticky banner stays short */
-@media (max-width: 360px) {
-  .unit-head { margin-inline: 0; padding: var(--s3) var(--s4); }
-  .unit-head .unit-title { font-size: 1.25rem; line-height: 1.3; }
-}
-.unit-title { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.25; font-weight: 800; color: var(--on-brand); }
-.unit-label { font-size: 0.9375rem; line-height: 1.4667; font-weight: 500; color: color-mix(in srgb, var(--on-brand) 92%, transparent); }
-.unit-guide { color: var(--on-brand); border-inline-start: 2px solid color-mix(in srgb, var(--on-brand) 35%, transparent); font-weight: 700; font-size: 0.9375rem; }
-.unit-world { overflow: visible; }
-.unit .path { padding-top: 36px; padding-bottom: 20px; gap: 18px; }
-.path-end { color: var(--ink-2); font-size: 1rem; text-align: center; padding: var(--s4) var(--gutter) var(--s8); }
 
 /* the stops: round, in the unit's colour when done or current, light grey when locked, gold when mastered */
-.node-slot { width: 96px; height: 96px; margin-block: -10px -6px; }
-.node-slot.is-review { width: 104px; height: 104px; }
-.node { --face: 70px; --lip: 8px; width: var(--face); height: var(--face); border-radius: 50%; border: 0;
-  background: var(--face-c); color: var(--on-brand); box-shadow: 0 var(--lip) 0 var(--edge); }
-.node:active { transform: translateY(var(--lip)); scale: var(--squash); box-shadow: 0 0 0 var(--edge); }
-.node-glyph { width: 30px; height: 30px; filter: none; }
-.node-current { --face: 76px; --face-c: var(--c, var(--brand)); --edge: var(--c-d, var(--brand-lip)); color: var(--on-brand); }
-.node-done { --face-c: var(--c, var(--brand)); --edge: var(--c-d, var(--brand-lip)); color: var(--on-brand); }
+
 /* in dark, a stop in a dark unit colour (cobalt is 1.8:1 on the page) gets a ring in its light -ink: --stop-ring is 0 in
    light and 2px in dark (dark.css), so a stop reaches 3:1 against the page in both */
-.node-current, .node-done { box-shadow: 0 0 0 var(--stop-ring) var(--c-ink, var(--brand-d)), 0 var(--lip) 0 var(--edge); }
-.node-current:active, .node-done:active { box-shadow: 0 0 0 var(--stop-ring) var(--c-ink, var(--brand-d)), 0 0 0 var(--edge); }
-.node-mastered { --face-c: var(--gold); --edge: var(--gold-d); color: var(--on-gold-ink); }
-/* gold is 1.6:1 on a white page, so a mastered stop has a 2px ring in the darker gold (5.6:1), in both themes */
-.node-mastered { box-shadow: 0 0 0 2px var(--gold-ink), 0 var(--lip) 0 var(--edge); }
-.node-mastered:active { box-shadow: 0 0 0 2px var(--gold-ink), 0 0 0 var(--edge); }
-.node-mastered::after { content: none; }
-.node-locked { --face-c: var(--track); --edge: var(--track-edge); color: var(--ink-3); }
-/* passed over by a placement or jump test: open, not done, its mastery check waiting */
-.node-open { --open-line: color-mix(in srgb, var(--c, var(--brand)) 45%, var(--surface)); --face-c: var(--surface); --edge: var(--rule-press); color: var(--c-ink, var(--brand)); box-shadow: inset 0 0 0 3px var(--open-line), 0 var(--lip) 0 var(--edge); }
-.node-open:active { box-shadow: inset 0 0 0 3px var(--open-line), 0 0 0 var(--edge); }
-.node:focus-visible { outline: 3px solid var(--brand-d); outline-offset: 6px; }
-.node-anchor.is-current { animation: none; }
-.node-halo { display: none; }
-.node-start { background: var(--hl); color: var(--on-hl); border: 2px solid var(--hl); border-radius: 14px; font-family: var(--font-display); font-weight: 800; font-size: 0.9375rem; padding: 6px 14px; box-shadow: none; animation: none; }
-.node-start::after { border-top-color: var(--hl); }
-.node-card { background: var(--surface); color: var(--ink); border: 2px solid var(--rule-strong); border-radius: var(--r-card); box-shadow: 0 12px 32px rgba(20, 22, 26, 0.12); } /* colour-ok: shadow */
-.node-card::before { border-bottom-color: var(--rule); }
-.node-card-title { color: var(--ink); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; font-weight: 800; }
-.node-card-sub { color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
-.node-card .btn-primary { --btn-bg: var(--brand); --btn-ink: var(--on-brand); --btn-line: var(--brand); --btn-lip: var(--brand-lip); background: var(--brand); color: var(--on-brand); }
-.node-card .btn-secondary { --btn-bg: var(--surface); --btn-ink: var(--brand-d); --btn-line: var(--rule); --btn-lip: var(--rule-press); background: var(--surface); color: var(--brand-d); }
-.node-card .btn-ghost { color: var(--brand-d); }
 
-.chest { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 22px; border: 0; background: var(--track); color: var(--ink-3); box-shadow: 0 6px 0 var(--track-edge); margin-bottom: 6px;
-  transform-origin: 50% 100%; transition: translate var(--duration-squash) var(--ease-out), scale var(--duration-squash) var(--ease-out), box-shadow var(--duration-squash) var(--ease-out); }
-.chest.is-open { background: var(--gold); color: var(--on-gold-ink); box-shadow: 0 6px 0 var(--gold-d); }
+/* gold is 1.6:1 on a white page, so a mastered stop has a 2px ring in the darker gold (5.6:1), in both themes */
+
+/* passed over by a placement or jump test: open, not done, its mastery check waiting */
+
+ /* colour-ok: shadow */
+
+.node-card-title { color: var(--ink); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; }
+.node-card-sub { color: var(--ink-2); font-size: 1rem; line-height: 1.5; }
+.node-card .btn-primary { --btn-lip: var(--brand-lip); }
+.node-card .btn-secondary { --btn-line: var(--rule); --btn-lip: var(--rule-press); }
+
 /* translate, not transform: motion holds the chest's transform (its opening, Chest.jsx) */
-.chest:active { translate: 0 6px; scale: var(--squash); box-shadow: 0 0 0 transparent; }
-.chest:focus-visible { outline: 3px solid var(--brand-d); outline-offset: 6px; }
-.jump-current { background: var(--surface); color: var(--brand-ink); border: 2px solid var(--rule); box-shadow: 0 4px 0 var(--rule-press); }
-.jump-current { inset-inline-start: auto; inset-inline-end: max(var(--s4), env(safe-area-inset-left, 0px)); }
-.jump-current[data-over] { visibility: hidden; }
-@media (min-width: 960px) { .jump-current { inset-inline-start: calc(240px + var(--s6)); inset-inline-end: auto; } }
+
 /* the Home Screen guide that waits under the path: inside the path's column, so no second gutter */
 .learn-body > .install-card { margin: 0; }
 
@@ -556,13 +497,11 @@ a { color: var(--brand-d); }
 .side-streak svg.on { color: var(--streak); fill: var(--streak); }
 
 /* ------------------------------------------------------------------ topics */
-.section-card { padding: var(--s5); color: var(--ink); }
+.section-card { padding: var(--s5); }
 .section-card.is-current { border-color: var(--brand); box-shadow: 0 4px 0 var(--brand-lip); }
 .btn-on-color { --btn-bg: var(--brand); --btn-ink: var(--on-brand); --btn-line: var(--brand); --btn-lip: var(--brand-lip); background: var(--brand); color: var(--on-brand); }
 
 /* segmented choices (grade, settings) */
-.seg { border: 2px solid var(--control-line); background: var(--surface); color: var(--ink); box-shadow: 0 3px 0 var(--rule-press); font-weight: 700; }
-.seg.on, .seg[aria-pressed="true"], .seg[aria-checked="true"] { border-color: var(--select); background: var(--select-tint); color: var(--select-ink); box-shadow: 0 3px 0 var(--select); }
 
 /* ------------------------------------------------------------------ the lesson: the question owns the screen */
 .lesson { background: var(--paper); }
@@ -577,18 +516,17 @@ a { color: var(--brand-d); }
 .choice-key { border: 2px solid var(--rule); border-radius: 10px; color: var(--ink-2); background: var(--surface); }
 
 /* feedback: the panel that rises from the bottom */
-.fb-title { font-family: var(--font-display); font-weight: 800; font-size: 1.375rem; line-height: 1.2728; }
+.fb-title { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.2728; }
 .fb-text, .fb p { font-size: 1.0625rem; line-height: 1.5295; color: var(--ink); }
 
 /* the teaching stages (Brilliant): clean text, the maths on a light panel */
 .lm .ls-why { border-inline-start: 0; border: 2px solid var(--rule); background: var(--surface); border-radius: 16px; }
 .lm-say, .lm-prompt { font-size: 1.1875rem; line-height: 1.5264; color: var(--ink); }
 .ob-bar { background: var(--track); }
-.ob-bar > i { background: var(--brand); }
 
 /* ------------------------------------------------------------------ results */
 .done-screen { background: var(--paper); }
-.done-title { font-family: var(--font-display); font-size: 2rem; line-height: 1.1875; font-weight: 800; color: var(--ink); }
+.done-title { font-family: var(--font-display); font-size: 2rem; line-height: 1.1875; color: var(--ink); }
 /* after practice: the stair counts once its mastery check is passed */
 @media (max-height: 600px) { .done-screen .done-hero { min-height: 128px; } }
 .stat { border-radius: 16px; }
@@ -601,13 +539,12 @@ a { color: var(--brand-d); }
 .me-stat dt, .me-stat-label { color: var(--ink-2); font-size: 0.9375rem; }
 
 /* ------------------------------------------------------------------ sheets */
-.sheet { border-radius: 20px 20px 0 0; background: var(--surface); }
+.sheet { border-radius: 28px 28px 0 0; background: var(--surface); }
 
 /* ------------------------------------------------------------------ chips and bars */
-.chip { border: 2px solid var(--rule); background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 2px 0 var(--rule-press); }
-.bar { background: var(--track); }
-.bar i { background: var(--gold); box-shadow: none; }
-.segs .rs-done, .segs .rs-mastered { background: var(--brand); }
+
+.bar i { box-shadow: none; }
+
 .segs .rs-current { background: var(--brand-line); }
 .score-chip.high { color: var(--good-ink); background: var(--good-tint); }
 .score-chip.mid { color: var(--gold-ink); background: var(--gold-tint); }
@@ -618,13 +555,13 @@ a { color: var(--brand-d); }
 /* the tab names are shown, under the icons */
 @media (max-width: 899px) {
   .tabbar .tab > span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: nowrap; }
-  .tabbar .tab { min-height: 58px; }
-  .tabbar .tab svg { width: 24px; height: 24px; }
+  
+  
 }
 /* the path sits on plain white: no tinted world behind it */
-.node-marks { display: none; }
+
 /* the maths sits on its light panel */
-.lesson .qdisplay { background: var(--ground); border: 2px solid var(--rule); border-radius: var(--r-card); padding: var(--s5) var(--s3); font-size: clamp(1.875rem, 5dvh, 2.75rem); }
+.lesson .qdisplay { background: var(--card-bg); border: 0; box-shadow: var(--shadow-card); border-radius: var(--r-card); padding: var(--s5) var(--s3); font-size: clamp(1.875rem, 5dvh, 2.75rem); }
 .lesson.is-manip .qdisplay { background: none; padding: 0; }
 /* a region focused by the app (the lesson's main area after each question) shows no ring; keyboard focus on controls does */
 [tabindex="-1"]:focus, [tabindex="-1"]:focus-visible { outline: none; }
@@ -668,7 +605,7 @@ a { color: var(--brand-d); }
 .bl-kicker, .journey-topic, .ps-next-label { font-size: 0.9375rem; line-height: 1.4667; font-weight: 500; color: var(--ink-2); }
 
 /* "not yet" is red, its one meaning; gold stays for XP */
-.btn-bad { --btn-bg: var(--bad); --btn-ink: var(--on-brand); --btn-lip: var(--bad-d); --btn-line: var(--bad); }
+.btn-bad { --btn-lip: var(--bad-d); }
 
 /* the result tiles: neutral cards; the meaning colour is on the icon and the number only */
 .stat { border: 2px solid var(--rule); background: var(--surface); }
@@ -680,20 +617,15 @@ a { color: var(--brand-d); }
 /* the profile: the student's own מדי (STUDENT-3) */
 
 /* the current stop: its ring in the unit's colour on its tint track, with room for the bubble above */
-.node-slot.has-ring { width: 104px; height: 104px; }
-.node-ring-seg { fill: var(--c-tint, var(--brand-tint)); stroke: var(--c-tint, var(--brand-tint)); }
-.node-ring-seg.on { fill: var(--c, var(--brand)); stroke: var(--c, var(--brand)); }
-.path-step:has(.node-start) { margin-top: 26px; }
-.node-start { top: -40px; }
+
 /* the gift: an icon the size of the lock, inside its disk */
-.chest svg { width: 30px; height: 30px; }
 
 /* the typed answer: a big field, big digits */
 .lesson .slot { width: clamp(104px, 36vw, 200px); height: clamp(48px, 7dvh, 64px); font-size: clamp(1.375rem, 3.8dvh, 1.875rem); }
 @media (max-height: 640px) { .lesson .slot { height: 46px; font-size: 1.375rem; width: clamp(84px, 28vw, 140px); } }
 
 /* tab names at 14px */
-@media (max-width: 959px) { .tabbar .tab { font-size: 0.875rem; line-height: 1.2858; } }
+@media (max-width: 959px) { .tabbar .tab { line-height: 1.2858; } }
 
 /* on a computer the lesson is one column: the question, the maths, then the answer, the check and the keypad under it */
 @media (min-width: 900px) and (min-height: 560px) {
@@ -707,12 +639,9 @@ a { color: var(--brand-d); }
 /* the teacher's board on white; its groups in cards */
 .teacher { background: var(--surface); }
 /* the current stop's ring: how much of its lessons are done, in the unit's colour on its tint track, around the button */
-.node-current { position: relative; overflow: visible; }
-.node-slot.has-ring .node-current::before { content: ""; position: absolute; inset: -11px; border-radius: 50%; pointer-events: none;
-  background: conic-gradient(var(--c, var(--brand)) var(--pct, 0%), var(--c-tint, var(--brand-tint)) 0);
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); /* colour-ok: mask, not a colour */
-          mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px)); } /* colour-ok: mask, not a colour */
-.node-current:active::before { transform: translateY(calc(-1 * var(--lip))); }
+
+ /* colour-ok: mask, not a colour */
+
 /* right in another form (the whole value in a □π step, Together.jsx): a calm note in the brand blue, never the miss colours */
 .lm-actions.has-note { background: var(--brand-tint); }
 .has-note .lm-banner { color: var(--brand-ink); }
@@ -723,7 +652,7 @@ a { color: var(--brand-d); }
 /* the profile: מדי sits at the top, with no band behind it */
 .profile-avatar .mascot { display: block; }
 /* the teacher's numbers: one icon colour */
-.kpi-icon, .kpi-good .kpi-icon, .kpi-brand .kpi-icon, .kpi-gold .kpi-icon, .kpi-bad .kpi-icon, .kpi-sky .kpi-icon { color: var(--brand-ink); }
+.kpi-icon, .kpi-good .kpi-icon, .kpi-brand .kpi-icon, .kpi-sky .kpi-icon { color: var(--ink-3); } .kpi-gold .kpi-icon { color: var(--day-ink); } .kpi-good .kpi-icon { color: var(--good-ink); } .kpi-bad .kpi-icon { color: var(--bad-ink); }
 /* one typed answer: a wide field */
 
 /* the calm sheet: Madi, two lines, the way on; the parents' link small under it */
@@ -813,9 +742,6 @@ a.set-row svg, .set-row.go svg { margin-inline-end: 0; color: var(--ink-2); flex
 /* the pinned button's band is the page's own colour (in dark, --surface would show as a lighter box) */
 
 /* the unit header's thin bar: every stage of every stair in the unit, so it moves from the first stage */
-.unit-bar { flex: none; position: relative; height: 6px; margin-top: 8px; border-radius: 999px; background: color-mix(in srgb, var(--on-brand) 32%, transparent); overflow: hidden; }
-.unit-bar > i { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 999px; background: var(--surface); transition: width var(--duration-slow, 0.4s) ease-out; }
-@media (prefers-reduced-motion: reduce) { .unit-bar > i { transition: none; } }
 
 /* the topics screen: the stair a unit is on now, under its bar; one board under the units (tiles, words, gaps) */
 .board .mastery-map { border-radius: 16px; }
@@ -851,8 +777,7 @@ a.set-row svg, .set-row.go svg { margin-inline-end: 0; color: var(--ink-2); flex
 .install-note { padding: var(--s3) var(--s4); border-radius: 14px; background: var(--ground); font-size: 1rem; line-height: 1.5; }
 .install-actions { display: flex; flex-direction: column; gap: var(--s2); }
 /* Learn's quiet card: under the header, white with the one card border, never inside a lesson */
-.install-card { position: relative; display: flex; align-items: flex-start; gap: var(--s3); margin: var(--s3) var(--gutter) 0; padding: var(--s4);
-  background: var(--surface); border: 2px solid var(--rule); border-radius: 16px; }
+.install-card { position: relative; display: flex; align-items: flex-start; gap: var(--s3); margin: var(--s3) var(--gutter) 0; }
 .install-card-icon { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brand-tint); color: var(--brand); }
 .install-card-text { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
 .install-card-title { margin: 0; padding-inline-end: 36px; font-family: var(--font-ui); font-size: 1.0625rem; line-height: 1.4118; font-weight: 700; color: var(--ink); }
@@ -1035,7 +960,7 @@ a.btn { text-decoration: none; }
    take --control-line. Three things stay light in the dark theme, each with its own light tokens: the notebook page
    (squared paper, drawn in dark ink), the QR codes (the hand-over's and the backup code's: a scanner needs dark on
    light), and printouts (dark.css, last). */
-.input { border-color: var(--control-line); }
+
 .input:disabled { border-color: var(--rule); } /* an input that cannot be used yet stays quiet (WCAG exempts it) */
 
 /* ------------------------------------------------------------------ offline (DURABLE-10)
@@ -1055,7 +980,7 @@ a.btn { text-decoration: none; }
    in other inline maths ($x = -3$) the digits, the unary minus and \text{} words are set in Rubik while KaTeX's
    italic letters and its operators keep KaTeX's fonts. Only leaf .mord boxes: a wrapper .mord (a fraction) would pass
    Rubik on to the + inside it. Display maths (FitDisplay) is not touched. */
-.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num { white-space: nowrap; }
 .mt-inline .katex .mord:not(.mathnormal):not(.mathit):not(:has(*)) { font-family: var(--font-ui); }
 /* PRODUCT2-41: flat inline maths in a sentence ($x = -3$, $3^2 + 4^2$) is set in the sentence's font, at its size: digits,
    operators and letters in Rubik, letters upright. MathText leaves .mt-ui off maths laid out in rows (a fraction, a root),
@@ -1067,11 +992,10 @@ a.btn { text-decoration: none; }
    Every touch target on a student screen is at least 44×44 (inline links inside running text excepted). The lesson's
    tools (hint, Madi, notebook) were 40×40 in the top bar and 36px tall in the dock; the Topics tiles 34×34 (30×30 on a
    small phone); the unit's guide button 32px wide on a small phone. */
-.unit-guide { min-width: 44px; } /* its height is already 48px (44px on a small phone) */
+ /* its height is already 48px (44px on a small phone) */
 /* on a phone the wider guide takes its room from the banner's end padding, not from the unit's name and count */
-@media (max-width: 400px) { .unit-head { padding-inline-end: var(--s1); } }
+
 .continue-chip { min-height: 44px; } /* Quests' "עליתם 7 מתוך 25" and "דבר אחד לחזק" were 38px tall */
-.path-end { display: flex; flex-direction: column; align-items: center; gap: var(--s2); }
 
 /* ------------------------------------------------------------------ controls above the sheet (STUDENT-9 §2)
    A teaching step's bottom (the button and the result sheet) is sticky over the step. StepPlayer keeps its height in
@@ -1105,7 +1029,6 @@ a.prog-topic-name { display: inline-flex; align-items: center; min-height: 44px;
 .floor-row-text span { color: var(--ink-2); font-size: var(--t-sm); line-height: var(--lh-sm); }
 /* the end of the path: two ways on, each a full-height target on its own line (the column is in the 44px block above);
    the programme link wraps, so it is a link with a 44px row, not a one-line button like the topics link */
-.path-end a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-wrap: balance; }
 
 /* ------------------------------------------------------------------ a fraction answer (form 'frac', CURRICULUM-2)
    The numerator over a bar over the denominator, each a full 44px field; the keypad's next key moves between them.
@@ -1184,7 +1107,7 @@ a.prog-topic-name { display: inline-flex; align-items: center; min-height: 44px;
 
 /* ------------------------------------------------------------------ a calm streak (STUDENT-5) */
 /* the repair card on the home screen: quiet, no red, Madi at rest, closable for the day */
-.repair-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--s3); padding: var(--s4); padding-inline-end: 52px; border: 2px solid var(--rule); border-radius: 16px; background: var(--surface); }
+.repair-card { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--s3); }
 .repair-madi { margin-top: 2px; }
 .repair-main { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s3); min-width: 0; }
 .repair-text { margin: 0; color: var(--ink); font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
@@ -1232,14 +1155,13 @@ a.prog-topic-name { display: inline-flex; align-items: center; min-height: 44px;
    Above the home map when the plan's next step is not a stop of it: one card, its icon, its title, how long, and one
    button. On the map, the stair the plan points at (when it is not the path's current stop) wears the same bubble as
    the current stop, saying "הצעד הבא". */
-.next-banner { margin: var(--s3) var(--gutter) 0; padding: 8px 8px 8px 12px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3);
-  background: var(--surface); border: 2px solid var(--rule); border-radius: 16px; box-shadow: 0 3px 0 var(--rule-press); color: var(--ink); }
+.next-banner { margin: var(--s3) var(--gutter) 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
 /* v6: one slim strip above the path, as Duolingo keeps its home to the path: the step, and its button beside it */
 .next-banner-row { flex: 1 1 0; display: flex; align-items: center; gap: var(--s2); min-width: 0; }
 .next-banner .quest-icon { width: 36px; height: 36px; border-radius: 12px; }
 .next-banner .next-banner-go { flex: none; width: auto; min-height: 44px; padding-inline: var(--s4); }
 .next-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.next-banner-title { margin: 0; font-family: var(--font-display); font-size: 1rem; line-height: 1.3334; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.next-banner-title { margin: 0; font-family: var(--font-display); line-height: 1.3334; color: var(--ink); overflow-wrap: anywhere; }
 .next-banner-meta { margin: 0; font-size: var(--t-sm); line-height: var(--lh-sm); color: var(--ink-2); }
 /* a guest stair's reason (FUNC-6): where the stair sits, since its unit is not on this map */
 .next-banner-why { flex-basis: 100%; margin: 0; font-size: var(--t-sm); line-height: var(--lh-sm); color: var(--ink-2); }
@@ -1356,55 +1278,29 @@ a.prog-topic-name { display: inline-flex; align-items: center; min-height: 44px;
    Only the unit the student is on opens; the next shows its banner and first stop; the others are rows, one tap away.
    מדי stands at the stop the student is on and walks to the next one after a stair (components/map/Walker.jsx). Each
    unit's landmark is its emblem and two drawings in its own colour (canon: no scenery behind content). */
-.unit-row { margin: var(--s2) var(--gutter) 0; }
+
 .unit-row-h { margin: 0; font: inherit; }
 /* a folded unit is a pressable row in its own colour: its edge and its lip are the unit's (a light mix of it, so the
    rows stay calm), and it sinks onto its lip when pressed, like every other pressable thing */
-.unit-row-btn {
-  display: flex; align-items: center; gap: var(--s3); width: 100%; min-height: 52px; padding: 4px var(--s2); border: 0; border-bottom: 2px solid var(--rule); border-radius: 0; background: none; color: var(--ink); box-shadow: none; font: inherit; text-align: start; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.unit-row-btn:active { background: var(--ground); }
-.unit-row-btn:focus-visible { outline: 3px solid var(--brand-d); outline-offset: 2px; }
-.unit-row .emblem { width: 34px; height: 34px; border-radius: 10px; background: var(--c-tint, var(--brand-tint)); box-shadow: none; }
-.unit-row .emblem svg { width: 26px; height: 26px; }
+
 .unit-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.unit-row .unit-title { color: var(--ink-2); font-size: 1rem; line-height: 1.375; }
-.unit-row .unit-label { color: var(--ink-2); }
-.unit-row-go { flex: none; color: var(--ink-2); }
+
 /* on a narrow phone the label wraps after the unit's number, never inside its count ("5 מתוך 6 מדרגות" stays whole) */
 .unit-count { white-space: nowrap; }
 /* small phones: as wide as the banners (which lose their side margin there), with a tighter inside */
-@media (max-width: 360px) {
-  .unit-row { margin-inline: 0; }
-  .unit-row-btn { gap: var(--s2); padding-inline: var(--s3) var(--s2); }
-}
-.unit.is-preview .path { padding-bottom: 4px; }
-.unit-more { display: flex; gap: 6px; margin: 0 auto var(--s2); }
-.node-preview { --face-c: var(--c-tint, var(--brand-tint)); --edge: var(--rule-press); color: var(--c-ink, var(--brand-d)); box-shadow: inset 0 0 0 3px var(--c, var(--brand)), 0 var(--lip) 0 var(--edge); }
-.node-preview:active { box-shadow: inset 0 0 0 3px var(--c, var(--brand)), 0 0 0 var(--edge); }
-.path-walker { position: absolute; top: 50%; z-index: 2; width: 44px; margin-top: -26px; pointer-events: none; }
-.path-walker.is-left { right: calc(100% - 4px); }
-.path-walker.is-right { left: calc(100% - 4px); }
-.path-walker .mascot { display: block; max-width: none; }
+
 .node-unlock { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; color: var(--ink-3); pointer-events: none; animation: node-unlock 0.9s ease-in 0.3s both; }
 .node-unlock svg { width: 32px; height: 32px; }
 @media (prefers-reduced-motion: reduce) { .node-unlock { animation: none; display: none; } }
 @keyframes node-unlock { 0% { opacity: 1; transform: none; } 55% { opacity: 1; transform: translateY(-14px) rotate(-12deg); } 100% { opacity: 0; transform: translateY(-36px) rotate(-20deg) scale(0.6); } }
-.unit .unit-head .emblem { width: 64px; height: 64px; border-radius: 20px; }
-.unit .unit-head .emblem svg { width: 54px; height: 54px; }
-.path-art { width: 104px; height: 104px; margin-block: -56px; }
-.path-art::before { content: ""; position: absolute; inset: auto 8px 2px; height: 22px; border-radius: 50%; background: var(--c-tint, var(--brand-tint)); }
-.path-art svg { position: relative; width: 96px; height: 96px; transform: rotate(var(--tilt, -4deg)); }
-.path-art ~ .path-art svg { --tilt: 4deg; }
+
 /* the road ahead in the unit's own colour, not a column of grey padlocks: a locked stop is the unit's tint, its lock in
    the unit's ink */
-.unit .node-locked { --face-c: var(--c-tint, var(--track)); --edge: color-mix(in srgb, var(--c, var(--track-edge)) 30%, var(--c-tint, var(--track))); color: var(--c-ink, var(--ink-3)); }
-.unit .node-locked .node-glyph { opacity: 0.75; }
+
 /* so is the chest on the road while it is shut (its gift in the unit's ink, never a grey stop among the unit's own);
    open, it is gold */
-.unit .chest:not(.is-open) { background: var(--c-tint, var(--track)); color: var(--c-ink, var(--ink-3)); box-shadow: 0 6px 0 color-mix(in srgb, var(--c, var(--track-edge)) 30%, var(--c-tint, var(--track))); }
-.unit .chest:not(.is-open):active { box-shadow: 0 0 0 transparent; }
+
 @media (prefers-reduced-motion: reduce) { .node-unlock { display: none; } }
-@media (max-width: 400px) { .unit .unit-head .emblem { width: 48px; height: 48px; border-radius: 14px; } .unit .unit-head .emblem svg { width: 38px; height: 38px; } }
 
 /* Large text (COUNCIL2-8): the reader chose a bigger text size in the browser or the phone, so the screen is less than
    20 times the text size wide (on a phone from 125%; never at the default size, where 20em is 320px). Labels wrap onto
@@ -1412,14 +1308,14 @@ a.prog-topic-name { display: inline-flex; align-items: center; min-height: 44px;
 @media (max-width: 19.99em) {
   .btn { white-space: normal; text-wrap: balance; }
   .tabbar { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .tabbar .tab { font-size: min(0.875rem, 4.2vw); }
+  
   .segmented { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(min(100%, 6em), 1fr)); }
   .seg { white-space: normal; }
   .num-row { flex-wrap: wrap; }
   .num-row dd { white-space: normal; }
   /* the home bar may take two lines: it scrolls away with the page, and the unit's band sticks to the top instead */
-  .learn-top { flex-wrap: wrap; height: auto; row-gap: 0; padding-bottom: var(--s1); position: relative; }
-  .unit-head { top: env(safe-area-inset-top, 0px); }
+  
+  
 }
 
 /* ------------------------------------------------------------------ the press (ux-motion 1, 8, 10, 20) */
@@ -1429,10 +1325,9 @@ a.prog-topic-name { display: inline-flex; align-items: center; min-height: 44px;
    the feedback's button and the help buttons beside the bar. Text, numbers and data never squash. */
 .check-btn, .fb-actions .btn { transition-duration: var(--duration-tap); }
 .ls-choice { transform-origin: 50% 100%; transition: transform var(--duration-squash) var(--ease-out), scale var(--duration-squash) var(--ease-out), box-shadow var(--duration-squash) var(--ease-out), border-color var(--duration-quick) var(--ease-out), background-color var(--duration-quick) var(--ease-out); }
-.ls-choice:active:not(:disabled) { transform: translateY(4px); scale: var(--squash-soft); box-shadow: 0 0 0 transparent; }
-.lm .ls-choice:active:not(:disabled) { transform: translateY(3px); }
+.ls-choice:active:not(:disabled) { transform: none; scale: var(--squash-soft); }
 .tool:active:not(:disabled) { background: var(--ground); }
-.chest svg, .node-slot.has-ring .node-current::before { transition: transform var(--duration-squash) var(--ease-out); }
+
 :is(.save-switch, .report-email) input[role="switch"]::after { transition: inset-inline-start var(--duration-quick) var(--ease-in-out), scale var(--duration-squash) var(--ease-out); }
 :is(.save-switch, .report-email) input[role="switch"]:active:not(:disabled)::after { scale: var(--squash-knob); }
 
@@ -1460,17 +1355,12 @@ h1, h2, h3, .screen-bar-title, .hub-card-title, .card-title, .set-head, .h-secti
 }
 
 /* buttons: a light edge on top, the lip under it */
-.btn-primary { --hi: inset 0 2px 0 color-mix(in srgb, var(--on-brand) 22%, transparent); box-shadow: var(--hi), 0 var(--lip) 0 var(--btn-lip); }
-.btn-primary:active:not(:disabled) { box-shadow: var(--hi), 0 0 0 var(--btn-lip); }
+.btn-primary { --hi: inset 0 2px 0 color-mix(in srgb, var(--on-brand) 22%, transparent); }
 
 /* the tab bar: a white dock, the open tab in an outlined tinted box */
-.tabbar .tab svg { width: 28px; height: 28px; }
-.tabbar .tab.active { background: var(--select-tint); box-shadow: inset 0 0 0 2px var(--select); }
-@media (min-width: 960px) { .tabbar .tab svg { width: 24px; height: 24px; } }
+
+@media (min-width: 960px) {  }
 
 /* the stops: round clay with a glossy top; the current one in a highlighter ring */
-.node { background-image: linear-gradient(color-mix(in srgb, var(--on-brand) 24%, transparent), transparent 50%); }
-.node-current::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 4px solid var(--hl); pointer-events: none; }
-.node-locked { box-shadow: inset 0 0 0 2px var(--track-edge), 0 var(--lip) 0 var(--edge); }
 
 /* lessons and teaching: the rules for the maths panel, the slot and the keys are in lazy/shared.css (out of the first load) */

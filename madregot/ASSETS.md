@@ -60,7 +60,6 @@ Versions are from `web/package.json`. Licences were confirmed in `node_modules/*
 | `motion` | 12.23.24 | MIT | Matt Perry / Motion (<https://motion.dev>) |
 | `lottie-web` | 5.12.2 | MIT | Airbnb (<https://github.com/airbnb/lottie-web>); LICENSE: "Copyright (c) 2015 Bodymovin" |
 | `katex` | 0.16.22 | MIT | Khan Academy and contributors (<https://katex.org>) |
-| `@fontsource-variable/fredoka` | 5.3.0 | OFL-1.1 | Font: Copyright 2016 The Fredoka Project Authors |
 | `@fontsource-variable/rubik` | 5.3.0 | OFL-1.1 | Font: Copyright 2015 The Rubik Project Authors |
 
 ## 4. Mascot

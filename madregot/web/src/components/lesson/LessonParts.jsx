@@ -1,6 +1,7 @@
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { X, Flame } from 'lucide-react';
 import { SPRING, DUR, EASE, leave, entrance } from '@/lib/motion.js';
+import Ring from '@/components/Ring.jsx';
 
 /** What the bar says aloud: how many exercises are done, and how many of them were right the first time. */
 function stripText(marks, total) {
@@ -80,8 +81,10 @@ export function FeedbackBadge({ good }) {
           })}
         </span>
       )}
-      {/* a right answer lands: the mark pops past its size and settles (1.18, then 1: ux-motion 9) */}
-      <m.svg viewBox="0 0 40 40" width="40" height="40" initial={reduce ? false : { scale: 0.4, rotate: -20 }} animate={{ scale: good ? [0.4, 1.18, 1] : 1, rotate: 0 }}
+      {/* a right answer lands: the mark pops past its size and settles (1.18, then 1: ux-motion 9); v7: a small green ring
+          fills round it as the check draws itself */}
+      {good && <Ring value={1} max={1} size={48} stroke={3.5} tone="good" className="fb-ring" />}
+      <m.svg viewBox="0 0 40 40" width={good ? 36 : 40} height={good ? 36 : 40} initial={reduce ? false : { scale: 0.4, rotate: -20 }} animate={{ scale: good ? [0.4, 1.18, 1] : 1, rotate: 0 }}
         transition={good ? { scale: { duration: 0.3, times: [0, 0.55, 1], ease: EASE.out }, rotate: SPRING.pop } : SPRING.pop}>
         <circle cx="20" cy="20" r="19" className="fb-badge-disc" />
         {good ? (

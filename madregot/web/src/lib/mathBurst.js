@@ -14,7 +14,7 @@ import { useApp } from '@/lib/store.js';
 
 const SYMBOLS = ['+', '−', '×', '÷', '='];
 const TOKENS = ['--brand', '--gold', '--streak']; // v6: the two colours, green and blue
-const FONT = '"Rubik Variable", sans-serif';
+const FONT = 'system-ui, -apple-system, sans-serif'; // the phone's own face, as the page (tokens.css --font-ui)
 const SCALAR = 2;
 /** One burst: 36 symbols, 160 frames at most (under 3 s at 60 fps). */
 export const BURST = { particleCount: 36, spread: 70, startVelocity: 32, ticks: 160, scalar: SCALAR, disableForReducedMotion: true };

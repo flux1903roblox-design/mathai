@@ -9,7 +9,7 @@ import { expectTextContrast, expectNonTextContrast, focusRingPair } from './cont
 test.beforeEach(({}, info) => { test.skip(info.project.name !== 'phone', 'dark mode is checked on one phone (phone-dark holds its pictures)'); });
 
 const DARK_BG = 'rgb(14, 16, 36)'; // --paper in dark: the night notebook (v5)
-const LIGHT_BG = 'rgb(255, 255, 255)'; // --paper in light: the white page (v6)
+const LIGHT_BG = 'rgb(242, 242, 247)'; // --paper in light: the grouped grey page (v7)
 const PRINT_BG = 'rgb(255, 255, 255)'; // a printout is on white paper
 const bodyBg = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 
@@ -130,7 +130,7 @@ test('an explicit choice wins over the phone, holds from the first paint, and "�
   await expect(page.getByRole('radio', { name: 'בהיר' })).toHaveAttribute('aria-checked', 'true');
   await expect.poll(() => bodyBg(page)).toBe(LIGHT_BG);
   expect(await page.evaluate(() => localStorage.getItem('madregot-theme'))).toBe('light');
-  expect(await page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.content))).toEqual(['#ffffff', '#ffffff']);
+  expect(await page.evaluate(() => [...document.querySelectorAll('meta[name="theme-color"]')].map((m) => m.content))).toEqual(['#f2f2f7', '#f2f2f7']);
   await page.reload();
   expect(await page.evaluate(() => window.__themeAtLoad)).toBe('light');
   expect(await bodyBg(page)).toBe(LIGHT_BG);
@@ -165,7 +165,7 @@ test('a practice sheet prints black on white in every theme', async ({ page }) =
   await page.emulateMedia({ media: 'print', colorScheme: 'dark' });
   await expect.poll(() => bodyBg(page)).toBe(PRINT_BG);
   const ink = await page.evaluate(() => getComputedStyle(document.body).color);
-  expect(ink).toBe('rgb(20, 26, 58)'); // --ink in light: the navy pen (v5)
+  expect(ink).toBe('rgb(17, 19, 24)'); // --ink in light (v7)
   // the student chose "כהה" explicitly
   await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
   await expect.poll(() => bodyBg(page)).toBe(PRINT_BG);

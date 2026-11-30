@@ -133,7 +133,7 @@ describe('mathBurst: a burst', () => {
     expect(o.ticks).toBeLessThanOrEqual(160); // frames: 160 at 60 a second is 2.7 s
     expect(o.shapes).toHaveLength(15);
     expect(lib.shapes.map((s) => `${s.text} ${s.color}`)).toEqual(['brand-light', 'gold-light', 'streak-light'].flatMap((c) => ['+', '−', '×', '÷', '='].map((t) => `${t} ${c}`)));
-    expect(new Set(lib.shapes.map((s) => s.fontFamily))).toEqual(new Set(['"Rubik Variable", sans-serif']));
+    expect(new Set(lib.shapes.map((s) => s.fontFamily))).toEqual(new Set(['system-ui, -apple-system, sans-serif']));
     lib.fires[0].finish();
   });
 
