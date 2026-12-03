@@ -1,0 +1,124 @@
+/* Dark mode (STUDENT-2): the app follows the phone's setting, and the student can choose in Settings (מראה).
+   Every colour on screen is a token (tokens.css, kept so by scripts/check-colors.mjs), so the dark theme is only a swap of
+   token values. Loaded last (main.jsx).
+
+   The same body is written twice and the two must stay byte-identical (styles.test.js checks it):
+   - under the phone's dark setting, unless the student chose "בהיר" (data-theme="light");
+   - when the student chose "כהה" (data-theme="dark"), whatever the phone says.
+   public/theme-boot.js sets data-theme before the first paint, so an explicit choice never flashes.
+
+   Measured contrasts (tokens.test.js): ink 17 and ink-2 8.5 on the page, a deep navy (Bevel's night screens; the page
+   is a soft navy gradient, bevel.css), cards a lighter navy and a little translucent, brand-d 8.3, every -ink at least
+   4.5 on its own tint, control-line 4.3 on a card. The black pill turns white with black words. The unit fills and the
+   brand stay the same so a unit keeps its identity; a stop in a dark unit colour gets a 2px ring in its -ink
+   (--stop-ring), so it still reaches 3:1 against the page. */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #0e1024; --surface: #1b2040; --ground: #161a36;
+    --ink: #f2f3f8; --ink-2: #a9adc4; --ink-3: #9a9fba;
+    --rule: #2a3052; --rule-strong: #3a4168; --rule-press: #2a3052;
+    --control-line: #7d84a8;
+    --track: #272d50; --track-edge: #20254a;
+    --disabled-bg: #242947; --disabled-ink: #8f95b3; --disabled-lip: #242947;
+    --scrim: rgba(4, 6, 16, 0.6);
+    --action: #f2f3f8; --on-action: #111318; --action-press: #d9dbe6;
+    --page-top: #1d2349; --card-bg: rgba(33, 39, 78, 0.78); --glass: rgba(27, 32, 64, 0.72); --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --ring-day-a: #ffd25e; --ring-day-b: #ff8a1f; --day-ink: #ffa65c; --day-tint: #33240f;
+    --ring-good-a: #c9ef5c; --ring-good-b: #34b04a;
+    --ring-week-a: #a3adff; --ring-week-b: #5b55f0; --week-ink: #a5a8ff; --week-tint: #23244d;
+    --brand-d: #9fe06b; --brand-ink: #9fe06b; --brand-tint: #1b2e12; --brand-lip: #24500a; --brand-line: #4d8a2a;
+    --select: #8f8cff; --select-tint: #262556; --select-ink: #b3b1ff; --on-select: #111318;
+    --bar-fill: #2f6f00;
+    --p-50: #142310; --glow-ink: #9fe06b; --hl: #2e2c66; --on-hl: #e6e5ff;
+    --good-tint: #12301c; --good-ink: #7fdc8f; --good-line: #24573a; --good-mid: #257538;
+    --bad-tint: #3a1a16; --bad-ink: #ff9a85; --bad-line: #6b2e24; --bad-mid: #8f2f21;
+    --streak-ink: #7fd3ff; --streak-tint: #0f2a3b;
+    --gold-ink: #9fe06b; --gold-tint: #1b2e12; --gold-line: #3e6b22;
+    --ai-tint: #16224a; --ai-ink: #a9c2ff;
+    --ch-sky-tint: #122635; --ch-sky-ink: #86c2ee;
+    --ch-petrol-tint: #0e2a13; --ch-petrol-ink: #6fdc82;
+    --ch-violet-tint: #122637; --ch-violet-ink: #8dc1ef;
+    --ch-fuchsia-tint: #0e2a12; --ch-fuchsia-ink: #7ddb8a;
+    --ch-cobalt-tint: #13253a; --ch-cobalt-ink: #95bff0;
+    --marker-strong: #2e2c66;
+    --shadow-lift: 0 0 0 1px var(--rule), 0 16px 40px rgba(0, 0, 0, 0.5);
+    --shadow-dock: 0 -1px 0 var(--rule), 0 -8px 24px rgba(0, 0, 0, 0.4);
+    --stop-ring: 2px;
+  }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #0e1024; --surface: #1b2040; --ground: #161a36;
+    --ink: #f2f3f8; --ink-2: #a9adc4; --ink-3: #9a9fba;
+    --rule: #2a3052; --rule-strong: #3a4168; --rule-press: #2a3052;
+    --control-line: #7d84a8;
+    --track: #272d50; --track-edge: #20254a;
+    --disabled-bg: #242947; --disabled-ink: #8f95b3; --disabled-lip: #242947;
+    --scrim: rgba(4, 6, 16, 0.6);
+    --action: #f2f3f8; --on-action: #111318; --action-press: #d9dbe6;
+    --page-top: #1d2349; --card-bg: rgba(33, 39, 78, 0.78); --glass: rgba(27, 32, 64, 0.72); --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --ring-day-a: #ffd25e; --ring-day-b: #ff8a1f; --day-ink: #ffa65c; --day-tint: #33240f;
+    --ring-good-a: #c9ef5c; --ring-good-b: #34b04a;
+    --ring-week-a: #a3adff; --ring-week-b: #5b55f0; --week-ink: #a5a8ff; --week-tint: #23244d;
+    --brand-d: #9fe06b; --brand-ink: #9fe06b; --brand-tint: #1b2e12; --brand-lip: #24500a; --brand-line: #4d8a2a;
+    --select: #8f8cff; --select-tint: #262556; --select-ink: #b3b1ff; --on-select: #111318;
+    --bar-fill: #2f6f00;
+    --p-50: #142310; --glow-ink: #9fe06b; --hl: #2e2c66; --on-hl: #e6e5ff;
+    --good-tint: #12301c; --good-ink: #7fdc8f; --good-line: #24573a; --good-mid: #257538;
+    --bad-tint: #3a1a16; --bad-ink: #ff9a85; --bad-line: #6b2e24; --bad-mid: #8f2f21;
+    --streak-ink: #7fd3ff; --streak-tint: #0f2a3b;
+    --gold-ink: #9fe06b; --gold-tint: #1b2e12; --gold-line: #3e6b22;
+    --ai-tint: #16224a; --ai-ink: #a9c2ff;
+    --ch-sky-tint: #122635; --ch-sky-ink: #86c2ee;
+    --ch-petrol-tint: #0e2a13; --ch-petrol-ink: #6fdc82;
+    --ch-violet-tint: #122637; --ch-violet-ink: #8dc1ef;
+    --ch-fuchsia-tint: #0e2a12; --ch-fuchsia-ink: #7ddb8a;
+    --ch-cobalt-tint: #13253a; --ch-cobalt-ink: #95bff0;
+    --marker-strong: #2e2c66;
+    --shadow-lift: 0 0 0 1px var(--rule), 0 16px 40px rgba(0, 0, 0, 0.5);
+    --shadow-dock: 0 -1px 0 var(--rule), 0 -8px 24px rgba(0, 0, 0, 0.4);
+    --stop-ring: 2px;
+}
+
+/* Printouts stay black on white whatever the theme (the practice exam, the legal pages). A plain :root would lose to
+   the two blocks above, which are more specific (0,2,0). These two selectors have the same specificity, one with and
+   one without data-theme, so one always matches and wins by coming last. The values are the light ones from tokens.css
+   (styles.test.js checks they match), but for the paper: a printout is white (--paper). */
+@media print {
+  :root:not([data-theme]), :root[data-theme] {
+    color-scheme: light;
+    --paper: #ffffff; --surface: #ffffff; --ground: #f4f4f8;
+    --ink: #111318; --ink-2: #5e6170; --ink-3: #686b7a;
+    --rule: #e4e5eb; --rule-strong: #d4d6de; --rule-press: #e4e5eb;
+    --control-line: #7f828f;
+    --track: #ebebf0; --track-edge: #d9dae2;
+    --disabled-bg: #e9e9ef; --disabled-ink: #626575; --disabled-lip: #e9e9ef;
+    --scrim: rgba(17, 19, 24, 0.36);
+    --action: #111318; --on-action: #ffffff; --action-press: #2a2d36;
+    --page-top: #fbfbfe; --card-bg: #ffffff; --glass: rgba(255, 255, 255, 0.72); --shadow-card: 0 1px 2px rgba(17, 19, 36, 0.04), 0 6px 20px rgba(17, 19, 36, 0.06);
+    --ring-day-a: #ffd25e; --ring-day-b: #ff8a1f; --day-ink: #b4500a; --day-tint: #fff3e3;
+    --ring-good-a: #c9ef5c; --ring-good-b: #34b04a;
+    --ring-week-a: #a3adff; --ring-week-b: #5b55f0; --week-ink: #4f46e5; --week-tint: #eeedff;
+    --brand-d: #2b6000; --brand-ink: #367a00; --brand-tint: #eaf6dc; --brand-lip: #2b6000; --brand-line: #b5dd8f;
+    --select: #5b55f0; --select-tint: #eeedff; --select-ink: #4f46e5; --on-select: #ffffff;
+    --bar-fill: #b5dd8f;
+    --p-50: #f3fbec; --glow-ink: #2b6000; --hl: #dcdaff; --on-hl: #111318;
+    --good-tint: #e6f6ea; --good-ink: #157a41; --good-line: #bfe6c8; --good-mid: #8fd8a2;
+    --bad-tint: #fdeee9; --bad-ink: #b3321f; --bad-line: #f5c9bf; --bad-mid: #f2a08f;
+    --streak-ink: #1270a8; --streak-tint: #e3f5ff;
+    --gold-ink: #2b6000; --gold-tint: #ecf9e1; --gold-line: #b5e48c;
+    --ai-tint: #e9efff; --ai-ink: #1546b8;
+    --ch-sky-tint: #e5f2fa; --ch-sky-ink: #0b5489;
+    --ch-petrol-tint: #d8f8de; --ch-petrol-ink: #175c23;
+    --ch-violet-tint: #e7f1fb; --ch-violet-ink: #083c68;
+    --ch-fuchsia-tint: #d8f8dd; --ch-fuchsia-ink: #103f16;
+    --ch-cobalt-tint: #e8f1fb; --ch-cobalt-ink: #082445;
+    --marker-strong: #dcdaff;
+    --shadow-lift: 0 2px 6px rgba(17, 19, 36, 0.06), 0 16px 40px rgba(17, 19, 36, 0.12);
+    --shadow-dock: 0 -1px 0 rgba(17, 19, 36, 0.06), 0 -8px 24px rgba(17, 19, 36, 0.05);
+    --stop-ring: 0px;
+  }
+}

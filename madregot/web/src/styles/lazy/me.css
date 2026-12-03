@@ -1,0 +1,40 @@
+/* Me.jsx's own rules (STUDENT-15): moved out of the first-load stylesheets into this screen's chunk, in their
+   original order. Only Me.jsx uses these classes. */
+
+/* ---- out of the first-load stylesheets (COUNCIL2-20), in their order: they style only what the screens that load this file draw */
+.nums { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.num-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: 8px 0; border-bottom: 1px solid var(--rule); }
+
+.profile-top { position: relative; display: grid; place-items: center; height: 180px; margin: calc(-1 * var(--s2)) calc(-1 * var(--gutter)) 0; background: var(--p-100); border-bottom: 2px solid var(--line); }
+.profile-gear { position: absolute; top: var(--s2); inset-inline-end: var(--s2); background: var(--surface); border-radius: 12px; }
+.profile-id { display: flex; flex-direction: column; gap: 2px; }
+.profile-name { margin: 0; font-family: var(--font-display); font-size: 1.625rem; line-height: 1.2308; }
+.profile-sub { margin: 0; color: var(--ink-2); }
+.profile-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+.profile-top { background: var(--brand-tint); border: 0; }
+.profile-name { font-family: var(--font-display); font-size: 1.75rem; line-height: 1.2143; font-weight: 800; }
+.profile-sub { color: var(--ink-2); font-size: 1.0625rem; }
+.profile-top { height: 140px; background: var(--brand-tint); }
+.profile-top { height: auto; background: none; border: 0; padding: var(--s4) 0 0; margin-bottom: 0; }
+.profile-madi-btn { align-self: flex-start; margin-top: var(--s3); }
+/* under the stat tiles: how many learned stairs wait for a memory check, and how many are worth strengthening (Me.jsx) */
+.profile-keep { margin: var(--s2) 0 0; color: var(--ink-2); }
+
+/* v7 (Bevel's profile): the round settings button at the top, מדי on a white disc, the name large under him, then the
+   streak's ring in a white card and the numbers as metric cards */
+.profile-top { display: flex; justify-content: center; height: auto; margin: 0; padding: var(--s2) 0 0; background: none; border: 0; }
+.profile-gear { position: absolute; top: 0; inset-inline-end: 0; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-card); }
+.profile-avatar { display: grid; place-items: center; width: 116px; height: 116px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-card); }
+.profile-id { align-items: center; text-align: center; gap: 2px; }
+.profile-name { font-size: 1.75rem; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.profile-madi-btn { align-self: center; }
+.profile-streak { display: flex; align-items: center; gap: var(--s4); padding: 14px 16px; border-radius: 22px; background: var(--card-bg); box-shadow: var(--shadow-card); color: var(--ink); text-decoration: none; transition: scale var(--duration-squash) var(--ease-spring); }
+.profile-streak:active { scale: var(--squash-soft); }
+.profile-streak .ring-num { font-size: 2rem; }
+.profile-streak-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.profile-streak-text b { display: flex; align-items: center; gap: 6px; font-size: 1.125rem; font-weight: 700; }
+.profile-streak-text b svg { color: var(--week-ink); }
+.profile-streak-text span { color: var(--ink-2); font-size: 0.9375rem; }
+.profile-streak .chev { flex: none; color: var(--ink-3); }
+.profile-stats { gap: 12px; }
+@media (max-width: 360px) { .profile-streak { gap: var(--s3); } .profile-streak .ring { width: 88px; height: 88px; } .profile-streak .ring-num { font-size: 1.625rem; } .profile-streak .chev { display: none; } }
