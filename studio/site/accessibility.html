@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שלט: הצהרת נגישות</title>
+<meta name="description" content="לאיזו רמת נגישות האתר מכוון, מה נבדק ואיך, מה עוד לא עובד ולמי פונים בנושא נגישות.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="שלט: הצהרת נגישות">
+<meta property="og:description" content="רמת הנגישות של האתר, הבדיקות, המגבלות הידועות ופרטי הפנייה.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#cbe4f2">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400&family=Assistant:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #cbe4f2; --p-surface: #bcdcee; --p-ink: #0a0a0a; --p-muted: #44606e;
+  --p-accent: #b0298f; --p-accent-ink: #ffffff; --p-action: #b0298f; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151616; --p-inv-ink: #cbe4f2; --p-inv-muted: #79878f;
+  --p-inv-accent: #b0298f; --p-inv-accent-ink: #ffffff; --p-inv-action: #b0298f; --p-inv-action-ink: #ffffff;
+  --font-display: "Frank Ruhl Libre", "David Libre", "Times New Roman", David, serif;
+  --font-text: "Assistant", "Arial Hebrew", Arial, "Segoe UI", sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
+}
+</style>
+<style>
+  [dir="rtl"] .skip-link { left: auto; right: max(var(--gut), (100% - var(--container)) / 2); }
+  [dir="rtl"] .nav__logo .mark { margin-right: 0; }
+  @media (max-width: 1023px) { [dir="rtl"] .nav:not(.is-open) .nav__actions { margin-left: 0; margin-right: auto; } }
+  .doc { padding: calc(var(--nav) + var(--s-8)) 0 var(--s-9); }
+  .doc .wrap { display: grid; gap: var(--s-7); }
+  .doc h1 { font: var(--display-weight) var(--t-h2)/1.1 var(--font-display); letter-spacing: var(--display-tracking); }
+  .doc section { display: grid; gap: var(--s-4); max-width: 62ch; }
+  .doc h2 { font: var(--display-weight) var(--t-h3)/1.2 var(--font-display); }
+  .doc ul { margin: 0; padding-right: var(--s-5); display: grid; gap: var(--s-2); }
+  .doc p, .doc li { font-size: var(--t-body); line-height: 1.7; }
+  .doc .t-lead { font-size: var(--t-lead); line-height: 1.5; max-width: 52ch; }
+  .doc-foot { padding: var(--s-6) 0 var(--s-8); border-top: 1px solid var(--line); }
+  .doc-foot .wrap { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-6); justify-content: space-between; font-size: var(--t-small); }
+</style>
+</head>
+<body>
+<!-- the second page of the site: the accessibility statement in the usual Israeli form (Israeli Standard 5568,
+     WCAG 2.1 AA, regulation 35 of the 2013 accessibility regulations for services).
+     THE NAME "שלט": <title>, og:title and the nav logo on this page.
+     PLACEHOLDERS: PHONE_NUMBER in the tel: link; "שם רכז הנגישות" (data-fill="a11y-contact"), the parent, who is the
+     accessibility contact; mailto:negishut@business.example (data-fill="a11y-email"), the parent's real e-mail;
+     "שם העסק הרשום" (data-fill="business-name") in the footer. Update the date at the foot after every check. -->
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">דלגו לתוכן</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>שלט</a>
+    <div class="nav__actions">
+      <a class="nav__link" href="index.html">לדף הבית</a>
+    </div>
+  </div>
+</header>
+
+<main id="top" class="doc">
+  <div class="wrap">
+    <div>
+      <h1>הצהרת נגישות</h1>
+      <p class="t-lead">אנחנו רוצים שכל אחד יוכל להשתמש באתר, גם אנשים עם מוגבלות. כאן כתוב לאיזו רמת נגישות האתר מכוון, מה בדקנו ואיך, מה עוד לא עובד כמו שצריך ולמי פונים.</p>
+    </div>
+
+    <section aria-labelledby="a-level">
+      <h2 id="a-level">רמת הנגישות</h2>
+      <p>האתר נבנה לפי התקן הישראלי ת״י 5568 ומכוון לרמה AA של הנחיות WCAG 2.1. ההצהרה נכתבה לפי תקנה 35 לתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע״ג–2013.</p>
+    </section>
+
+    <section aria-labelledby="a-has">
+      <h2 id="a-has">מה יש באתר</h2>
+      <ul>
+        <li>אפשר לעבור על כל האתר במקלדת בלבד (<bdi>Tab</bdi>, <bdi>Shift+Tab</bdi> ו־<bdi>Enter</bdi>). העצירה הראשונה היא הקישור "דלגו לתוכן".</li>
+        <li>הרכיב שעליו נמצא המיקוד של המקלדת מסומן במסגרת בולטת.</li>
+        <li>לכל כפתור ולכל קישור יש שם שקורא מסך יכול להקריא.</li>
+        <li>הכותרות בנויות בסדר היררכי, והעמודים מוגדרים בעברית ומימין לשמאל.</li>
+        <li>העמוד מתאים את עצמו לרוחב המסך, מ־320 פיקסלים ומעלה, בלי גלילה הצידה.</li>
+        <li>מי שהגדיר במערכת ההפעלה "הפחתת תנועה" מקבל עמוד בלי אנימציות.</li>
+        <li>לכל אתר לדוגמה שמוצג בתוך טלפון יש תיאור בטקסט.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="a-how">
+      <h2 id="a-how">איך בדקנו</h2>
+      <p>את העמוד הראשי בדקנו בדצמבר 2026 בדפדפן Chrome, בבדיקה אוטומטית ברוחבי מסך מ־320 עד 1440 פיקסלים: שמות של כפתורים וקישורים, טקסט חלופי, סדר הכותרות, ניגודיות הצבעים, גודל אזורי הלחיצה, המיקוד של המקלדת ומה קורה כשהתנועה מופחתת.</p>
+    </section>
+
+    <section aria-labelledby="a-limits">
+      <h2 id="a-limits">מגבלות ידועות</h2>
+      <ul>
+        <li>עוד לא בדקנו את האתר עם קוראי מסך (<bdi>NVDA, JAWS, VoiceOver</bdi>), ועוד לא בדקו אותו אנשים עם מוגבלות.</li>
+        <li>כל אתר לדוגמה מוצג כתמונה אחת עם תיאור, ולכן קורא מסך לא מקריא את הטקסט שבתוכו.</li>
+        <li>כפתורי הוואטסאפ פותחים שירות חיצוני, והנגישות שלו לא בשליטתנו.</li>
+        <li>לעסק אין קבלת קהל במקום פיזי, ולכן אין בו הסדרי נגישות פיזיים.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="a-contact">
+      <h2 id="a-contact">פנייה בנושא נגישות</h2>
+      <p>נתקלתם בבעיה? ספרו לנו ונטפל בה. רכז הנגישות: <span data-fill="a11y-contact">שם רכז הנגישות</span>.</p>
+      <p>כדאי לכתוב בפנייה באיזה עמוד הייתם, מה ניסיתם לעשות ובאיזה דפדפן או טכנולוגיה מסייעת השתמשתם.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="mailto:negishut@business.example" data-fill="a11y-email">שלחו מייל בנושא נגישות</a>
+        <a class="btn btn--secondary" href="tel:PHONE_NUMBER" data-fill="phone">התקשרו אלינו</a>
+      </div>
+      <p>ההצהרה עודכנה בדצמבר 2026.</p>
+    </section>
+  </div>
+</main>
+
+<footer class="doc-foot">
+  <div class="wrap">
+    <span>&copy; 2026 <span data-fill="business-name">שם העסק הרשום</span>, עוסק פטור</span>
+    <a href="index.html">לדף הבית</a>
+  </div>
+</footer>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>
