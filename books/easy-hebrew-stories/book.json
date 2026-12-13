@@ -1,0 +1,33 @@
+{
+  "title": "Easy Hebrew Stories",
+  "subtitle": "Real life in Israel, for adult learners",
+  "tagline": "Every story twice: first with vowels, then without",
+  "author": "",
+  "year": 2026,
+  "howTo": [
+    "Read the story with vowels (niqqud). Go slowly and say it out loud.",
+    "Check the English and the word list.",
+    "Turn the page and read the same story the way Israelis write it: without vowels.",
+    "Answer the questions in Hebrew. The answers are at the back of the book."
+  ],
+  "levels": {
+    "1": {
+      "name": "Level 1",
+      "cefr": "A1",
+      "focus": "Present tense",
+      "blurb": "Short sentences about everyday moments: coffee, the bus, the market, a family dinner and lost keys. Almost everything is in the present tense."
+    },
+    "2": {
+      "name": "Level 2",
+      "cefr": "A2",
+      "focus": "Past tense",
+      "blurb": "What happened yesterday, last week, last month. These stories bring in the past tense through small everyday dramas."
+    },
+    "3": {
+      "name": "Level 3",
+      "cefr": "A2 to B1",
+      "focus": "Future tense and mixed tenses",
+      "blurb": "Plans, promises and surprises. The stories are a little longer and move between past, present and future, the way real conversations do."
+    }
+  }
+}

@@ -1,0 +1,328 @@
+[
+  {
+    "lv": 2,
+    "focus": "Past tense, health",
+    "titleVoc": "אֵצֶל הָרוֹפְאָה",
+    "titlePlain": "אצל הרופאה",
+    "titleEn": "At the Doctor's",
+    "paragraphs": [
+      {
+        "voc": "אֶתְמוֹל בַּבֹּקֶר עִדּוֹ קָם עִם כְּאֵב גָּרוֹן וְחֹם.",
+        "plain": "אתמול בבוקר עידו קם עם כאב גרון וחום.",
+        "en": "Yesterday morning Ido woke up with a sore throat and a fever."
+      },
+      {
+        "voc": "הוּא הִתְקַשֵּׁר לְקֻפַּת הַחוֹלִים וְקָבַע תּוֹר לָרוֹפְאָה.",
+        "plain": "הוא התקשר לקופת החולים וקבע תור לרופאה.",
+        "en": "He called the health clinic and made an appointment with the doctor."
+      },
+      {
+        "voc": "בְּשָׁעָה אַרְבַּע הוּא הִגִּיעַ לַמִּרְפָּאָה וְחִכָּה עֶשְׂרִים דַּקּוֹת.",
+        "plain": "בשעה ארבע הוא הגיע למרפאה וחיכה עשרים דקות.",
+        "en": "At four o'clock he arrived at the clinic and waited twenty minutes."
+      },
+      {
+        "voc": "\"מָה קָרָה?\" שָׁאֲלָה הָרוֹפְאָה.",
+        "plain": "\"מה קרה?\" שאלה הרופאה.",
+        "en": "\"What happened?\" asked the doctor."
+      },
+      {
+        "voc": "\"כּוֹאֵב לִי הַגָּרוֹן, וַאֲנִי עָיֵף מְאֹד,\" אָמַר עִדּוֹ. \"לֹא יָשַׁנְתִּי בַּלַּיְלָה.\"",
+        "plain": "\"כואב לי הגרון, ואני עייף מאוד,\" אמר עידו. \"לא ישנתי בלילה.\"",
+        "en": "\"My throat hurts, and I'm very tired,\" said Ido. \"I didn't sleep last night.\""
+      },
+      {
+        "voc": "הָרוֹפְאָה בָּדְקָה אֶת הַגָּרוֹן שֶׁלּוֹ וְשָׁמְעָה אֶת הַלֵּב. \"זֶה לֹא רְצִינִי,\" הִיא אָמְרָה. \"יֵשׁ לְךָ וִירוּס.\"",
+        "plain": "הרופאה בדקה את הגרון שלו ושמעה את הלב. \"זה לא רציני,\" היא אמרה. \"יש לך וירוס.\"",
+        "en": "The doctor examined his throat and listened to his heart. \"It's nothing serious,\" she said. \"You have a virus.\""
+      },
+      {
+        "voc": "\"אֲנִי צָרִיךְ אַנְטִיבִּיּוֹטִיקָה?\"",
+        "plain": "\"אני צריך אנטיביוטיקה?\"",
+        "en": "\"Do I need antibiotics?\""
+      },
+      {
+        "voc": "\"לֹא. אַתָּה צָרִיךְ לָנוּחַ, לִשְׁתּוֹת הַרְבֵּה תֵּה וְלִישֹׁן. תִּשָּׁאֵר בַּבַּיִת יוֹמַיִם.\"",
+        "plain": "\"לא. אתה צריך לנוח, לשתות הרבה תה ולישון. תישאר בבית יומיים.\"",
+        "en": "\"No. You need to rest, drink a lot of tea and sleep. Stay at home for two days.\""
+      },
+      {
+        "voc": "עִדּוֹ חָזַר הַבַּיְתָה, שָׁתָה תֵּה עִם דְּבַשׁ וְלִימוֹן וְנִכְנַס לַמִּטָּה.",
+        "plain": "עידו חזר הביתה, שתה תה עם דבש ולימון ונכנס למיטה.",
+        "en": "Ido went home, drank tea with honey and lemon and got into bed."
+      },
+      {
+        "voc": "אַחֲרֵי יוֹמַיִם הוּא הִרְגִּישׁ הַרְבֵּה יוֹתֵר טוֹב. הָרוֹפְאָה צָדְקָה.",
+        "plain": "אחרי יומיים הוא הרגיש הרבה יותר טוב. הרופאה צדקה.",
+        "en": "After two days he felt much better. The doctor was right."
+      }
+    ],
+    "vocab": [
+      { "he": "כְּאֵב גָּרוֹן", "tr": "ke'ev garon", "en": "sore throat" },
+      { "he": "חֹם", "tr": "khom", "en": "fever, heat" },
+      { "he": "קֻפַּת חוֹלִים", "tr": "kupat kholim", "en": "health clinic, health fund" },
+      { "he": "קָבַע תּוֹר", "tr": "kava tor", "en": "made an appointment (he)" },
+      { "he": "רוֹפְאָה", "tr": "rof'a", "en": "doctor (f.)" },
+      { "he": "מִרְפָּאָה", "tr": "mirpa'a", "en": "clinic" },
+      { "he": "חִכָּה", "tr": "khika", "en": "waited (he)" },
+      { "he": "עָיֵף", "tr": "ayef", "en": "tired (m.)" },
+      { "he": "בָּדְקָה", "tr": "badka", "en": "examined, checked (she)" },
+      { "he": "רְצִינִי", "tr": "retsini", "en": "serious" },
+      { "he": "לָנוּחַ", "tr": "lanuakh", "en": "to rest" },
+      { "he": "יוֹמַיִם", "tr": "yomayim", "en": "two days" },
+      { "he": "הִרְגִּישׁ", "tr": "hirgish", "en": "felt (he)" },
+      { "he": "צָדְקָה", "tr": "tsadka", "en": "was right (she)" }
+    ],
+    "questions": [
+      { "q": "מה כאב לעידו?", "a": "הגרון." },
+      { "q": "כמה זמן עידו חיכה במרפאה?", "a": "עשרים דקות." },
+      { "q": "מה הרופאה אמרה לעידו לעשות?", "a": "לנוח, לשתות הרבה תה ולישון." },
+      { "q": "מתי עידו הרגיש יותר טוב?", "a": "אחרי יומיים." }
+    ]
+  },
+  {
+    "lv": 2,
+    "focus": "Past tense, they",
+    "titleVoc": "טִיּוּל לְיָם הַמֶּלַח",
+    "titlePlain": "טיול לים המלח",
+    "titleEn": "A Trip to the Dead Sea",
+    "paragraphs": [
+      {
+        "voc": "בַּשַּׁבָּת שֶׁעָבְרָה מָאיָה וּשְׁנֵי חֲבֵרִים שֶׁלָּהּ נָסְעוּ לְיָם הַמֶּלַח.",
+        "plain": "בשבת שעברה מאיה ושני חברים שלה נסעו לים המלח.",
+        "en": "Last Saturday Maya and two of her friends drove to the Dead Sea."
+      },
+      {
+        "voc": "הֵם יָצְאוּ מִתֵּל אָבִיב מֻקְדָּם בַּבֹּקֶר. מָאיָה נָהֲגָה, וְרוֹן בָּחַר אֶת הַמּוּזִיקָה.",
+        "plain": "הם יצאו מתל אביב מוקדם בבוקר. מאיה נהגה, ורון בחר את המוזיקה.",
+        "en": "They left Tel Aviv early in the morning. Maya drove, and Ron chose the music."
+      },
+      {
+        "voc": "בַּדֶּרֶךְ הֵם עָצְרוּ בְּתַחֲנַת דֶּלֶק וְקָנוּ קָפֶה וּבוּרֶקַס.",
+        "plain": "בדרך הם עצרו בתחנת דלק וקנו קפה ובורקס.",
+        "en": "On the way they stopped at a petrol station and bought coffee and bourekas."
+      },
+      {
+        "voc": "אַחֲרֵי שְׁעָתַיִם הֵם הִגִּיעוּ. הָיָה חַם מְאֹד, אַרְבָּעִים מַעֲלוֹת!",
+        "plain": "אחרי שעתיים הם הגיעו. היה חם מאוד, ארבעים מעלות!",
+        "en": "After two hours they arrived. It was very hot, forty degrees!"
+      },
+      {
+        "voc": "הֵם נִכְנְסוּ לַמַּיִם. \"תִּרְאוּ, אֲנִי לֹא שׂוֹחֶה, אֲנִי צָף!\" צָעַק רוֹן.",
+        "plain": "הם נכנסו למים. \"תראו, אני לא שוחה, אני צף!\" צעק רון.",
+        "en": "They went into the water. \"Look, I'm not swimming, I'm floating!\" shouted Ron."
+      },
+      {
+        "voc": "תָּמָר שָׂמָה בֹּץ עַל הַפָּנִים וְעַל הַיָּדַיִם. \"זֶה טוֹב לָעוֹר,\" הִיא אָמְרָה.",
+        "plain": "תמר שמה בוץ על הפנים ועל הידיים. \"זה טוב לעור,\" היא אמרה.",
+        "en": "Tamar put mud on her face and hands. \"It's good for the skin,\" she said."
+      },
+      {
+        "voc": "אַחַר כָּךְ הֵם רָצוּ לֶאֱכֹל. מָאיָה פָּתְחָה אֶת הַתִּיק וְחִפְּשָׂה אֶת הַכְּרִיכִים.",
+        "plain": "אחר כך הם רצו לאכול. מאיה פתחה את התיק וחיפשה את הכריכים.",
+        "en": "Afterwards they wanted to eat. Maya opened her bag and looked for the sandwiches."
+      },
+      {
+        "voc": "\"אוֹי, לֹא,\" הִיא אָמְרָה. \"שָׁכַחְתִּי אֶת הָאֹכֶל עַל הַשֻּׁלְחָן בַּבַּיִת.\"",
+        "plain": "\"אוי, לא,\" היא אמרה. \"שכחתי את האוכל על השולחן בבית.\"",
+        "en": "\"Oh no,\" she said. \"I left the food on the table at home.\""
+      },
+      {
+        "voc": "כֻּלָּם צָחֲקוּ. הֵם אָכְלוּ פָלָאפֶל בְּמִסְעָדָה קְטַנָּה לְיַד הַכְּבִישׁ.",
+        "plain": "כולם צחקו. הם אכלו פלאפל במסעדה קטנה ליד הכביש.",
+        "en": "Everyone laughed. They ate falafel at a small restaurant by the road."
+      },
+      {
+        "voc": "\"זֶה הָיָה הַפָלָאפֶל הֲכִי טָעִים בַּחַיִּים שֶׁלִּי,\" אָמַר רוֹן בַּדֶּרֶךְ הַבַּיְתָה.",
+        "plain": "\"זה היה הפלאפל הכי טעים בחיים שלי,\" אמר רון בדרך הביתה.",
+        "en": "\"That was the best falafel of my life,\" said Ron on the way home."
+      }
+    ],
+    "vocab": [
+      { "he": "יָם הַמֶּלַח", "tr": "yam ha-melakh", "en": "the Dead Sea" },
+      { "he": "נָסְעוּ", "tr": "nas'u", "en": "drove, travelled (they)" },
+      { "he": "מֻקְדָּם", "tr": "mukdam", "en": "early" },
+      { "he": "נָהֲגָה", "tr": "nahaga", "en": "drove (she)" },
+      { "he": "עָצְרוּ", "tr": "atsru", "en": "stopped (they)" },
+      { "he": "תַּחֲנַת דֶּלֶק", "tr": "takhanat delek", "en": "petrol station" },
+      { "he": "מַעֲלוֹת", "tr": "ma'alot", "en": "degrees" },
+      { "he": "שׂוֹחֶה", "tr": "sokhe", "en": "swims (he)" },
+      { "he": "צָף", "tr": "tsaf", "en": "floats (he)" },
+      { "he": "בֹּץ", "tr": "bots", "en": "mud" },
+      { "he": "עוֹר", "tr": "or", "en": "skin" },
+      { "he": "כְּרִיכִים", "tr": "krikhim", "en": "sandwiches" },
+      { "he": "שָׁכַחְתִּי", "tr": "shakhakhti", "en": "I forgot" },
+      { "he": "מִסְעָדָה", "tr": "mis'ada", "en": "restaurant" },
+      { "he": "הֲכִי טָעִים", "tr": "hakhi ta'im", "en": "the tastiest" }
+    ],
+    "questions": [
+      { "q": "לאן החברים נסעו?", "a": "לים המלח." },
+      { "q": "מי נהגה?", "a": "מאיה." },
+      { "q": "מה תמר שמה על הפנים?", "a": "בוץ." },
+      { "q": "מה מאיה שכחה?", "a": "את האוכל." }
+    ]
+  },
+  {
+    "lv": 2,
+    "focus": "Past tense, she",
+    "titleVoc": "יוֹם רִאשׁוֹן בָּעֲבוֹדָה",
+    "titlePlain": "יום ראשון בעבודה",
+    "titleEn": "First Day at Work",
+    "paragraphs": [
+      {
+        "voc": "אֶתְמוֹל הָיָה הַיּוֹם הָרִאשׁוֹן שֶׁל לִירוֹן בָּעֲבוֹדָה הַחֲדָשָׁה.",
+        "plain": "אתמול היה היום הראשון של לירון בעבודה החדשה.",
+        "en": "Yesterday was Liron's first day at her new job."
+      },
+      {
+        "voc": "הִיא קָמָה בְּשֵׁשׁ, לָבְשָׁה חֻלְצָה לְבָנָה וְיָצְאָה מֵהַבַּיִת מֻקְדָּם.",
+        "plain": "היא קמה בשש, לבשה חולצה לבנה ויצאה מהבית מוקדם.",
+        "en": "She got up at six, put on a white shirt and left home early."
+      },
+      {
+        "voc": "אֲבָל הָאוֹטוֹבּוּס לֹא הִגִּיעַ. הִיא חִכְּתָה חֲצִי שָׁעָה וּבַסּוֹף לָקְחָה מוֹנִית.",
+        "plain": "אבל האוטובוס לא הגיע. היא חיכתה חצי שעה ובסוף לקחה מונית.",
+        "en": "But the bus didn't come. She waited half an hour and in the end took a taxi."
+      },
+      {
+        "voc": "הִיא הִגִּיעָה לַמִּשְׂרָד בְּתֵשַׁע וָרֶבַע, רֶבַע שָׁעָה מְאֻחָר.",
+        "plain": "היא הגיעה למשרד בתשע ורבע, רבע שעה מאוחר.",
+        "en": "She got to the office at a quarter past nine, fifteen minutes late."
+      },
+      {
+        "voc": "\"סְלִיחָה עַל הָאִחוּר,\" הִיא אָמְרָה לַמְּנַהֶלֶת.",
+        "plain": "\"סליחה על האיחור,\" היא אמרה למנהלת.",
+        "en": "\"Sorry I'm late,\" she said to the manager."
+      },
+      {
+        "voc": "\"זֶה בְּסֵדֶר,\" חִיְּכָה הַמְּנַהֶלֶת. \"גַּם אֲנִי אִחַרְתִּי בַּיּוֹם הָרִאשׁוֹן שֶׁלִּי. בּוֹאִי, אֲנִי רוֹצָה לְהַכִּיר לָךְ אֶת הַצֶּוֶת.\"",
+        "plain": "\"זה בסדר,\" חייכה המנהלת. \"גם אני איחרתי ביום הראשון שלי. בואי, אני רוצה להכיר לך את הצוות.\"",
+        "en": "\"That's all right,\" smiled the manager. \"I was late on my first day too. Come, I want you to meet the team.\""
+      },
+      {
+        "voc": "לִירוֹן פָּגְשָׁה עֲשָׂרָה אֲנָשִׁים וְשָׁכְחָה אֶת כָּל הַשֵּׁמוֹת.",
+        "plain": "לירון פגשה עשרה אנשים ושכחה את כל השמות.",
+        "en": "Liron met ten people and forgot all their names."
+      },
+      {
+        "voc": "בַּצָּהֳרַיִם הִיא רָצְתָה קָפֶה, אֲבָל לֹא יָדְעָה אֵיךְ הַמְּכוֹנָה עוֹבֶדֶת. הִיא לָחֲצָה עַל כַּפְתּוֹר, וְכָל הַקָּפֶה נִשְׁפַּךְ עַל הַחֻלְצָה הַלְּבָנָה.",
+        "plain": "בצהריים היא רצתה קפה, אבל לא ידעה איך המכונה עובדת. היא לחצה על כפתור, וכל הקפה נשפך על החולצה הלבנה.",
+        "en": "At lunchtime she wanted coffee, but she didn't know how the machine worked. She pressed a button, and all the coffee spilled onto her white shirt."
+      },
+      {
+        "voc": "בָּחוּר אֶחָד צָחַק וְנָתַן לָהּ מַפִּית. \"בְּרוּכָה הַבָּאָה,\" הוּא אָמַר. \"לְכֻלָּנוּ זֶה קָרָה. אֲנִי יוֹנָתָן.\"",
+        "plain": "בחור אחד צחק ונתן לה מפית. \"ברוכה הבאה,\" הוא אמר. \"לכולנו זה קרה. אני יונתן.\"",
+        "en": "A young man laughed and handed her a napkin. \"Welcome,\" he said. \"It has happened to all of us. I'm Yonatan.\""
+      },
+      {
+        "voc": "אֶת הַשֵּׁם הַזֶּה לִירוֹן לֹא שָׁכְחָה.",
+        "plain": "את השם הזה לירון לא שכחה.",
+        "en": "That name Liron did not forget."
+      }
+    ],
+    "vocab": [
+      { "he": "לָבְשָׁה", "tr": "lavsha", "en": "put on, wore (she)" },
+      { "he": "חֻלְצָה", "tr": "khultsa", "en": "shirt" },
+      { "he": "מוֹנִית", "tr": "monit", "en": "taxi" },
+      { "he": "מִשְׂרָד", "tr": "misrad", "en": "office" },
+      { "he": "מְאֻחָר", "tr": "me'ukhar", "en": "late" },
+      { "he": "אִחוּר", "tr": "ikhur", "en": "lateness, delay" },
+      { "he": "מְנַהֶלֶת", "tr": "menahelet", "en": "manager (f.)" },
+      { "he": "לְהַכִּיר", "tr": "lehakir", "en": "to introduce, to get to know" },
+      { "he": "צֶוֶת", "tr": "tsevet", "en": "team" },
+      { "he": "שֵׁמוֹת", "tr": "shemot", "en": "names" },
+      { "he": "כַּפְתּוֹר", "tr": "kaftor", "en": "button" },
+      { "he": "נִשְׁפַּךְ", "tr": "nishpakh", "en": "spilled" },
+      { "he": "מַפִּית", "tr": "mapit", "en": "napkin" },
+      { "he": "בְּרוּכָה הַבָּאָה", "tr": "brukha ha-ba'a", "en": "welcome (said to a woman)" }
+    ],
+    "questions": [
+      { "q": "למה לירון איחרה?", "a": "כי האוטובוס לא הגיע." },
+      { "q": "מתי לירון הגיעה למשרד?", "a": "בתשע ורבע." },
+      { "q": "כמה אנשים לירון פגשה?", "a": "עשרה." },
+      { "q": "מה נשפך על החולצה של לירון?", "a": "הקפה." }
+    ]
+  },
+  {
+    "lv": 2,
+    "focus": "Past tense, at home",
+    "titleVoc": "הַטֶּלֶפוֹן שֶׁנֶּעֱלַם",
+    "titlePlain": "הטלפון שנעלם",
+    "titleEn": "The Phone That Disappeared",
+    "paragraphs": [
+      {
+        "voc": "בְּיוֹם חֲמִישִׁי בָּעֶרֶב אוּרִי חָזַר מֵהַסּוּפֶּר עִם אַרְבַּע שַׂקִּיּוֹת.",
+        "plain": "ביום חמישי בערב אורי חזר מהסופר עם ארבע שקיות.",
+        "en": "On Thursday evening Uri came back from the supermarket with four bags."
+      },
+      {
+        "voc": "הוּא שָׂם אֶת הָאֹכֶל בַּמְּקָרֵר, הֵכִין סָלָט וְיָשַׁב לִרְאוֹת טֵלֵוִיזְיָה.",
+        "plain": "הוא שם את האוכל במקרר, הכין סלט וישב לראות טלוויזיה.",
+        "en": "He put the food in the fridge, made a salad and sat down to watch television."
+      },
+      {
+        "voc": "אַחֲרֵי שָׁעָה הוּא רָצָה לְהִתְקַשֵּׁר לַאֲחוֹתוֹ, אֲבָל הַטֶּלֶפוֹן לֹא הָיָה בַּכִּיס.",
+        "plain": "אחרי שעה הוא רצה להתקשר לאחותו, אבל הטלפון לא היה בכיס.",
+        "en": "After an hour he wanted to call his sister, but the phone wasn't in his pocket."
+      },
+      {
+        "voc": "הוּא חִפֵּשׂ בַּסָּלוֹן, בַּמִּטְבָּח וּבַחֲדַר הַשֵּׁנָה. הוּא חִפֵּשׂ אֲפִלּוּ בָּאוֹטוֹ.",
+        "plain": "הוא חיפש בסלון, במטבח ובחדר השינה. הוא חיפש אפילו באוטו.",
+        "en": "He looked in the living room, in the kitchen and in the bedroom. He even looked in the car."
+      },
+      {
+        "voc": "\"אוּלַי שָׁכַחְתִּי אוֹתוֹ בַּסּוּפֶּר?\" הוּא חָשַׁב.",
+        "plain": "\"אולי שכחתי אותו בסופר?\" הוא חשב.",
+        "en": "\"Maybe I left it at the supermarket?\" he thought."
+      },
+      {
+        "voc": "הוּא דָּפַק עַל הַדֶּלֶת שֶׁל הַשְּׁכֵנָה. \"סְלִיחָה, נֹעָה, אֶפְשָׁר לְהִתְקַשֵּׁר מֵהַטֶּלֶפוֹן שֶׁלָּךְ לַטֶּלֶפוֹן שֶׁלִּי?\"",
+        "plain": "הוא דפק על הדלת של השכנה. \"סליחה, נועה, אפשר להתקשר מהטלפון שלך לטלפון שלי?\"",
+        "en": "He knocked on his neighbour's door. \"Sorry, Noa, could you call my phone from yours?\""
+      },
+      {
+        "voc": "\"בֶּטַח,\" אָמְרָה נֹעָה, וְהִתְקַשְּׁרָה.",
+        "plain": "\"בטח,\" אמרה נועה, והתקשרה.",
+        "en": "\"Sure,\" said Noa, and she called."
+      },
+      {
+        "voc": "הֵם שָׁמְעוּ צִלְצוּל חַלָּשׁ. הוּא בָּא מֵהַמִּטְבָּח.",
+        "plain": "הם שמעו צלצול חלש. הוא בא מהמטבח.",
+        "en": "They heard a faint ringing. It was coming from the kitchen."
+      },
+      {
+        "voc": "אוּרִי פָּתַח אֶת הַמְּקָרֵר. הַטֶּלֶפוֹן שָׁכַב שָׁם, בֵּין הַגְּבִינָה לֶחָלָב.",
+        "plain": "אורי פתח את המקרר. הטלפון שכב שם, בין הגבינה לחלב.",
+        "en": "Uri opened the fridge. The phone was lying there, between the cheese and the milk."
+      },
+      {
+        "voc": "\"לְפָחוֹת עַכְשָׁו הוּא קַר,\" אָמְרָה נֹעָה, וּשְׁנֵיהֶם צָחֲקוּ.",
+        "plain": "\"לפחות עכשיו הוא קר,\" אמרה נועה, ושניהם צחקו.",
+        "en": "\"At least it's cold now,\" said Noa, and they both laughed."
+      }
+    ],
+    "vocab": [
+      { "he": "נֶעֱלַם", "tr": "ne'elam", "en": "disappeared (he, it)" },
+      { "he": "סוּפֶּר", "tr": "super", "en": "supermarket" },
+      { "he": "מְקָרֵר", "tr": "mekarer", "en": "fridge" },
+      { "he": "הֵכִין", "tr": "hekhin", "en": "made, prepared (he)" },
+      { "he": "לְהִתְקַשֵּׁר", "tr": "lehitkasher", "en": "to call, to phone" },
+      { "he": "אָחוֹת", "tr": "akhot", "en": "sister" },
+      { "he": "כִּיס", "tr": "kis", "en": "pocket" },
+      { "he": "חֲדַר שֵׁנָה", "tr": "khadar shena", "en": "bedroom" },
+      { "he": "אֲפִלּוּ", "tr": "afilu", "en": "even" },
+      { "he": "דָּפַק", "tr": "dafak", "en": "knocked (he)" },
+      { "he": "שְׁכֵנָה", "tr": "shkhena", "en": "neighbour (f.)" },
+      { "he": "צִלְצוּל", "tr": "tsiltsul", "en": "ringing" },
+      { "he": "חַלָּשׁ", "tr": "khalash", "en": "weak, faint" },
+      { "he": "גְּבִינָה", "tr": "gvina", "en": "cheese" },
+      { "he": "לְפָחוֹת", "tr": "lefakhot", "en": "at least" }
+    ],
+    "questions": [
+      { "q": "מאיפה אורי חזר?", "a": "מהסופר." },
+      { "q": "למי אורי רצה להתקשר?", "a": "לאחותו." },
+      { "q": "מי עזרה לאורי?", "a": "נועה, השכנה." },
+      { "q": "איפה היה הטלפון?", "a": "במקרר, בין הגבינה לחלב." }
+    ]
+  }
+]

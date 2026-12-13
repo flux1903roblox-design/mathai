@@ -1,0 +1,134 @@
+{
+  "lv": 2,
+  "focus": "Past tense",
+  "titleVoc": "דִּירָה חֲדָשָׁה",
+  "titlePlain": "דירה חדשה",
+  "titleEn": "A New Apartment",
+  "paragraphs": [
+    {
+      "voc": "תּוֹם עָבַר לִירוּשָׁלַיִם לִפְנֵי חֹדֶשׁ. הוּא חִפֵּשׂ דִּירָה קְטַנָּה וְלֹא יְקָרָה.",
+      "plain": "תום עבר לירושלים לפני חודש. הוא חיפש דירה קטנה ולא יקרה.",
+      "en": "Tom moved to Jerusalem a month ago. He was looking for a small apartment that was not expensive."
+    },
+    {
+      "voc": "בְּיוֹם רִאשׁוֹן הוּא רָאָה מוֹדָעָה בָּאִינְטֶרְנֶט: \"דִּירַת שְׁנֵי חֲדָרִים, קְרוֹבָה לַשּׁוּק, 4,000 שְׁקָלִים לְחֹדֶשׁ.\"",
+      "plain": "ביום ראשון הוא ראה מודעה באינטרנט: \"דירת שני חדרים, קרובה לשוק, 4,000 שקלים לחודש.\"",
+      "en": "On Sunday he saw an ad online: \"Two-room apartment, close to the market, 4,000 shekels a month.\""
+    },
+    {
+      "voc": "תּוֹם הִתְקַשֵּׁר לְבַעֲלַת הַבַּיִת. \"שָׁלוֹם, אֲנִי מִתְקַשֵּׁר בְּקֶשֶׁר לַדִּירָה. אֶפְשָׁר לָבוֹא לִרְאוֹת אוֹתָהּ?\"",
+      "plain": "תום התקשר לבעלת הבית. \"שלום, אני מתקשר בקשר לדירה. אפשר לבוא לראות אותה?\"",
+      "en": "Tom called the landlady. \"Hello, I'm calling about the apartment. Can I come and see it?\""
+    },
+    {
+      "voc": "\"בֶּטַח,\" הִיא אָמְרָה. \"בּוֹא הַיּוֹם בְּשֵׁשׁ.\"",
+      "plain": "\"בטח,\" היא אמרה. \"בוא היום בשש.\"",
+      "en": "\"Sure,\" she said. \"Come today at six.\""
+    },
+    {
+      "voc": "הַדִּירָה הָיְתָה קְטַנָּה אֲבָל יָפָה. הָיוּ בָּהּ מִטְבָּח חָדָשׁ וּמִרְפֶּסֶת עִם שֶׁמֶשׁ.",
+      "plain": "הדירה הייתה קטנה אבל יפה. היו בה מטבח חדש ומרפסת עם שמש.",
+      "en": "The apartment was small but nice. It had a new kitchen and a sunny balcony."
+    },
+    {
+      "voc": "\"יֵשׁ מַזְגָן?\" שָׁאַל תּוֹם.",
+      "plain": "\"יש מזגן?\" שאל תום.",
+      "en": "\"Is there air conditioning?\" asked Tom."
+    },
+    {
+      "voc": "\"כֵּן, וְיֵשׁ גַּם מְכוֹנַת כְּבִיסָה.\"",
+      "plain": "\"כן, ויש גם מכונת כביסה.\"",
+      "en": "\"Yes, and there's a washing machine too.\""
+    },
+    {
+      "voc": "תּוֹם חָשַׁב רֶגַע. \"אֲנִי לוֹקֵחַ אוֹתָהּ,\" הוּא אָמַר.",
+      "plain": "תום חשב רגע. \"אני לוקח אותה,\" הוא אמר.",
+      "en": "Tom thought for a moment. \"I'll take it,\" he said."
+    },
+    {
+      "voc": "עַכְשָׁו תּוֹם גָּר לְיַד הַשּׁוּק. כָּל יוֹם שִׁשִּׁי הוּא קוֹנֶה שָׁם יְרָקוֹת, פֵּרוֹת וְחַלָּה.",
+      "plain": "עכשיו תום גר ליד השוק. כל יום שישי הוא קונה שם ירקות, פירות וחלה.",
+      "en": "Now Tom lives next to the market. Every Friday he buys vegetables, fruit and challah there."
+    }
+  ],
+  "vocab": [
+    {
+      "he": "עָבַר",
+      "tr": "avar",
+      "en": "moved (he)"
+    },
+    {
+      "he": "לִפְנֵי חֹדֶשׁ",
+      "tr": "lifney khodesh",
+      "en": "a month ago"
+    },
+    {
+      "he": "חִפֵּשׂ",
+      "tr": "khipes",
+      "en": "looked for (he)"
+    },
+    {
+      "he": "יְקָרָה",
+      "tr": "yekara",
+      "en": "expensive (f.)"
+    },
+    {
+      "he": "מוֹדָעָה",
+      "tr": "moda'a",
+      "en": "ad, notice"
+    },
+    {
+      "he": "שׁוּק",
+      "tr": "shuk",
+      "en": "open-air market"
+    },
+    {
+      "he": "הִתְקַשֵּׁר",
+      "tr": "hitkasher",
+      "en": "called, phoned (he)"
+    },
+    {
+      "he": "בַּעֲלַת הַבַּיִת",
+      "tr": "ba'alat ha-bayit",
+      "en": "landlady"
+    },
+    {
+      "he": "בֶּטַח",
+      "tr": "betakh",
+      "en": "sure, of course"
+    },
+    {
+      "he": "מִרְפֶּסֶת",
+      "tr": "mirpeset",
+      "en": "balcony"
+    },
+    {
+      "he": "מַזְגָן",
+      "tr": "mazgan",
+      "en": "air conditioner"
+    },
+    {
+      "he": "מְכוֹנַת כְּבִיסָה",
+      "tr": "mekhonat kvisa",
+      "en": "washing machine"
+    }
+  ],
+  "questions": [
+    {
+      "q": "מתי תום עבר לירושלים?",
+      "a": "לפני חודש."
+    },
+    {
+      "q": "איפה תום ראה את המודעה?",
+      "a": "באינטרנט."
+    },
+    {
+      "q": "מה היה בדירה?",
+      "a": "מטבח חדש, מרפסת, מזגן ומכונת כביסה."
+    },
+    {
+      "q": "מה תום קונה ביום שישי?",
+      "a": "ירקות, פירות וחלה."
+    }
+  ]
+}
