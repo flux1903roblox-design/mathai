@@ -1,8 +1,8 @@
 // Shared helpers for the end-to-end tests.
 import { expect } from '@playwright/test';
 import { toFrac } from '../src/content/util.js';
-import { API, CORS, TABLET } from './fakeServer.js';
 import { inContract } from './contract.js';
+import { API, CORS, TABLET } from './fakeServer.js';
 
 /** A fixed Thursday, so streaks, the week strip and daily quests are the same on every run. */
 export const NOW = new Date('2026-11-05T10:00:00');
@@ -167,9 +167,11 @@ export async function openAdults(page) {
 export async function open(page, route, state = null, seed = '424242', opts = {}) {
   const { local = {}, at = NOW } = opts instanceof Date || typeof opts === 'number' || typeof opts === 'string' ? { at: opts } : opts;
   await page.clock.setFixedTime(at);
-  // the seed is written from a file of the app's address that is not the app: against the real Worker (COUNCIL2-22) a
-  // running app answers the server at once and would write its own state over the seed before the reload
-  await page.goto(inContract() ? './theme-boot.js' : './');
+  // the seed is written from a file of the app's address that is not the app wherever a running app could write its own
+  // state over the seed before the reload: against the real Worker (COUNCIL2-22), which answers at once, and on a
+  // second open() in one test, whose app would start on the first one's state (a backup still on) and answer the fake.
+  // A first open() starts the app on an empty device, as before.
+  await page.goto(inContract() || page.url() !== 'about:blank' ? './theme-boot.js' : './');
   await page.evaluate(async ([s, sd, db, extra]) => {
     localStorage.clear();
     localStorage.setItem('madregot-debug', '1');
