@@ -772,13 +772,28 @@ function solveShown(tex, v) {
   }
 }
 const eqItem = (it) => { const r = solveShown(it.display, it.var || 'x'); return r.kind === 'one' ? numItem(it, r.x) : [`the equation has ${r.kind} solutions`]; };
-for (const f of ['eq1', 'eq2', 'eq2c', 'eq2f', 'eq3', 'eq4', 'eq4e', 'eq4f', 'eq7', 'eq7p', 'eq7x']) fam(f, eqItem);
+for (const f of ['eq1', 'eq2', 'eq2c', 'eq2f', 'eq3', 'eq4', 'eq4e', 'eq4f', 'eq7', 'eq7p', 'eq7x', 'eq2k', 'eq4t', 'eq7n', 'eq7s']) fam(f, eqItem);
 fam('eqs', (it) => { const r = solveShown(it.display, it.var || 'x'); const word = { all: 'כל מספר הוא פתרון', one: 'פתרון אחד', none: 'אין פתרון' }[r.kind]; return checkChoices(it, (c) => c.text === word); });
 fam('eq1m', (it) => { const g = givenVar(it.text); const r = solveLinear(it.display, '□', { [g.v]: g.val }); return r.kind === 'one' ? numItem(it, r.x) : [`□ has ${r.kind} values`]; });
 fam('eq1w', (it) => checkChoices(it, (c) => diffFn(it.display, 'x')(choiceVal(c)).isZero()));
 const balance = (it) => { const { lx, l1, rx, r1 } = it.manip.start; const x = q(r1 - l1, lx - rx); const pr = checkNum(it, x); if (!manipCorrect(it, manipSolution(it))) pr.push('object solution'); return [...pr, ...solutionReaches(it, x)]; };
 for (const f of ['eq1b', 'eq2b', 'eq3b']) fam(f, balance);
 fam('eq2s', (it) => { const [A, B, T] = numsOf(it.text); return numItem(it, T.sub(A).div(B)); });
+// a fraction f of the whole is c: the whole is c : f
+fam('eq2p', (it) => {
+  const ns = numsOf(it.text); const f = ns.find((n) => !n.isInt()); const c = ns.find((n) => n.isInt());
+  return ns.length === 2 && f && c ? numItem(it, c.div(f)) : [`not one fraction and one number: ${it.text}`];
+});
+// two fractions of the whole come to c, or c is what is left after them: the whole is c over their sum or over the rest;
+// every part is whole
+fam('eq7w', (it) => {
+  const ns = numsOf(it.text); if (ns.length !== 3) return [`not two fractions and a number: ${it.text}`];
+  const [f1, f2, c] = ns; const left = /נשאר/.test(it.text);
+  const x = left ? c.div(q(1).sub(f1).sub(f2)) : c.div(f1.add(f2));
+  const pr = numItem(it, x);
+  if (!f1.mul(x).isInt() || !f2.mul(x).isInt()) pr.push(`a part is not whole: ${f1.mul(x).num()}, ${f2.mul(x).num()}`);
+  return pr;
+});
 fam('eq5c', (it) => { const [S] = numsOf(it.text); const m = S.div(3); return numItem(it, /הקטן/.test(it.text) ? m.sub(1) : /האמצעי/.test(it.text) ? m : m.add(1)); });
 fam('eq5t', (it) => { const [d] = numsOf(it.text); return numItem(it, /הקטנה מבין/.test(it.text) ? q(90).sub(d).div(2) : q(90).add(d).div(2)); });
 fam('eq5w', (it) => { const [W, k] = numsOf(it.text); const light = W.div(k.add(1)); return numItem(it, /הקלה\?/.test(it.text) ? light : light.mul(k)); });

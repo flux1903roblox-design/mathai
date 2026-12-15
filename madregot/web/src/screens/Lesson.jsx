@@ -48,6 +48,7 @@ import { useTopics } from '@/learn/useStairContent.js';
 import { skillId, parseSkill, BRIDGE_SKILLS } from '@/learn/skills.ts';
 import { ProgressHeader, FeedbackBadge } from '@/components/lesson/LessonParts.jsx';
 import MissNote, { missNote } from '@/components/lesson/MissNote.jsx';
+import JokeSheet from '@/components/lesson/JokeSheet.jsx';
 // the motion preset `leave` as `exit`: this screen's own leave(to) goes somewhere else (the exit sheet)
 import { DUR, SPRING, enter, leave as exit, swap, entrance } from '@/lib/motion.js';
 import { HELP_IMAGE_MAX } from '@/lib/fitImage.js';
@@ -289,6 +290,10 @@ export default function Lesson() {
   const [chatOpen, setChatOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
+  // מדי's joke before practice (once a day, never in a check or an exam: JokeSheet.jsx). Its seconds are not practice:
+  // when it closes before anything was solved, the lesson's clock and its first exercise's start again.
+  const [jokeOpen, setJokeOpen] = useState(false);
+  const onJoke = (o) => { setJokeOpen(o); if (!o) setS((cur) => (cur && !cur.solved ? { ...cur, startedAt: Date.now(), itemStartedAt: Date.now() } : cur)); };
   const leaving = useRef(false);
   // While a lesson is under way (open, not finished), Back asks first, exactly like the close button.
   const underway = useRef(false);
@@ -570,7 +575,7 @@ export default function Lesson() {
 
   useEffect(() => {
     const onDoc = (e) => {
-      if (done || chatOpen || helpOpen || exitOpen || tutorOpen || remedy) return;
+      if (done || chatOpen || helpOpen || exitOpen || tutorOpen || remedy || jokeOpen) return;
       // A computer keyboard types into the answer even when the focus is elsewhere on the screen.
       const tag = document.activeElement?.tagName;
       // Enter goes on from the feedback, unless it is pressing another button there ("the next step", "how to solve")
@@ -897,6 +902,7 @@ export default function Lesson() {
       <Sheet open={!!remedy} onOpenChange={(o) => { if (!o) setRemedy(null); }} title="בואו נראה את זה אחרת" className="flow-sheet">
         {remedy && <RemedyFlow content={contentOf(skillId(item.topic || spec.topic, item.level))} misc={remedy} compact onDone={() => setRemedy(null)} doneLabel="חזרה לשיעור" />}
       </Sheet>
+      <JokeSheet kind={spec.kind} onOpenChange={onJoke} />
       <HelpSheet open={helpOpen} onOpenChange={setHelpOpen} payload={{ topic: item.topic, level: item.level, question: itemMath(item), answer: s.wrong.map((w) => answerText(item, w)).join(' ; ') }} getImage={() => (page.strokes.length ? nbRef.current?.toImage({ max: HELP_IMAGE_MAX }) || null : null)} hasPage={page.strokes.length > 0} />
     </div>
   );

@@ -368,24 +368,55 @@ describe('math checks', () => {
     for (let r = 0; r < RUNS; r++) { const s3 = makeItem('line', 3); const [A, B] = s3.fig.points; expect(Math.abs((B.y - A.y) / (B.x - A.x) - s3.answer)).toBeLessThan(1e-9); }
   });
   it('linear: slope between two points', () => {
-    for (let r = 0; r < RUNS; r++) { const s4 = makeItem('line', 4); const [[x1, y1], [x2, y2]] = pointsIn(s4.text); expect(Math.abs((y2 - y1) / (x2 - x1) - s4.answer)).toBeLessThan(1e-9); }
+    // (the word problem, lf4s, is read below with the other stories)
+    for (let r = 0; r < RUNS; r++) { const s4 = makeItem('line', 4); if (s4.key.startsWith('lf4s:')) continue; const [[x1, y1], [x2, y2]] = pointsIn(s4.text); expect(Math.abs((y2 - y1) / (x2 - x1) - s4.answer)).toBeLessThan(1e-9); }
   });
   it('linear: the line passes through the given points', () => {
     for (let r = 0; r < RUNS; r++) { const it2 = makeItem('line', 5); for (const [x, y] of pointsIn(it2.text)) expect(it2.answer.m * x + it2.answer.b).toBe(y); }
   });
   it('linear: axis points lie on the line and on an axis', () => {
     for (let r = 0; r < RUNS; r++) {
-      const a = makeItem('line', 6); const L = lineIn(a.text); const [x, y] = a.answer;
+      const a = makeItem('line', 6); if (a.key.startsWith('lf6s:')) continue; const L = lineIn(a.text); const [x, y] = a.answer;
       expect(Math.abs(L.m * x + L.b - y)).toBeLessThan(1e-9); expect(x === 0 || y === 0).toBe(true);
     }
   });
   it('linear: triangle area with the axes', () => {
-    for (let r = 0; r < RUNS; r++) { const t = makeItem('line', 7); const [, [x0], [, b]] = t.fig.polygon; expect(t.answer).toBe(Math.abs(x0 * b) / 2); }
+    for (let r = 0; r < RUNS; r++) {
+      const t = makeItem('line', 7);
+      // the triangle AMD two lines make with the y-axis: base AD on the axis, height the distance of M from it
+      if (t.key.startsWith('lf7y:')) { const [[xA, yA], [xM, yM], [xD, yD]] = t.fig.polygon; const eqs = t.fig.lines; expect([xA, xD]).toEqual([0, 0]); expect(eqs.map((L) => L.m * xM + L.b)).toEqual([yM, yM]); expect([yA, yD]).toEqual(eqs.map((L) => L.b)); expect(t.answer).toBe((Math.abs(yA - yD) * Math.abs(xM)) / 2); continue; }
+      const [, [x0], [, b]] = t.fig.polygon; expect(t.answer).toBe(Math.abs(x0 * b) / 2);
+    }
   });
   it('linear: the meeting point is on both lines', () => {
     for (let r = 0; r < RUNS; r++) {
       const e = makeItem('line', 8); if (!e.key.startsWith('lf8:')) continue; const eqs = [...e.text.matchAll(/y = (-?\d*)x(?: ([+-]) (\d+))?/g)].map((m) => ({ m: m[1] === '' ? 1 : m[1] === '-' ? -1 : Number(m[1]), b: m[2] ? (m[2] === '-' ? -1 : 1) * Number(m[3]) : 0 }));
       expect(eqs.length).toBe(2); for (const L of eqs) expect(L.m * e.answer[0] + L.b).toBe(e.answer[1]);
+    }
+  });
+  // the class's word problems, a quarter of line:4, 5, 6 and 8 each: every answer from the story's own numbers (the
+  // numbers alone in $…$, "אחרי שעה" and "אחרי שבוע" read as 1), never a number the question prints, and with its unit
+  it('linear: the word problems of the slope, the rule, the axes and the meeting point', () => {
+    const shown = (it) => [...it.text.replace(/אחרי (?:שעה|שבוע) /g, () => 'אחרי $1$ ').matchAll(/\$(-?\d+)(?:\\%)?\$/g)].map((m) => Number(m[1]));
+    for (const [level, kind] of [[4, 'lf4s'], [5, 'lf5s'], [6, 'lf6s'], [8, 'lf8s']]) {
+      const by = kindsOf(level, 2000); const stories = by[kind] || [];
+      expect(stories.length / 2000, `line:${level} ${kind}`).toBeGreaterThan(0.2);
+      expect(stories.length / 2000, `line:${level} ${kind}`).toBeLessThan(0.3);
+      for (const it of stories) {
+        const v = shown(it);
+        if (kind === 'lf4s') { const [t1, v1, t2, v2] = v; expect(it.answer, it.key).toBe((v2 - v1) / (t2 - t1)); }
+        if (kind === 'lf5s') { const [x1, y1, x2, y2] = v; const m = (y2 - y1) / (x2 - x1); expect(it.answer, it.key).toEqual({ m, b: y1 - m * x1 }); }
+        if (kind === 'lf6s') {
+          // the start, from the rate and the moment nothing is left; or when nothing is left, from the rule
+          if (/\+ b\$/.test(it.text)) { const [r, x0] = v; expect(it.answer, it.key).toBe(r * x0); } else { const L = lineIn(it.text); expect(it.answer, it.key).toBe(-L.b / L.m); }
+        }
+        if (kind === 'lf8s') {
+          const [x, y] = /מיכל/.test(it.text) ? ((a1, r1, a2, r2) => { const t = (a1 - a2) / (r1 + r2); return [t, a2 + r2 * t]; })(...v) : ((v1, d, v2) => [d / (v2 - v1), (v2 * d) / (v2 - v1)])(...v);
+          expect(it.answer, it.key).toBe(/אחרי כמה דקות|כמה דקות אחרי/.test(it.text) ? x : y);
+        }
+        for (const a of it.form === 'line' ? [it.answer.m, it.answer.b] : [it.answer]) expect(v, it.key).not.toContain(a);
+        expect(it.form === 'line' || !!it.unit, `${it.key}: a unit`).toBe(true);
+      }
     }
   });
   it('triangle angles sum to 180', () => {
@@ -1113,20 +1144,27 @@ describe('motion problems (eq:6): every answer from the text\'s own numbers', ()
 // displayed (learn/expr.ts holds), and no other number near it solves it; the mistakes' numbers do not; x in a
 // denominator is whole and never a number of the equation; the smallest common denominator is the right choice.
 describe('equations with denominators (eq:7): every answer solves the equation displayed', () => {
-  it('two fractions, x and a fraction of it, two numerators with a minus, a proportion, x in a denominator, the LCD', () => {
+  it('two fractions, x and a fraction of it, two numerators with a minus, coefficients in the numerators, a story with them, fractions on both sides, a proportion, x in a denominator, the LCD', () => {
     const kinds = {};
+    // the story with coefficients in the numerators (eq7w:q:s:n1:d1:n2:d2:c) has no display: its equation from its key,
+    // two parts of the whole come to c (q 0) or leave c (q 1)
+    const storyEq = (key) => {
+      const [q, , n1, d1, n2, d2, c] = key.split(':').slice(1).map(Number); const t = (n, d) => `\\frac{${n === 1 ? '' : n}x}{${d}}`; const t1 = t(n1, d1); const t2 = t(n2, d2);
+      return q ? `x - ${t1} - ${t2} = ${c}` : `${t1} + ${t2} = ${c}`;
+    };
     for (let i = 0; i < 1500; i += 1) {
       const it = makeItem('eq', 7);
       const k = it.key.startsWith('eq7:') ? it.key.split(':').slice(0, 2).join(':') : it.key.split(':')[0]; kinds[k] = (kinds[k] || 0) + 1;
       if (it.form === 'num') {
-        expect(holds(it.display, { x: it.answer }), `${it.key}: x = ${it.answer} in ${it.display}`).toBe(true);
-        for (const d of [-1, 1, 0.5]) expect(holds(it.display, { x: it.answer + d }), `${it.key}: x = ${it.answer + d} also solves ${it.display}`).toBe(false);
+        const eqn = k === 'eq7w' ? storyEq(it.key) : it.display;
+        expect(holds(eqn, { x: it.answer }), `${it.key}: x = ${it.answer} in ${eqn}`).toBe(true);
+        for (const d of [-1, 1, 0.5]) expect(holds(eqn, { x: it.answer + d }), `${it.key}: x = ${it.answer + d} also solves ${eqn}`).toBe(false);
         expect(Number.isInteger(it.answer), it.key).toBe(true);
-        // the displayed equation's own numbers are never the answer
-        const shown = (it.display.match(/\d+/g) || []).map(Number);
+        // the displayed equation's own numbers (a story's, its text's) are never the answer
+        const shown = ((k === 'eq7w' ? it.text : it.display).match(/\d+/g) || []).map(Number);
         expect(shown, `${it.key}: the answer is a number of the equation`).not.toContain(it.answer);
         // a mistake's number does not solve the equation (it is a different number)
-        for (let u = it.answer - 60; u <= it.answer + 300; u += 1) if (u !== it.answer && it.diag(u)) expect(holds(it.display, { x: u }), `${it.key}: ${u}`).toBe(false);
+        for (let u = it.answer - 60; u <= it.answer + 300; u += 1) if (u !== it.answer && it.diag(u)) expect(holds(eqn, { x: u }), `${it.key}: ${u}`).toBe(false);
         expect(fairForCheck(it), it.key).toBe(true);
       }
       if (k === 'eq7:0') expect(it.display, it.key).toMatch(/^\\frac\{x\}\{\d\} \+ \\frac\{x\}\{\d\} = \d+$/);
@@ -1143,6 +1181,30 @@ describe('equations with denominators (eq:7): every answer solves the equation d
         expect(it.answer, it.key).toBe((a * c) / b);
         expect([a, b, c], it.key).not.toContain(it.answer);
       }
+      if (k === 'eq7n') {
+        // the larger denominator is the common one; the number not multiplied by it is lcd-partial
+        const [n1, d1, n2, d2, c] = it.key.split(':').slice(1).map(Number); const L = Math.max(d1, d2);
+        expect(L % Math.min(d1, d2), it.key).toBe(0);
+        expect(it.diag(c / ((n1 * L) / d1 + (n2 * L) / d2)), `${it.key}: the number not multiplied`).toBe('lcd-partial');
+      }
+      if (k === 'eq7s') {
+        // fractions on both sides and a fraction for the number: the number not multiplied is lcd-partial
+        const [a1, d1, a2, d2, a3, d3, sp, q] = it.key.split(':').slice(1).map(Number);
+        const L = [d1, d2, d3, q].reduce((u, v) => (u * v) / gcd(u, v));
+        expect(it.diag(sp / q / ((a1 * L) / d1 + (a2 * L) / d2 - (a3 * L) / d3)), `${it.key}: the number not multiplied`).toBe('lcd-partial');
+      }
+      if (k === 'eq7w') {
+        // a story: the whole from its own numbers, both parts whole, a numerator of 2 or more, and the number not
+        // multiplied by the common denominator is lcd-partial
+        const [q, , n1, d1, n2, d2, c] = it.key.split(':').slice(1).map(Number); const L = (d1 * d2) / gcd(d1, d2);
+        const K = q ? L - (n1 * L) / d1 - (n2 * L) / d2 : (n1 * L) / d1 + (n2 * L) / d2;
+        expect(it.answer, it.key).toBe((c * L) / K);
+        expect(Number.isInteger((n1 * it.answer) / d1) && Number.isInteger((n2 * it.answer) / d2), it.key).toBe(true);
+        expect(Math.max(n1, n2), it.key).toBeGreaterThan(1);
+        expect(it.text, it.key).toContain(`\\frac{${n1}}{${d1}}`);
+        expect(it.diag(c / K), `${it.key}: the number not multiplied`).toBe('lcd-partial');
+        expect(it.unit, it.key).toBeTruthy();
+      }
       if (k === 'eq7l') {
         // four different numbers: the lcm (right), the product, the sum and the larger denominator
         const [a, b] = it.key.split(':').slice(1).map(Number); const L = (a * b) / gcd(a, b);
@@ -1153,11 +1215,15 @@ describe('equations with denominators (eq:7): every answer solves the equation d
         expect(it.practiceOnly, it.key).toBe(true);
       }
     }
-    // every kind was drawn, in about the spec's mix (55%, 20%, 15%, 10%)
-    expect(Object.keys(kinds).sort()).toEqual(['eq7:0', 'eq7:1', 'eq7:2', 'eq7l', 'eq7p', 'eq7x']);
+    // every kind was drawn, in about the mix (31%, the story 10%, the class's two kinds 25%, 15%, 11%, 8%)
+    expect(Object.keys(kinds).sort()).toEqual(['eq7:0', 'eq7:1', 'eq7:2', 'eq7l', 'eq7n', 'eq7p', 'eq7s', 'eq7w', 'eq7x']);
     const e7 = (kinds['eq7:0'] + kinds['eq7:1'] + kinds['eq7:2']) / 1500;
-    expect(e7 > 0.48 && e7 < 0.62, `e7 ${e7}`).toBe(true);
-    expect(kinds.eq7p / 1500).toBeGreaterThan(0.15);
+    expect(e7 > 0.25 && e7 < 0.37, `e7 ${e7}`).toBe(true);
+    const story = kinds.eq7w / 1500;
+    expect(story > 0.06 && story < 0.14, `the story ${story}`).toBe(true);
+    const cls = (kinds.eq7n + kinds.eq7s) / 1500;
+    expect(cls > 0.19 && cls < 0.31, `the class's kinds ${cls}`).toBe(true);
+    expect(kinds.eq7p / 1500).toBeGreaterThan(0.1);
   }, 60_000);
 });
 

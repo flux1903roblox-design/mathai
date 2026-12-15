@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import Learn from './Learn.jsx';
 import { useApp } from '@/lib/store.js';
-import { topicsFor } from '@/content/index.js';
+import { topicsFor, pathTopicsFor } from '@/content/index.js';
 import { homeCard, HOME_CARDS } from '@/lib/homeCards.js';
 
 // the screen's small stores (the class goal) read the device's state with no server snapshot: on the server they read it
@@ -34,7 +34,8 @@ const unitHeadings = (html) => [...html.matchAll(/<h2\b([^>]*class="unit-(?:titl
 });
 
 describe('the home path: one unit open, the next previewed, the others folded', () => {
-  const grade7 = topicsFor('7');
+  // the path of this school month: from December ז׳'s path also has Pythagoras (topics.js pathTopicsFor)
+  const grade7 = pathTopicsFor('7');
   beforeEach(() => {
     useApp.getState().resetProgress();
     useApp.setState({ profile: { role: 'student', name: 'נועה', grade: '7', know: 1 } });

@@ -6,7 +6,7 @@
 // that a drawing agrees with its numbers (a drawn line through its points, a right triangle's sides, an angle's size),
 // and the edge cases of each stair (zero slopes, no solution and infinitely many, negative coordinates).
 import { describe, it, expect, beforeAll } from 'vitest';
-import { TOPIC, loadAllGens, makeItem, isCorrect, readAnswer, answerInput } from './index.js';
+import { TOPIC, loadAllGens, makeItem, isCorrect, readAnswer, answerInput, answerText } from './index.js';
 import { manipCorrect } from './manip.js';
 import { seeded } from '@/learn/expr.ts';
 
@@ -456,11 +456,35 @@ O.lf4 = (it) => {
   if (x1.eq(x2)) throw new Error('a vertical line has no slope');
   return want(y2.sub(y1).div(x2.sub(x1)));
 };
+/**
+ * The second route a line's solution ends with, y − y₁ = m(x − x₁) with the point's numbers put in: its left side is 0 at
+ * the point's y and its right side at the point's x, both sides agree at two points of the line, and it ends on the line.
+ */
+function pointSlopeRoute(it, m, b, [x1, y1]) {
+  const line = it.solution.find((l) => /^דרך נוספת/.test(strip(l)));
+  if (!line) throw new Error('no second route y - y_1 = m(x - x_1) in the solution');
+  const [form, eq, result] = maths(line);
+  if (form.replace(/\s+/g, '') !== 'y-y_1=m(x-x_1)') throw new Error(`the second route is written ${form}`);
+  const [lhs, rhs, more] = eq.split('=');
+  if (more !== undefined || /x/.test(lhs) || /y/.test(rhs)) throw new Error(`${eq} is not y - y_1 = m(x - x_1)`);
+  const at = (side, x, y) => {
+    const v = texValue(side.replace(/x/g, `(${x})`).replace(/y/g, `(${y})`));
+    if (v == null || !Number.isFinite(v)) throw new Error(`${side} is not arithmetic once x and y are put in`);
+    return v;
+  };
+  if (Math.abs(at(lhs, 0, y1.v)) > 1e-9 || Math.abs(at(rhs, x1.v, 0)) > 1e-9) throw new Error(`${eq} does not put in the point (${x1}, ${y1})`);
+  for (const xv of [x1, x1.add(1)]) {
+    const yv = m.mul(xv).add(b);
+    if (Math.abs(at(lhs, xv.v, yv.v) - at(rhs, xv.v, yv.v)) > 1e-9) throw new Error(`${eq} is not the line y = ${m}x + ${b}`);
+  }
+  const R = lineOf(result); if (!R.m.eq(m) || !R.b.eq(b)) throw new Error(`the second route ends on ${result}`);
+}
 O.lf5 = (it) => {
   const P = pointsIn(it.text);
   let m;
   if (P.length === 2) { if (P[0][0].eq(P[1][0])) throw new Error('vertical'); m = P[1][1].sub(P[0][1]).div(P[1][0].sub(P[0][0])); } else m = nums(it.text)[0];
   const b = P[0][1].sub(m.mul(P[0][0]));
+  pointSlopeRoute(it, m, b, P[0]);
   return want({ m, b });
 };
 // parallel to a given line through a point: the given line's slope, b from the point; a drawing has that line and point
@@ -471,7 +495,8 @@ O.lf5p = (it) => {
     if (!q(it.fig.line.m).eq(G.m) || !q(it.fig.line.b).eq(G.b)) throw new Error('the drawn line is not the given one');
     const [p] = it.fig.points; if (!q(p.x).eq(x1) || !q(p.y).eq(y1)) throw new Error('the drawn point is not the text\'s');
   }
-  return want({ m: G.m, b: y1.sub(G.m.mul(x1)) });
+  const b = y1.sub(G.m.mul(x1)); pointSlopeRoute(it, G.m, b, [x1, y1]);
+  return want({ m: G.m, b });
 };
 O.lf6 = (it) => {
   const L = lineOf(maths(it.text)[0]); const onX = /ציר \$x\$/.test(it.text);
@@ -486,6 +511,34 @@ O.lf7 = (it) => {
   if (!shouldBe.every(([x, y]) => poly.some(([px, py]) => px.eq(x) && py.eq(y)))) throw new Error(`the shaded triangle ${JSON.stringify(it.fig.polygon)} is not the one the line makes`);
   return want(A);
 };
+// the triangle two lines make with the y-axis: A and D where f and g cut it (x = 0), M where they meet (f(x) = g(x));
+// the base AD on the y-axis, the height the distance of M from it. M is whole and off the axis, the area is no number
+// the question prints, and the drawing has the two lines, that triangle and A, M, D where they are, all on the plane
+O.lf7y = (it) => {
+  const t = strip(it.text);
+  const F = lineOf(maths(t).find((m) => /^f\(x\) =/.test(m))); const G = lineOf(maths(t).find((m) => /^g\(x\) =/.test(m)));
+  if (F.m.eq(G.m)) throw new Error('parallel lines meet nowhere: no triangle');
+  if (F.b.eq(G.b)) throw new Error('both lines cut the y-axis at one point: no triangle');
+  const A = [Z(0), F.b]; const D = [Z(0), G.b];
+  const xM = G.b.sub(F.b).div(F.m.sub(G.m)); const M = [xM, F.m.mul(xM).add(F.b)];
+  if (xM.eq(0)) throw new Error('M is on the y-axis: no triangle');
+  if (!xM.isInt() || !M[1].isInt()) throw new Error(`M(${xM}, ${M[1]}) is not whole`);
+  const abs = (v) => (v.cmp(0) < 0 ? v.neg() : v);
+  const area = abs(A[1].sub(D[1])).mul(abs(xM)).div(2);
+  if (!area.mul(2).isInt()) throw new Error(`the area ${area} is neither whole nor a half`);
+  if (nums(t).some((v) => abs(v).eq(area))) throw new Error(`the area ${area} is printed in the question`);
+  const f = it.fig; const r = q(f.range);
+  const drawn = (f.lines || []).map((l) => [q(l.m), q(l.b)]);
+  if (drawn.length !== 2 || !drawn[0][0].eq(F.m) || !drawn[0][1].eq(F.b) || !drawn[1][0].eq(G.m) || !drawn[1][1].eq(G.b)) throw new Error(`the drawn lines ${JSON.stringify(f.lines)} are not f and g`);
+  const poly = f.polygon.map(([x, y]) => [q(x), q(y)]);
+  if (poly.length !== 3 || ![A, M, D].every(([x, y]) => poly.some(([px, py]) => px.eq(x) && py.eq(y)))) throw new Error(`the shaded triangle ${JSON.stringify(f.polygon)} is not AMD`);
+  for (const [name, [x, y]] of [['A', A], ['M', M], ['D', D]]) {
+    const p = f.points.find((pt) => pt.label === name);
+    if (!p || !q(p.x).eq(x) || !q(p.y).eq(y)) throw new Error(`the drawn ${name} is not (${x}, ${y})`);
+    if (abs(x).cmp(r) > 0 || abs(y).cmp(r) > 0) throw new Error(`${name}(${x}, ${y}) is off the plane of ${r}`);
+  }
+  return want(area);
+};
 // a line and y = k or x = k
 O.lf8a = (it) => {
   const [L] = linesIn(it.text);
@@ -499,6 +552,76 @@ O.lf8 = (it) => {
   const [L1, L2] = linesIn(it.text);
   if (L1.m.eq(L2.m)) throw new Error('parallel lines do not meet');
   const x = L2.b.sub(L1.b).div(L1.m.sub(L2.m)); return want([x, L1.m.mul(x).add(L1.b)]);
+};
+// ----- the word problems of line:4, 5, 6 and 8, read from the story's own numbers
+const printedIn = (t, v) => nums(t).some((n) => n.eq(v));
+const absQ = (v) => (v.cmp(0) < 0 ? v.neg() : v);
+// the slope as a rate from two moments (time, amount): "after a week" is the moment 1. Water running out and a battery
+// running down go down, so their slope is negative; a savings box and a plant go up. The rate is whole, never ±1, and
+// no number the question prints
+O.lf4s = (it) => {
+  const t = strip(it.text).replace(/אחרי (שעה|שבוע)(?= )/g, (_, w) => `אחרי $1$ ${w}`);
+  const [t1, v1, t2, v2, more] = nums(t);
+  if (more !== undefined || t2.cmp(t1) <= 0) throw new Error(`not two moments in time order: ${nums(t).join(', ')}`);
+  const m = v2.sub(v1).div(t2.sub(t1));
+  const down = /יוצאים|מתרוקנת/.test(t);
+  if (m.cmp(0) !== (down ? -1 : 1)) throw new Error(`the slope ${m} goes the wrong way for the story`);
+  if (!m.isInt() || absQ(m).cmp(2) < 0) throw new Error(`the rate ${m} is not whole or is ±1`);
+  if (printedIn(t, m)) throw new Error(`the slope ${m} is printed in the question`);
+  if (!/מה השיפוע/.test(t) || !it.unit) throw new Error('the slope is not asked with its unit');
+  return want(m);
+};
+// the price rule from two prices: each price a point (x, y), m the price per unit and b the price paid once; both
+// positive and whole, no number the question prints, and the solution ends saying what m and b are in the story
+O.lf5s = (it) => {
+  const t = strip(it.text); const [x1, y1, x2, y2, more] = nums(t);
+  if (more !== undefined || x1.eq(x2)) throw new Error(`not two prices: ${nums(t).join(', ')}`);
+  const m = y2.sub(y1).div(x2.sub(x1)); const b = y1.sub(m.mul(x1));
+  if (!m.isInt() || !b.isInt() || m.cmp(0) <= 0 || b.cmp(0) <= 0) throw new Error(`the rule y = ${m}x + ${b} is not a price rule`);
+  if (printedIn(t, m) || printedIn(t, b)) throw new Error(`m = ${m} or b = ${b} is printed in the question`);
+  if (!/\$y = mx \+ b\$/.test(t)) throw new Error('the rule is not asked as y = mx + b');
+  const last = strip(it.solution.at(-1));
+  if (!last.includes(`$m = ${m}$`) || !last.includes(`$b = ${b}$`)) throw new Error(`the solution does not end on what m and b mean: ${last}`);
+  return want({ m, b });
+};
+// what the axes' points mean: when nothing is left (y = 0, the x-axis) from the rule, or the start (x = 0, the y-axis)
+// from the rate and the moment nothing is left, the point (x0, 0) on y = -rx + b
+O.lf6s = (it) => {
+  const t = strip(it.text); const rule = maths(t).find((m) => /^y = /.test(m));
+  if (!rule) throw new Error('no rule y = ...');
+  if (!it.unit) throw new Error('no unit');
+  if (/\+ b$/.test(rule)) {
+    const [r, x0] = nums(t); const k = linear(rule.split('=')[1]).co.x;
+    if (!k || !k.eq(r.neg())) throw new Error(`the rule ${rule} does not go down by the given ${r}`);
+    if (!/בהתחלה\?$/.test(t)) throw new Error('the start is not asked');
+    const b = r.mul(x0); if (printedIn(t, b)) throw new Error(`the start ${b} is printed in the question`);
+    return want(b);
+  }
+  const L = lineOf(rule);
+  if (L.m.cmp(0) >= 0 || L.b.cmp(0) <= 0) throw new Error(`the rule ${rule} does not go down from a start`);
+  const x0 = L.b.neg().div(L.m);
+  if (!x0.isInt()) throw new Error(`nothing is left at x = ${x0}, not whole`);
+  if (printedIn(t, x0)) throw new Error(`the time ${x0} is printed in the question`);
+  return want(x0);
+};
+// where two stories meet: two tanks (A loses r1 a minute from a1, B gains r2 from a2) or a walker d metres ahead at v1
+// and a cyclist at v2 from school. They meet where y = y: the minutes x, or the amount y there, as the question asks
+O.lf8s = (it) => {
+  const t = strip(it.text); const n = nums(t);
+  let x; let y;
+  if (/מיכל/.test(t)) {
+    const [a1, r1, a2, r2] = n; if (n.length !== 4) throw new Error(`not two tanks: ${n.join(', ')}`);
+    x = a1.sub(a2).div(r1.add(r2)); y = a1.sub(r1.mul(x));
+    if (!y.eq(a2.add(r2.mul(x)))) throw new Error('the two tanks do not meet');
+  } else {
+    const [v1, d, v2] = n; if (n.length !== 3 || v2.cmp(v1) <= 0) throw new Error(`the cyclist does not catch up: ${n.join(', ')}`);
+    x = d.div(v2.sub(v1)); y = v2.mul(x);
+  }
+  if (!x.isInt() || !y.isInt() || x.cmp(0) <= 0 || y.cmp(0) <= 0) throw new Error(`they meet at (${x}, ${y}), not whole and after the start`);
+  const asksX = /אחרי כמה דקות|כמה דקות אחרי/.test(t); const ans = asksX ? x : y;
+  if (printedIn(t, ans)) throw new Error(`the answer ${ans} is printed in the question`);
+  if (it.unit !== (asksX ? 'דקות' : /מיכל/.test(t) ? 'ליטר' : 'מטר')) throw new Error(`the unit ${it.unit} is not the one asked`);
+  return want(ans);
 };
 
 // ===== pyth
@@ -1461,6 +1584,17 @@ O.eq6t = (it) => {
 };
 O.eq7 = (it) => want(linearRoot(it.display));
 O.eq7p = O.eq7;
+// coefficients in the numerators, and fractions on both sides with a constant fraction: the same exact root
+O.eq7n = O.eq7;
+O.eq7s = O.eq7;
+// a story with coefficients in the numerators: two fractions of the whole come to c (x = c / (f1 + f2)), or c is what is
+// left after them (x = c / (1 − f1 − f2)); both parts of the whole are whole numbers
+O.eq7w = (it) => {
+  const t = strip(it.text); const n = nums(t); if (n.length !== 3) throw new Error('not two fractions and a number');
+  const [f1, f2, c] = n; const x = /נשאר/.test(t) ? c.div(Z(1).sub(f1).sub(f2)) : c.div(f1.add(f2));
+  if (!f1.mul(x).isInt() || !f2.mul(x).isInt()) throw new Error(`a part of ${x} is not whole`);
+  return want(x);
+};
 O.eq7x = (it) => {
   const m = String(it.display).match(/\\frac\{(\d+)\}\{x\} = \\frac\{(\d+)\}\{(\d+)\}/); if (!m) throw new Error('an unknown form');
   const [a, b, c] = m.slice(1).map((v) => q(v)); return want(a.mul(c).div(b)); // a/x = b/c: x = a·c/b
@@ -1688,6 +1822,33 @@ describe('grade 8: defects the oracles found', () => {
       }
     } finally { Math.random = real; }
     expect(seen).toBeGreaterThan(20);
+  });
+});
+
+// ---------------------------------------------------------------- the class's own examples, as the generators draw them
+describe('grade 8: the class\'s worked examples', () => {
+  it('line:7: f(x) = -x + 10 and g(x) = 2x - 5 make with the y-axis the triangle AMD, base 15, height 5, area 37.5', () => {
+    const real = Math.random; let item = null;
+    try {
+      for (let seed = 1; seed < 200000 && !item; seed += 1) {
+        Math.random = seeded(seed);
+        const it = makeItem('line', 7);
+        if (it.key === 'lf7y:-1:10:2:-5') item = it;
+      }
+    } finally { Math.random = real; }
+    expect(item, 'the class\'s two lines are drawn').toBeTruthy();
+    expect(strip(item.text)).toMatch(/\$f\(x\) = -x \+ 10\$ ו־\$g\(x\) = 2x - 5\$/);
+    expect(O.lf7y(item).answer.eq(q('37.5'))).toBe(true);
+    expect(item.answer).toBe(37.5);
+    expect(answerText(item)).toBe('37.5');
+    for (const v of ['37.5', '75/2']) expect(isCorrect(item, readAnswer(item, { v })), v).toBe(true);
+    const sol = item.solution.join(' ');
+    for (const s of ['A(0, 10)', 'D(0, -5)', 'M(5, 5)', 'AD = 10 - (-5) = 15', '|x_M| = 5', '\\frac{15 \\cdot 5}{2} = 37.5']) expect(sol).toContain(s);
+    // the half left out, and the base taken as 10 + (-5); the height as y_M is 5 here too, the same as x_M: not named
+    expect(item.diagnosis(75)?.candidates.map((c) => c.id)).toEqual(['no-half']);
+    expect(item.diagnosis(12.5)?.candidates.map((c) => c.id)).toEqual(['b-sign']);
+    expect(item.diag(37.5)).toBe(null);
+    expect(item.fig.range).toBe(10);
   });
 });
 

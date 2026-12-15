@@ -50,6 +50,17 @@ const sortN = (a) => [...a].sort((x, y) => x - y);
 const median = (a) => { const s = sortN(a); const n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 const quadIndex = (x, y) => (x > 0 ? (y > 0 ? 0 : 3) : y > 0 ? 1 : 2);
 const ptEq = (u, p) => Array.isArray(u) && near(u[0], p[0]) && near(u[1], p[1]);
+/** The triangle two lines make with the y-axis, from its key lf7y:m1:b1:m2:b2: the two b's and the meeting point M. */
+const triY = (key) => { const [m1, b1, m2, b2] = nums(key); const x = (b2 - b1) / (m1 - m2); return { b1, b2, x, y: m1 * x + b1 }; };
+/** line:5's price story, lf5s:story:x1:y1:x2:y2: the rule through its two prices. */
+const rule5 = (key) => { const [, x1, y1, x2, y2] = nums(key); const m = (y2 - y1) / (x2 - x1); return { m, b: y1 - m * x1 }; };
+/** line:6's story, lf6s:story:ask:r:x0 (y = -rx + b, nothing left at x0): what is asked, when it is empty, the start. */
+const empty6 = (key) => { const [, ask, r, x0] = nums(key); return { ask, x0, b: r * x0 }; };
+/**
+ * line:8's story, two tanks lf8s:0:ask:a1:r1:a2:r2 (y = -r1x + a1 and y = r2x + a2) or a head start lf8s:1:ask:v1:d:v2:g
+ * (y = v1x + d and y = v2x): what is asked, and the x where the two meet.
+ */
+const meet8 = (key) => { const [s, ask, p, q, r, t] = nums(key); return { ask, x: s === 0 ? (p - r) / (q + t) : q / (r - p) }; };
 
 /**
  * The numbers of a signed-number exercise, read from what is on screen: whole numbers, decimals (-2.5) and fractions,
@@ -218,6 +229,13 @@ function xSide(display) {
  */
 function lastLine(it) {
   if (it.key.startsWith('eq7x:')) { const [a, b, c] = nums(it.key); return { k: b, m: a * c }; }
+  // a fraction a/b of the whole is c (eq2p:s:a:b:c), times b: ax = bc
+  if (it.key.startsWith('eq2p:')) { const [, a, b, c] = nums(it.key); return { k: a, m: b * c }; }
+  // two parts of the whole in a story (eq7w), times their common denominator L: Kx = Lc
+  if (it.key.startsWith('eq7w:')) { const w = partsOf(it.key); return { k: w.K, m: w.L * w.c }; }
+  // eq:4's two brackets, (q1 + p1x)·m1 + (p2x + q2)(m2) = m3(p3x + q3) + e from its key: the x-terms to the left with
+  // their sign, (Lk − Rk)x = Rc − Lc
+  if (it.key.startsWith('eq4t:')) { const t = twoBrackets(it.key); return { k: t.D, m: t.Rc - t.Lc }; }
   if (!it.display || !it.display.includes('=')) return null;
   const [L, R] = sidesOf(it.display);
   const x = solveLin(L, R);
@@ -226,6 +244,20 @@ function lastLine(it) {
   const s = prop ? dens[0] * dens[1] : dens.reduce((a, b) => (a * b) / gcdOf(a, b), 1);
   const k = Math.round(s * (near(R.k, 0) ? L.k : near(L.k, 0) ? R.k : prop ? L.k - R.k : Math.abs(L.k - R.k)));
   return Number.isFinite(x) && k ? { k, m: k * x } : null;
+}
+/**
+ * eq:7's story eq7w:q:s:n1:d1:n2:d2:c: two parts n1/d1 and n2/d2 of the whole come to c (q 0) or leave c (q 1); L their
+ * common denominator, K the coefficient once the denominators are gone (n1L/d1 + n2L/d2, or L less them).
+ */
+function partsOf(key) {
+  const [q, , n1, d1, n2, d2, c] = nums(key); const L = (d1 * d2) / gcdOf(d1, d2); const AB = (n1 * L) / d1 + (n2 * L) / d2;
+  return { q, n1, d1, n2, d2, c, L, K: q ? L - AB : AB };
+}
+/** eq:4's eq4t:o:q1:p1:m1:p2:q2:m2:m3:p3:q3:e, its two sides collected: Lk x + Lc = Rk x + Rc, D = Lk − Rk. */
+function twoBrackets(key) {
+  const [, q1, p1, m1, p2, q2, m2, m3, p3, q3, e] = nums(key);
+  const Lk = m1 * p1 + m2 * p2; const Lc = m1 * q1 + m2 * q2; const Rk = m3 * p3; const Rc = m3 * q3 + e;
+  return { m3, q3, Lk, Lc, Rk, Rc, D: Lk - Rk };
 }
 /** The choice a student picked, as maths. */
 const chosen = (it, u) => it.choices[u]?.tex || '';
@@ -1047,6 +1079,8 @@ const PROPS = {
     // multiplies where it should divide (x : 4 = 3 → 3/4); \frac{x + b}{a} = c: the division moved over as a division
     'move-no-flip': (it, u) => {
       if (it.key.startsWith('eq2s:')) { const [, f, r, P] = nums(it.key); return fits(u, (P + f) / r); }
+      // a fraction a/b of the whole is c: c multiplied by a/b where it divides
+      if (it.key.startsWith('eq2p:')) { const [, a, b, c] = nums(it.key); return fits(u, (c * a) / b); }
       const fs = fracSum(it.display);
       if (fs) return fits(u, fs.c / fs.a - fs.b);
       const [L, R] = sidesOf(it.display);
@@ -1115,6 +1149,8 @@ const PROPS = {
     // eq:7, (x + p)/q − (x − s)/(2q) = r times 2q with −(x − s) opened as −x − s: x = 2qr − 2p + s
     'minus-bracket': (it, u) => {
       if (it.key.startsWith('eq7:2:')) { const [p, q, s, r] = motionNums(it.key); return fits(u, 2 * q * r - 2 * p + s); }
+      // eq:4's two brackets: the minus before the right bracket, m3(p3x + q3), carried to p3x only (m3q3 turned over)
+      if (it.key.startsWith('eq4t:')) { const t = twoBrackets(it.key); return t.m3 < 0 && fits(u, (t.Rc - 2 * t.m3 * t.q3 - t.Lc) / t.D); }
       return solvesOpened(it.display, u, 'minus');
     },
     // eq:7, from eq7:0:a:b:c (x/a + x/b = c) and eq7:1:a:c (x + x/a = c): times the common denominator L, but c not
@@ -1122,12 +1158,29 @@ const PROPS = {
     'lcd-partial': (it, u) => {
       if (it.key.startsWith('eq7:0:')) { const [a, b, c] = motionNums(it.key); const L = (a * b) / gcdOf(a, b); return fits(u, c / (L / a + L / b)); }
       if (it.key.startsWith('eq7:1:')) { const [a, c] = motionNums(it.key); return fits(u, c / (a + 1)); }
+      // eq7n:n1:d1:n2:d2:c (n1x/d1 + n2x/d2 = c, one denominator a multiple of the other): Kx = c, K the x-terms times L
+      if (it.key.startsWith('eq7n:')) {
+        const [n1, d1, n2, d2, c] = nums(it.key); const L = (d1 * d2) / gcdOf(d1, d2);
+        return fits(u, c / ((n1 * L) / d1 + (n2 * L) / d2));
+      }
+      // eq7s:a1:d1:a2:d2:a3:d3:sp:q (a1x/d1 + a2x/d2 = a3x/d3 + sp/q): the x-terms times L, the number sp/q left as it is
+      if (it.key.startsWith('eq7s:')) {
+        const [a1, d1, a2, d2, a3, d3, sp, q] = nums(it.key); const L = [d1, d2, d3, q].reduce((a, b) => (a * b) / gcdOf(a, b));
+        return fits(u, sp / q / ((a1 * L) / d1 + (a2 * L) / d2 - (a3 * L) / d3));
+      }
+      // the story eq7w: the x-terms times L, the number c left as it is, Kx = c
+      if (it.key.startsWith('eq7w:')) { const w = partsOf(it.key); return fits(u, w.c / w.K); }
       return false;
     },
     // added across: x/a + x/b read as 2x/(a + b), x + x/a as 2x/(1 + a)
     'add-across': (it, u) => {
       if (it.key.startsWith('eq7:0:')) { const [a, b, c] = motionNums(it.key); return fits(u, (c * (a + b)) / 2); }
       if (it.key.startsWith('eq7:1:')) { const [a, c] = motionNums(it.key); return fits(u, (c * (a + 1)) / 2); }
+      // the story eq7w: n1/d1 + n2/d2 read as (n1 + n2)/(d1 + d2), of the whole (q 0) or taken from it (q 1)
+      if (it.key.startsWith('eq7w:')) {
+        const { q, n1, d1, n2, d2, c } = partsOf(it.key); const D = d1 + d2; const N = n1 + n2;
+        return fits(u, q ? (c * D) / (D - N) : (c * D) / N);
+      }
       return false;
     },
     // a quantity of the story, but not the one asked; eq:6's catching up: the hours since the first one left, t + h,
@@ -1500,6 +1553,8 @@ const PROPS = {
     },
     'm-b': (it, u) => {
       if (it.key.startsWith('lf2b:')) { const [m, b] = nums(it.key); return u.m === b && u.b === m; }
+      // the price rule of a story: the price per unit and the price paid once swapped
+      if (it.key.startsWith('lf5s:')) { const { m, b } = rule5(it.key); return near(u.m, b) && near(u.b, m); }
       const [, kind, m, b] = it.key.split(':'); return near(u, Number(kind === 'm' ? b : m));
     },
     sign: (it, u) => {
@@ -1507,6 +1562,9 @@ const PROPS = {
       if (p === 'lf2b') { const [m, b] = nums(it.key); return u.m === -m && u.b === b; }
       if (p === 'lf5' || p === 'lf5p') return near(u.m, -it.answer.m);
       if (p === 'lf6') { const [m, b] = nums(it.key); return near(u[0], b / m) && near(u[1], 0) && it.key.endsWith('true'); }
+      // the stories: when nothing is left (the x-axis) on the other side of the origin; the meeting point's x turned over
+      if (p === 'lf6s') { const { ask, x0 } = empty6(it.key); return ask === 0 && near(u, -x0); }
+      if (p === 'lf8s') { const { ask, x } = meet8(it.key); return ask === 0 && near(u, -x); }
       return near(u, -it.answer);
     },
     inverse: (it, u) => {
@@ -1517,6 +1575,10 @@ const PROPS = {
     'b-sign': (it, u) => {
       // (k, q) on the line: b moved over with its sign kept, (q + b) / m
       if (it.key.startsWith('lf1k:')) { const [, m, b, , q] = nums(it.key); return it.key.split(':')[1] === 'x' && near(u, (q + b) / m); }
+      // the triangle two lines make with the y-axis: its base AD taken as b₁ + b₂, the lower b's sign lost
+      if (it.key.startsWith('lf7y:')) { const { b1, b2, x } = triY(it.key); return b1 + b2 !== 0 && near(u, (Math.abs(b1 + b2) * Math.abs(x)) / 2); }
+      // the start of a story found from 0 = -r·x0 + b with b's sign turned over
+      if (it.key.startsWith('lf6s:')) { const { ask, b } = empty6(it.key); return ask === 1 && near(u, -b); }
       return near(u.m, it.answer.m) && near(u.b, -it.answer.b) && it.answer.b !== 0;
     },
     'b-is-y': (it, u) => { const [, x1, y1] = it.key.split(':').slice(1).map(Number); return near(u.m, it.answer.m) && near(u.b, y1) && x1 !== undefined; },
@@ -1526,12 +1588,22 @@ const PROPS = {
         const c = chosen(it, u).replace(/\s+/g, ''); const right = chosen(it, it.answer).replace(/\s+/g, '');
         const [, , , o] = nums(it.key); return !!c && c !== right && c === `${right[0]}=${o}`;
       }
+      // the triangle two lines make with the y-axis: M read the other way round, its |y| taken for the height
+      if (it.key.startsWith('lf7y:')) { const { b1, b2, y } = triY(it.key); return y !== 0 && near(u, (Math.abs(b1 - b2) * Math.abs(y)) / 2); }
       return ptEq(u, [it.answer[1], it.answer[0]]);
     },
-    'axes-mixed': (it, u) => { const [m, b] = nums(it.key); const onX = it.key.endsWith('true'); return onX ? ptEq(u, [0, b]) : ptEq(u, [-b / m, 0]); },
+    'axes-mixed': (it, u) => {
+      // a story: the start (the y-axis) given for when nothing is left (the x-axis), or that time for the start
+      if (it.key.startsWith('lf6s:')) { const { ask, x0, b } = empty6(it.key); return near(u, ask === 0 ? b : x0); }
+      const [m, b] = nums(it.key); const onX = it.key.endsWith('true'); return onX ? ptEq(u, [0, b]) : ptEq(u, [-b / m, 0]);
+    },
     'no-half': (it, u) => near(u, 2 * it.answer),
     'added-sides': (it, u) => { const [m, b] = nums(it.key); return near(u, Math.abs(b) + Math.abs(b / m)); },
-    'forgot-y': (it, u) => near(u[0], it.answer[0]) && !near(u[1], it.answer[1]) && (near(u[1], 0) || near(u[1], u[0])),
+    'forgot-y': (it, u) => {
+      // a story that asks the amount where the two meet: the time x given
+      if (it.key.startsWith('lf8s:')) { const { ask, x } = meet8(it.key); return ask === 1 && near(u, x); }
+      return near(u[0], it.answer[0]) && !near(u[1], it.answer[1]) && (near(u[1], 0) || near(u[1], u[0]));
+    },
   },
   pyth: {
     'add-legs': (it, u) => {

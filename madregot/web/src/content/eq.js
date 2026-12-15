@@ -9,7 +9,7 @@
 // Every solution is written as the class writes it on the board (CLASSROOM-7): the operation done to both sides goes
 // after a slash at the end of the line it acts on ("3x + 9 = 4x /−3x", util.js opMark), the words of each line say
 // how it was reached, and a "9 = x" is turned round to "x = 9 (הפכנו צדדים)". learn/eqLines.test.ts reads them all.
-import { R, NZ, pick, shuffle, T, near, opMark, minusOp, undoOp, divOp, mulOp, flipLine } from './util.js';
+import { R, NZ, pick, shuffle, T, near, opMark, minusOp, undoOp, divOp, mulOp, flipLine, ratioTex } from './util.js';
 import { linTex, sumTex, bracketTex } from './expr.js';
 import { slipOf, slipLike, matchesValue, roundings } from '@/learn/misconceptions.ts';
 import { holds } from '@/learn/expr.ts';
@@ -64,6 +64,17 @@ export function lastStepBugs(k, m) {
     'divide-flip': abs(k) > abs(m) && m !== 0 ? k / m : null,
     'sub-coef': abs(k) !== 1 ? sub : null,
   };
+}
+/**
+ * Is a draw fair (as eq:6's cleanDraw): every prediction (a list counts each of its numbers) apart from the answer and
+ * from each other (not the answer, not a slip of the hand from it, not within 0.06), and the answer no number the
+ * question prints, with or without its minus.
+ */
+export function fairDraw(ans, bugs, printed) {
+  const vals = Object.values(bugs).flat().filter((v) => v != null);
+  if (vals.some((v) => !Number.isFinite(v) || abs(v - ans) <= 0.06 || slipLike(v, ans))) return false;
+  for (let i = 0; i < vals.length; i += 1) for (let j = i + 1; j < vals.length; j += 1) if (abs(vals[i] - vals[j]) <= 0.06) return false;
+  return !printed.some((n) => abs(n) === abs(ans));
 }
 /** diagOf for bugs with numbered values of one mistake ('wrong-unknown#1'): the names without their numbers, each once. */
 export function diagNamed(ans, bugs) {
@@ -279,7 +290,10 @@ function twoStepItem() {
 function fracItem() {
   const a = R(2, 5);
   if (Math.random() < 0.5) {
-    const m = NZ(-9, 9); const b = NZ(-9, 9); const x = a * m; const c = m + b;
+    let m; let b; let x; let c;
+    // x + b = ac, only x multiplied by a, is divide-part's answer (the other shape's mistake): drawn again when one of
+    // this shape's mistakes gives that number too, so an answer two mistakes explain is never named as one of them
+    do { m = NZ(-9, 9); b = NZ(-9, 9); x = a * m; c = m + b; } while ([a * (c + b), (c - b) / a, x < 0 ? -x : null].includes(a * c - b));
     const display = `\\frac{x}{${a}} ${b < 0 ? '-' : '+'} ${abs(b)} = ${T(c)}`;
     return {
       key: `eq2f:${display}`, text: 'פתרו את המשוואה.', display, form: 'num', answer: x,
@@ -299,6 +313,40 @@ function fracItem() {
     // only x divided, as if it were \frac{x}{a} + b (divide-part); the division moved over as a division (move-no-flip);
     // the result's minus lost
     diag: diagOf(x, { 'divide-part': a * (c - b), 'move-no-flip': c / a - b, sign: x < 0 ? -x : null }),
+  };
+}
+
+// A fraction for the coefficient (the class's −2/3x = 8, so x = −12; and 3/4x = 9): 1/2x is the same as x/2. The class
+// solves it two ways: dividing by the coefficient, that is multiplying by its reciprocal; or multiplying by the
+// denominator, then dividing by the numerator. Mistakes: the coefficient multiplied over where it divides
+// (move-no-flip, as stair 1 names it for ax = b: 2/3x = 8 made 16/3), and the last line's of the second way, −2x = 24
+// (lastStepBugs: the minus lost, the numerator subtracted).
+/** −2/3x = 8 as { k: −2, d: 3, b: 8, x: −12 } (k the numerator with the coefficient's sign), with its mistakes. */
+export function fracCoefDraw() {
+  for (;;) {
+    const [n, d] = pick(Math.random() < 0.2 ? [[1, 2], [1, 3], [1, 4], [1, 5]] : [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5]]);
+    const k = (Math.random() < 0.4 ? -1 : 1) * n; const m = NZ(-6, 6); const x = d * m; const b = k * m;
+    const bugs = { 'move-no-flip': (b * k) / d, ...lastStepBugs(k, b * d) };
+    if (fairDraw(x, bugs, [n, d, b])) return { k, d, b, x, bugs };
+  }
+}
+function fracCoefItem() {
+  const { k, d, b, x, bugs } = fracCoefDraw(); const n = abs(k); const minus = k < 0 ? '-' : '';
+  const coef = `${minus}\\frac{${n}}{${d}}`; const display = `${coef}x = ${T(b)}`;
+  const recip = n === 1 ? T(k * d) : `${minus}\\frac{${d}}{${n}}`;
+  const same = `$${coef}x$ הוא כמו $${minus}\\frac{x}{${d}}$`;
+  return {
+    key: `eq2k:${k}:${d}:${b}`, text: 'פתרו את המשוואה.', display, form: 'num', answer: x,
+    hint: `${n === 1 ? `${same}. ` : ''}מחלקים במקדם $${coef}$, כלומר כופלים בהפכי שלו. או: כופלים במכנה $${d}$, ואז מחלקים במונה.`,
+    solution: [
+      ...(n === 1 ? [`שימו לב: ${same}.`] : []),
+      `דרך 1: מחלקים במקדם (כופלים בהפכי). ההפכי של $${coef}$ הוא $${recip}$, ולכן $x = ${T(b)} \\cdot ${k < 0 ? `(${recip})` : recip} = ${T(x)}$`,
+      line('דרך 2: כופלים במכנה ואז מחלקים במונה', display, mulOp(d)),
+      line(`כופלים את שני האגפים ב־$${d}$`, `${linTex(k, 0)} = ${T(b * d)}`, k === 1 ? null : divOp(k)),
+      ...(k === 1 ? [] : [line(`מחלקים במונה, ב־$${T(k)}$`, `x = ${T(x)}`)]),
+      `בדיקה: $${coef} \\cdot ${T(x, true)} = ${T(b)}$`,
+    ],
+    diag: diagOf(x, bugs),
   };
 }
 
@@ -338,6 +386,55 @@ function rentItem() {
     hint: `נסמנו ב־$x$ את ${C.x}. המחיר הוא $${r}x + ${f}$, והוא שווה ל־$${P}$.`,
     solution: [line(`נסמן ב־$x$ את ${C.x}`, `${r}x + ${f} = ${P}`, `-${f}`), line(`מחסירים $${f}$ משני האגפים`, `${r}x = ${P - f}`, divOp(r)), line(`מחלקים ב־$${r}$`, `x = ${h}`), `בדיקה: $${r} \\cdot ${h} + ${f} = ${P}$`],
     diag: diagOf(h, { 'move-no-flip': (P + f) / r }),
+  };
+}
+
+// A fraction of an amount (the class's fraction coefficient in a story): 3/4 of a class walk to school, 18 pupils, so
+// 3/4x = 18 and the class has 24. Solved the class's second way (fracCoefItem shows both): multiplied by the
+// denominator, then divided by the numerator. Mistakes: the fraction multiplied over where it divides, 18 · 3/4
+// (move-no-flip, as fracCoefDraw names it on 2/3x = 8), and the last line's, 3x = 72 (lastStepBugs: the numerator
+// subtracted).
+/** The stories: what x is, the question with the fraction f (TeX in $) and the number c, the unit, the answer in words, x's range. */
+const PART_STORIES = [
+  { x: 'מספר התלמידים בכיתה', unit: 'תלמידים', lo: 20, hi: 40, say: (x) => `בכיתה $${x}$ תלמידים.`,
+    text: (f, c) => `מתוך התלמידים בכיתה, ${f} מגיעים לבית הספר ברגל: $${c}$ תלמידים. כמה תלמידים יש בכיתה?` },
+  { x: 'מספר העמודים בספר', unit: 'עמודים', lo: 80, hi: 320, say: (x) => `בספר $${x}$ עמודים.`,
+    text: (f, c) => `בשיעורי ספרות קראו כבר ${f} מהספר, $${c}$ עמודים. כמה עמודים יש בספר?` },
+  { x: 'מספר הליטרים באקווריום מלא', unit: 'ליטר', lo: 30, hi: 150, say: (x) => `באקווריום מלא יש $${x}$ ליטר.`,
+    text: (f, c) => `באקווריום יש עכשיו ${f} מהמים שהוא מחזיק, $${c}$ ליטר. כמה ליטר מים יש באקווריום מלא?` },
+  { x: 'אורך המסלול בק״מ', unit: 'ק״מ', lo: 12, hi: 60, say: (x) => `אורך המסלול $${x}$ ק״מ.`,
+    text: (f, c) => `בטיול אופניים עברו עד ההפסקה ${f} מהמסלול, $${c}$ ק״מ. מה אורך המסלול כולו?` },
+  { x: 'המחיר של המשחק בש״ח', unit: 'ש״ח', lo: 60, hi: 240, say: (x) => `המשחק עולה $${x}$ ש״ח.`,
+    text: (f, c) => `לקניית משחק קופסה לכיתה נאספו כבר ${f} מהמחיר שלו, $${c}$ ש״ח. כמה עולה המשחק?` },
+  { x: 'מספר הדקות של הסרט', unit: 'דקות', lo: 80, hi: 120, say: (x) => `הסרט נמשך $${x}$ דקות.`,
+    text: (f, c) => `אחרי $${c}$ דקות עברו ${f} מהסרט. כמה דקות נמשך הסרט כולו?` },
+];
+/** The fractions of an amount: a numerator of 2 or more, so it is a fraction coefficient and not x over a number. */
+const PART_FRACS = [[2, 3], [3, 4], [2, 5], [3, 5], [4, 5], [5, 6], [3, 8], [5, 8], [3, 10], [7, 10]];
+/** A fraction-of-an-amount story: s the story, a/b the fraction, c the part, x the whole (a multiple of b in its range). */
+export function partDraw() {
+  for (;;) {
+    const s = R(0, PART_STORIES.length - 1); const C = PART_STORIES[s]; const [a, b] = pick(PART_FRACS);
+    const x = b * R(Math.ceil(C.lo / b), Math.floor(C.hi / b));
+    if (x < C.lo || x > C.hi) continue;
+    const c = (a * x) / b;
+    const bugs = { 'move-no-flip': (c * a) / b, ...lastStepBugs(a, b * c) };
+    if (fairDraw(x, bugs, [a, b, c])) return { s, a, b, c, x, bugs };
+  }
+}
+function partStory() {
+  const { s, a, b, c, x, bugs } = partDraw(); const C = PART_STORIES[s]; const f = `\\frac{${a}}{${b}}`;
+  return {
+    key: `eq2p:${s}:${a}:${b}:${c}`, text: C.text(`$${f}$`, c), form: 'num', answer: x, unit: C.unit,
+    hint: `נסמן ב־$x$ את ${C.x}. $${f}$ מ־$x$ הם $${c}$, כלומר $${f}x = ${c}$. כופלים במכנה, ואז מחלקים במונה.`,
+    solution: [
+      line(`נסמן ב־$x$ את ${C.x}. $${f}$ מ־$x$ הם $${c}$`, `${f}x = ${c}`, mulOp(b)),
+      line(`כופלים את שני האגפים במכנה, ב־$${b}$`, `${a}x = ${b * c}`, divOp(a)),
+      line(`מחלקים במונה, ב־$${a}$`, `x = ${x}`),
+      `בדיקה בסיפור: $${f} \\cdot ${x} = ${c}$ ${C.unit}, כמו בשאלה.`,
+      C.say(x),
+    ],
+    diag: diagOf(x, bugs), tries: triesOf(bugs),
   };
 }
 
@@ -580,6 +677,64 @@ export function bracketFrom(p) {
     key: `eq4:${bracketShow(p)}`, text: 'פתרו את המשוואה.', display: bracketShow(p), form: 'num', answer: p.x,
     hint: p.k === 2 ? 'מינוס לפני סוגריים הופך את הסימן של כל איבר בתוכם.' : 'קודם פותחים סוגריים: המספר שלפני הסוגריים כופל כל איבר בתוכם.',
     solution: bracketSolution(p), diag: diagOf(p.x, bracketBugs(p)),
+  };
+}
+
+// Two brackets on the left, the second multiplied by a negative number written after it, and a bracket on the right:
+// the class's (3 − 2x)·5 + (2x − 1)(−3) = −4(2x + 1) + 30, x = −1. Solved in the class's order: multiplying first (the
+// brackets opened), collecting like terms, separating them (the x-terms to the left, the numbers to the right, each
+// with its sign turned as it crosses), then dividing, often by a negative number. Brackets with a negative multiplier
+// are written with the x-term first. Mistakes: the minus before the right bracket carried to its first term only,
+// −4(2x + 1) opened as −8x + 4 (minus-bracket, as bracketBugs names it for a negative a; its words are a minus before
+// brackets, so the same slip on (2x − 1)(−3), written after, is left unnamed); and the last line's, −8x = 8
+// (lastStepBugs).
+/** A sum of terms ([[3, ''], [-2, 'x']]) with v put in for x, in the order written: 3 - 2 \cdot (-1). */
+const sumAt = (terms, v) => terms.map(([k, t], i) => {
+  const body = t ? (abs(k) === 1 ? T(v, true) : `${abs(k)} \\cdot ${T(v, true)}`) : `${abs(k)}`;
+  return i === 0 ? `${k < 0 ? '-' : ''}${body}` : `${k < 0 ? '-' : '+'} ${body}`;
+}).join(' ');
+/**
+ * (q1 + p1x)·m1 + (p2x + q2)(m2) = m3(p3x + q3) + e, with x first in the first bracket unless `o` (the class's
+ * (3 − 2x)·5). Lk, Lc and Rk, Rc are the two sides collected; D = Lk − Rk is the coefficient the separation leaves.
+ */
+export function twoBracketDraw() {
+  for (;;) {
+    const o = Math.random() < 0.5 ? 1 : 0; const m1 = R(2, 6); const p1 = NZ(-4, 4); const q1 = NZ(-9, 9);
+    const m2 = -R(2, 5); const p2 = NZ(-4, 4); const q2 = NZ(-9, 9);
+    const m3 = (Math.random() < 0.8 ? -1 : 1) * R(2, 5); const p3 = NZ(-4, 4); const q3 = NZ(-9, 9); const x = NZ(-6, 6);
+    const Lk = m1 * p1 + m2 * p2; const Lc = m1 * q1 + m2 * q2; const Rk = m3 * p3; const D = Lk - Rk;
+    const e = Lk * x + Lc - Rk * x - m3 * q3; const Rc = m3 * q3 + e;
+    // both sides keep an x-term and the left a number, so the separation moves two terms; a division by 2 or more,
+    // and by a negative number about two times in three
+    if (!Lk || !Lc || !e || abs(e) > 40 || abs(D) < 2 || abs(D) > 15 || (D > 0 && Math.random() < 0.5)) continue;
+    // a minus before the right bracket carried to its first term only, −4(2x + 1) opened as −8x + 4: the bracket's
+    // number gets the opposite sign, 2m3q3 less (minus-bracket names a minus before brackets, so the (−3) written after
+    // the left bracket is not named)
+    const mb = m3 < 0 ? (Rc - 2 * m3 * q3 - Lc) / D : null;
+    const bugs = { 'minus-bracket': mb, ...lastStepBugs(D, D * x) };
+    if (fairDraw(x, bugs, [q1, p1, m1, p2, q2, m2, m3, p3, q3, e])) return { o, m1, p1, q1, m2, p2, q2, m3, p3, q3, e, x, Lk, Lc, Rk, Rc, D, bugs };
+  }
+}
+function twoBracketItem() {
+  const p = twoBracketDraw(); const { o, m1, p1, q1, m2, p2, q2, m3, p3, q3, e, x, Lk, Lc, Rk, Rc, D } = p;
+  const b1 = o ? [[q1, ''], [p1, 'x']] : [[p1, 'x'], [q1, '']]; const b2 = [[p2, 'x'], [q2, '']]; const b3 = [[p3, 'x'], [q3, '']];
+  const plusE = `${e < 0 ? '-' : '+'} ${abs(e)}`;
+  const display = `(${sumTex(b1)}) \\cdot ${m1} + (${sumTex(b2)})(${m2}) = ${T(m3)}(${sumTex(b3)}) ${plusE}`;
+  const times = (b, m) => b.map(([k, t]) => [k * m, t]);
+  const opened = `${sumTex([...times(b1, m1), ...times(b2, m2)])} = ${sumTex([...times(b3, m3), [e, '']])}`;
+  const L = Lk * x + Lc;
+  return {
+    key: `eq4t:${o}:${q1}:${p1}:${m1}:${p2}:${q2}:${m2}:${m3}:${p3}:${q3}:${e}`, text: 'פתרו את המשוואה.', display, form: 'num', answer: x,
+    hint: 'קודם כפל: המספר שלפני הסוגריים או אחריהם כופל כל איבר בתוכם, עם הסימן שלו. אחר כך כינוס איברים, הפרדת איברים וחילוק.',
+    solution: [
+      `קודם כפל (פותחים סוגריים): $${opened}$`,
+      `כינוס איברים: $${linTex(Lk, Lc)} = ${linTex(Rk, Rc)}$`,
+      `הפרדת איברים ($x$־ים לאגף שמאל, מספרים לאגף ימין): $${sumTex([[Lk, 'x'], [-Rk, 'x']])} = ${sumTex([[Rc, ''], [-Lc, '']].filter(([v]) => v))}$`,
+      line('מכנסים', `${linTex(D, 0)} = ${T(D * x)}`, divOp(D)),
+      line(D < 0 ? `מחלקים במספר שלילי, ב־$${D}$` : `מחלקים ב־$${D}$`, `x = ${T(x)}`),
+      `בדיקה: באגף שמאל $(${sumAt(b1, x)}) \\cdot ${m1} + (${sumAt(b2, x)})(${m2}) = ${T(L)}$, ובאגף ימין $${T(m3)}(${sumAt(b3, x)}) ${plusE} = ${T(L)}$.`,
+    ],
+    diag: diagOf(x, p.bugs),
   };
 }
 
@@ -1307,7 +1462,8 @@ export const EQ7T = mkModel({
 export const eq7Show = (p) => (p.k === 0 ? `\\frac{x}{${p.a}} + \\frac{x}{${p.b}} = ${p.c}` : p.k === 1 ? `x + \\frac{x}{${p.a}} = ${p.c}` : `\\frac{x + ${p.p}}{${p.q}} - \\frac{x - ${p.s}}{${2 * p.q}} = ${p.r}`);
 export const eq7Key = (p) => (p.k === 0 ? `eq7:0:${p.a}:${p.b}:${p.c}` : p.k === 1 ? `eq7:1:${p.a}:${p.c}` : `eq7:2:${p.p}:${p.q}:${p.s}:${p.r}`);
 export function eq7Hint(p) {
-  if (p.k === 0) return `מחפשים מכנה משותף: מספר שמתחלק גם ב־$${p.a}$ וגם ב־$${p.b}$. כופלים בו כל איבר בשני האגפים, גם את $${p.c}$.`;
+  // the class's way to the smallest common denominator: does the larger divide by the other? if not, its multiples
+  if (p.k === 0) return `מחפשים מכנה משותף: בודקים אם המכנה הגדול, $${Math.max(p.a, p.b)}$, מתחלק ב־$${Math.min(p.a, p.b)}$. אם לא, עוברים על הכפולות של $${Math.max(p.a, p.b)}$ ובודקים שוב. כופלים בו כל איבר בשני האגפים, גם את $${p.c}$.`;
   if (p.k === 1) return `כופלים את שני האגפים ב־$${p.a}$, כל איבר: גם את $x$ וגם את $${p.c}$.`;
   return `כופלים כל איבר ב־$${2 * p.q}$. כל מונה הוא סוגריים, והמינוס שלפני השבר הופך את שני הסימנים שבמונה.`;
 }
@@ -1371,6 +1527,185 @@ export function eq7TSolution(p) {
 function denomItem() {
   const p = EQ7.params(rnd6); const ans = EQ7.answer(p);
   return { key: eq7Key(p), text: 'פתרו את המשוואה.', display: eq7Show(p), form: 'num', answer: ans, hint: eq7Hint(p), solution: eq7Solution(p), diag: diagOf(ans, bugsOf(EQ7, p)) };
+}
+
+// The class's method for an equation with denominators (its words are the lines' words): שלב 1, the common
+// denominator, the smallest one found by checking whether the largest denominator divides by all the others, and if
+// not, its multiples one by one; שלב 2, every term multiplied by it and reduced before multiplying (\frac{2x}{3} · 6 is
+// 2x · 2); שלב 3, solved as before. Two kinds beside the critique's: coefficients in the numerators with one denominator
+// a multiple of the other, and fractions on both sides with a fraction for the number. Their mistakes: the number not
+// multiplied by the common denominator (lcd-partial), and the last line's (lastStepBugs).
+/** A fraction of x as TeX with its sign: (2, 3) is \frac{2x}{3}, (−1, 6) is -\frac{x}{6}. */
+const fracX = (n, d) => `${n < 0 ? '-' : ''}\\frac{${linTex(abs(n), 0)}}{${d}}`;
+/** A term n·x/d times L, reduced first: \frac{2x}{3} \cdot 6 = 2x \cdot 2 = 4x (no middle step when d is L). */
+const reduceX = (n, d, L) => `${fracX(n, d)} \\cdot ${L} = ${d === L ? '' : `${linTex(n, 0)} \\cdot ${L / d} = `}${linTex((n * L) / d, 0)}`;
+/** n·v/d with v put in: \frac{2 \cdot (-12)}{3}, -\frac{5}{6}. */
+const fracAt = (n, d, v) => `${n < 0 ? '-' : ''}\\frac{${abs(n) === 1 ? T(v) : `${abs(n)} \\cdot ${T(v, true)}`}}{${d}}`;
+/** Two fractions joined by their sign: \frac{2x}{3} - \frac{5x}{6} (the second's sign written between them). */
+const joinFrac = (a, b) => `${a} ${b.startsWith('-') ? `- ${b.slice(1)}` : `+ ${b}`}`;
+
+/**
+ * Coefficients in the numerators, the larger denominator a multiple of the smaller, so it is the common denominator:
+ * \frac{2x}{3} + \frac{5x}{6} = -18, ×6: 4x + 5x = −108, x = −12; a quarter of them with a minus between the fractions.
+ * n2 carries that minus; K is the coefficient once the denominators are gone.
+ */
+export function numCoefDraw() {
+  for (;;) {
+    const [s, L] = pick([[2, 4], [2, 6], [3, 6], [3, 9], [4, 8], [4, 12], [5, 10]]);
+    const [d1, d2] = Math.random() < 0.3 ? [L, s] : [s, L];
+    const n1 = R(1, 5); const n2 = (Math.random() < 0.25 ? -1 : 1) * R(1, 5);
+    if (gcdN(n1, d1) !== 1 || gcdN(n2, d2) !== 1) continue;
+    const K = (n1 * L) / d1 + (n2 * L) / d2; if (!K) continue;
+    // x a multiple of L / gcd(K, L), so the number K·x / L is whole
+    const x = (L / gcdN(K, L)) * NZ(-6, 6); const c = (K * x) / L;
+    if (abs(x) > 36 || abs(c) > 40) continue;
+    const bugs = { 'lcd-partial': c / K, ...lastStepBugs(K, L * c) };
+    if (fairDraw(x, bugs, [n1, d1, n2, d2, c])) return { n1, d1, n2, d2, L, s, K, c, x, bugs };
+  }
+}
+function numCoefItem() {
+  const { n1, d1, n2, d2, L, s, K, c, x, bugs } = numCoefDraw();
+  const display = `${joinFrac(fracX(n1, d1), fracX(n2, d2))} = ${T(c)}`;
+  const t1 = (n1 * x) / d1; const t2 = (n2 * x) / d2;
+  return {
+    key: `eq7n:${n1}:${d1}:${n2}:${d2}:${c}`, text: 'פתרו את המשוואה.', display, form: 'num', answer: x,
+    hint: `מוצאים מכנה משותף: בודקים אם המכנה הגדול, $${L}$, מתחלק בכל המכנים. אחר כך כופלים בו כל איבר, גם את $${T(c)}$, ומצמצמים לפני שכופלים.`,
+    solution: [
+      line(`שלב 1: מוצאים מכנה משותף. המכנה הגדול, $${L}$, מתחלק ב־$${s}$, ולכן הוא המכנה המשותף`, display, mulOp(L)),
+      `שלב 2: כופלים כל איבר ב־$${L}$ ומצמצמים כבר לפני הכפל: $${reduceX(n1, d1, L)}$, $${reduceX(n2, d2, L)}$, $${T(c)} \\cdot ${L} = ${T(c * L)}$`,
+      `שלב 3: פותרים: $${sumTex([[(n1 * L) / d1, 'x'], [(n2 * L) / d2, 'x']])} = ${T(c * L)}$, ומכנסים: $${K === 1 ? `x = ${T(x)}` : opMark(`${linTex(K, 0)} = ${T(c * L)}`, divOp(K))}$`,
+      ...(K === 1 ? [] : [line(`מחלקים ב־$${T(K)}$`, `x = ${T(x)}`)]),
+      `בדיקה: $${joinFrac(fracAt(n1, d1, x), fracAt(n2, d2, x))} = ${T(t1)} ${t2 < 0 ? '-' : '+'} ${T(abs(t2))} = ${T(c)}$`,
+    ],
+    diag: diagOf(x, bugs),
+  };
+}
+
+/**
+ * Fractions on both sides and a fraction for the number: \frac{2x}{3} + \frac{4x}{5} = \frac{3x}{2} - \frac{1}{6}, ×30:
+ * 20x + 24x = 45x − 5, x = 5. Denominators 2 to 6 with a common denominator up to 30; A and C are the x-coefficients of
+ * the two sides once the denominators are gone, P the number (sp/q times L).
+ */
+export function bothFracDraw() {
+  const DENS = [2, 3, 4, 5, 6];
+  for (;;) {
+    const d1 = pick(DENS); const d2 = pick(DENS); const d3 = pick(DENS); const q = pick(DENS);
+    if (d1 === d2) continue;
+    const L = [d1, d2, d3, q].reduce(lcm); if (L > 30) continue;
+    const a1 = R(1, 5); const a2 = R(1, 5); const a3 = R(1, 5); const p = R(1, q - 1);
+    if ([[a1, d1], [a2, d2], [a3, d3], [p, q]].some(([n, d]) => gcdN(n, d) !== 1)) continue;
+    // no term written on both sides, which would only cancel
+    if ((a3 === a1 && d3 === d1) || (a3 === a2 && d3 === d2)) continue;
+    const sp = (Math.random() < 0.6 ? -1 : 1) * p;
+    const A = (a1 * L) / d1 + (a2 * L) / d2; const C = (a3 * L) / d3; const P = (sp * L) / q; const D = A - C;
+    if (!D || P % D || abs(P / D) > 12) continue;
+    const x = P / D;
+    // the last line where bothSolution leaves it: |A − C|x, the x-terms where there are more of them
+    const bugs = { 'lcd-partial': sp / q / D, ...lastStepBugs(abs(D), abs(D) * x) };
+    if (fairDraw(x, bugs, [a1, d1, a2, d2, a3, d3, p, q])) return { a1, d1, a2, d2, a3, d3, sp, q, L, A, C, P, x, bugs };
+  }
+}
+function bothFracItem() {
+  const { a1, d1, a2, d2, a3, d3, sp, q, L, A, C, P, x, bugs } = bothFracDraw();
+  const num = `${sp < 0 ? '-' : ''}\\frac{${abs(sp)}}{${q}}`;
+  const display = `${fracX(a1, d1)} + ${fracX(a2, d2)} = ${joinFrac(fracX(a3, d3), num)}`;
+  const big = Math.max(d1, d2, d3, q); const miss = [...new Set([d1, d2, d3, q])].sort((u, v) => u - v).filter((d) => big % d);
+  const multiples = Array.from({ length: L / big - 1 }, (_, i) => big * (i + 2));
+  const lcdSay = miss.length
+    ? `המכנה הגדול, $${big}$, לא מתחלק ב־${miss.map((d) => `$${d}$`).join(' וב־')}. הכפולות של $${big}$: $${multiples.join(', ')}$, ו־$${L}$ מתחלק בכל המכנים`
+    : `המכנה הגדול, $${big}$, מתחלק בכל המכנים, ולכן הוא המכנה המשותף`;
+  const s = bothSolution({ a: A, b: 0, c: C, d: P, x });
+  const reduceN = `${num} \\cdot ${L} = ${q === L ? '' : `${T(sp)} \\cdot ${L / q} = `}${T(P)}`;
+  return {
+    key: `eq7s:${a1}:${d1}:${a2}:${d2}:${a3}:${d3}:${sp}:${q}`, text: 'פתרו את המשוואה.', display, form: 'num', answer: x,
+    hint: `מוצאים מכנה משותף: בודקים אם המכנה הגדול, $${big}$, מתחלק בכל המכנים, ואם לא, עוברים על הכפולות שלו ובודקים שוב. אחר כך כופלים בו כל איבר, גם את $${num}$, ומצמצמים לפני שכופלים.`,
+    solution: [
+      line(`שלב 1: מוצאים מכנה משותף. ${lcdSay}`, display, mulOp(L)),
+      `שלב 2: כופלים כל איבר ב־$${L}$ ומצמצמים כבר לפני הכפל: $${reduceX(a1, d1, L)}$, $${reduceX(a2, d2, L)}$, $${reduceX(a3, d3, L)}$, $${reduceN}$`,
+      `שלב 3: פותרים: $${sumTex([[(a1 * L) / d1, 'x'], [(a2 * L) / d2, 'x']])} = ${linTex(C, P)}$, ומכנסים: $${opMark(`${linTex(A, 0)} = ${linTex(C, P)}`, s.op)}$`,
+      ...s.lines,
+      `בדיקה: באגף שמאל $${fracAt(a1, d1, x)} + ${fracAt(a2, d2, x)} = ${ratioTex(A * x, L)}$, ובאגף ימין $${joinFrac(fracAt(a3, d3, x), num)} = ${ratioTex(C * x + P, L)}$.`,
+    ],
+    diag: diagOf(x, bugs),
+  };
+}
+
+// Coefficients in the numerators in a story (EQ7T's stories have two unit fractions, 1/a and 1/b): two parts of an
+// amount come to c (2/3 of the class fund on supplies and 1/6 of it on refreshments, 150 ש״ח together, so
+// \frac{2x}{3} + \frac{x}{6} = 150), or c is what is left after two parts (a quarter of a book on the first day, 2/5 of
+// it on the second, 70 pages left: x - \frac{x}{4} - \frac{2x}{5} = 70). Solved in the class's three steps, as
+// numCoefItem, then checked in the story. Mistakes: the number not multiplied by the common denominator (lcd-partial,
+// Kx = c), the fractions added across, 2/3 + 1/6 read as 3/9 (add-across, as EQ7T names it on 1/a + 1/b), and the last
+// line's (lastStepBugs).
+/** The stories: q 0 two parts come to c, q 1 c is left; what x is, the two parts' words, the answer in words, x's range. */
+const PARTS_STORIES = [
+  { q: 0, x: 'הכסף שהיה בקופה', unit: 'ש״ח', lo: 120, hi: 720, p1: 'לציוד', p2: 'לכיבוד', say: (x) => `בקופה היו $${x}$ ש״ח.`,
+    text: (f1, f2, c) => `מקופת הכיתה הוציאו ${f1} מהכסף על ציוד לכיתה ו־${f2} ממנו על כיבוד למסיבה, יחד $${c}$ ש״ח. כמה כסף היה בקופה?` },
+  { q: 0, x: 'מספר התלמידים בשכבה', unit: 'תלמידים', lo: 60, hi: 200, p1: 'בחרו בכדורסל', p2: 'בכדורגל', say: (x) => `בשכבה $${x}$ תלמידים.`,
+    text: (f1, f2, c) => `בסקר בשכבה, ${f1} מהתלמידים בחרו בכדורסל ו־${f2} מהם בחרו בכדורגל, יחד $${c}$ תלמידים. כמה תלמידים יש בשכבה?` },
+  { q: 1, x: 'מספר העמודים בספר', unit: 'עמודים', lo: 100, hi: 360, p1: 'ביום הראשון קראו', p2: 'ביום השני', say: (x) => `בספר $${x}$ עמודים.`,
+    text: (f1, f2, c) => `במועדון הקריאה קראו ביום הראשון ${f1} מהספר וביום השני ${f2} ממנו. נשארו עוד $${c}$ עמודים. כמה עמודים יש בספר?` },
+  { q: 1, x: 'אורך המסלול בק״מ', unit: 'ק״מ', lo: 30, hi: 60, p1: 'ביום הראשון הלכו', p2: 'ביום השני', say: (x) => `אורך המסלול $${x}$ ק״מ.`,
+    text: (f1, f2, c) => `בטיול של שלושה ימים הלכו ביום הראשון ${f1} מהמסלול, ביום השני ${f2} ממנו, וביום השלישי את $${c}$ הק״מ שנשארו. מה אורך המסלול כולו?` },
+  { q: 1, x: 'שטח הגינה במ״ר', unit: 'מ״ר', lo: 40, hi: 240, p1: 'לירקות', p2: 'לפרחים', say: (x) => `שטח הגינה $${x}$ מ״ר.`,
+    text: (f1, f2, c) => `בגינת בית הספר שתלו ירקות ב־${f1} מהשטח ופרחים ב־${f2} ממנו. נשארו $${c}$ מ״ר לדשא. מה השטח של הגינה כולה?` },
+];
+/**
+ * A two-parts story: s the story, n1/d1 and n2/d2 the parts (different denominators, a numerator of 2 or more in at
+ * least one, together less than the whole), L their common denominator (40 at most), x the whole (a multiple of L in
+ * the story's range), c the number the story gives; A and B the parts' x-terms times L, K the coefficient once the
+ * denominators are gone (A + B, or L − A − B for what is left: 2 or more, so the last line divides).
+ */
+export function partsDraw() {
+  const DENS = [2, 3, 4, 5, 6, 8, 10];
+  // the story first, so each is drawn as often as the others
+  const s = R(0, PARTS_STORIES.length - 1); const { q, lo, hi } = PARTS_STORIES[s];
+  for (;;) {
+    const d1 = pick(DENS); const d2 = pick(DENS); const n1 = R(1, d1 - 1); const n2 = R(1, d2 - 1);
+    if (d1 === d2 || gcdN(n1, d1) !== 1 || gcdN(n2, d2) !== 1 || Math.max(n1, n2) < 2) continue;
+    const L = lcm(d1, d2); const A = (n1 * L) / d1; const B = (n2 * L) / d2;
+    if (L > 40 || A + B >= L) continue;
+    const K = q ? L - A - B : A + B; if (K < 2) continue;
+    const m = Math.floor(hi / L); if (m * L < lo) continue;
+    // the line after the denominators, Kx = L·c, kept to numbers a class multiplies by hand (3,000 at most)
+    const x = L * R(Math.ceil(lo / L), m); const c = (K * x) / L; if (K * x > 3000) continue;
+    const bugs = {
+      'lcd-partial': c / K,
+      'add-across': q ? (c * (d1 + d2)) / (d1 + d2 - n1 - n2) : (c * (d1 + d2)) / (n1 + n2),
+      ...lastStepBugs(K, L * c),
+    };
+    if (fairDraw(x, bugs, [n1, d1, n2, d2, c])) return { s, q, n1, d1, n2, d2, L, A, B, K, c, x, bugs };
+  }
+}
+function partsStory() {
+  const { s, q, n1, d1, n2, d2, L, A, B, K, c, x, bugs } = partsDraw(); const C = PARTS_STORIES[s];
+  const f = (n, d) => `$\\frac{${n}}{${d}}$`;
+  const t1 = fracX(n1, d1); const t2 = fracX(n2, d2);
+  const eq = q ? `x - ${t1} - ${t2} = ${c}` : `${t1} + ${t2} = ${c}`;
+  const big = Math.max(d1, d2); const small = Math.min(d1, d2);
+  const multiples = Array.from({ length: L / big - 1 }, (_, i) => big * (i + 2));
+  const lcdSay = big % small
+    ? `המכנה הגדול, $${big}$, לא מתחלק ב־$${small}$. הכפולות של $${big}$: $${multiples.join(', ')}$, ו־$${L}$ מתחלק בשני המכנים`
+    : `המכנה הגדול, $${big}$, מתחלק ב־$${small}$, ולכן הוא המכנה המשותף`;
+  const v1 = (n1 * x) / d1; const v2 = (n2 * x) / d2;
+  return {
+    key: `eq7w:${q}:${s}:${n1}:${d1}:${n2}:${d2}:${c}`, text: C.text(f(n1, d1), f(n2, d2), c), form: 'num', answer: x, unit: C.unit,
+    hint: q
+      ? `נסמן ב־$x$ את ${C.x}. מה שנשאר הוא $x$ פחות שני החלקים, $${t1}$ ו־$${t2}$, והוא $${c}$. מוצאים מכנה משותף וכופלים בו כל איבר, גם את $x$.`
+      : `נסמן ב־$x$ את ${C.x}. שני החלקים הם $${t1}$ ו־$${t2}$, ויחד הם $${c}$. מוצאים מכנה משותף וכופלים בו כל איבר.`,
+    solution: [
+      line(`נסמן ב־$x$ את ${C.x}. ${C.p1} $${t1}$, ${C.p2} $${t2}$, ${q ? `ונשארו $${c}$, כלומר $x$ פחות שני החלקים` : `ויחד $${c}$`}`, eq),
+      line(`שלב 1: מוצאים מכנה משותף. ${lcdSay}`, eq, mulOp(L)),
+      `שלב 2: כופלים כל איבר ב־$${L}$ ומצמצמים כבר לפני הכפל: ${q ? `$x \\cdot ${L} = ${L}x$, $${reduceX(-n1, d1, L)}$, $${reduceX(-n2, d2, L)}$` : `$${reduceX(n1, d1, L)}$, $${reduceX(n2, d2, L)}$`}, $${c} \\cdot ${L} = ${c * L}$`,
+      `שלב 3: פותרים: $${sumTex(q ? [[L, 'x'], [-A, 'x'], [-B, 'x']] : [[A, 'x'], [B, 'x']])} = ${c * L}$, ומכנסים: $${opMark(`${K}x = ${c * L}`, divOp(K))}$`,
+      line(`מחלקים ב־$${K}$`, `x = ${x}`),
+      q
+        ? `בדיקה בסיפור: שני החלקים הם $${fracAt(n1, d1, x)} + ${fracAt(n2, d2, x)} = ${v1} + ${v2} = ${v1 + v2}$, ונשארו $${x} - ${v1 + v2} = ${c}$ ${C.unit}, כמו בשאלה.`
+        : `בדיקה בסיפור: $${fracAt(n1, d1, x)} + ${fracAt(n2, d2, x)} = ${v1} + ${v2} = ${c}$ ${C.unit}, כמו בשאלה.`,
+      C.say(x),
+    ],
+    diag: diagOf(x, bugs), tries: triesOf(bugs),
+  };
 }
 /** A proportion (x + a)/b = (x − c)/d, b ≠ d, with a whole answer that is no number of the equation. */
 export function propDraw(r = rnd6) {
@@ -1466,15 +1801,19 @@ export const EQ = {
   placement: false, alsoFor: ['8'],
   levels: [
     { title: 'משוואה ופתרון', gen: () => { const r = Math.random(); return r < 0.45 ? oneStepItem() : r < 0.62 ? whichSolves() : r < 0.82 ? missingItem() : balance1(); } },
-    { title: 'משוואה בשני צעדים', gen: () => { const r = Math.random(); return r < 0.45 ? twoStepItem() : r < 0.55 ? fracItem() : r < 0.65 ? collectFirst() : r < 0.8 ? rentItem() : balance2(); } },
+    // two steps 32%, x over a number 10%, a fraction coefficient 10%, collect first 10%, a story 13%, a fraction of an
+    // amount in a story 8%, the balance 17%
+    { title: 'משוואה בשני צעדים', gen: () => { const r = Math.random(); return r < 0.32 ? twoStepItem() : r < 0.42 ? fracItem() : r < 0.52 ? fracCoefItem() : r < 0.62 ? collectFirst() : r < 0.75 ? rentItem() : r < 0.83 ? partStory() : balance2(); } },
     { title: 'נעלם בשני האגפים', gen: () => { const r = Math.random(); return r < 0.6 ? bothItem() : r < 0.75 ? howManyItem(3) : balance3(); } },
-    { title: 'משוואות עם סוגריים', gen: () => { const r = Math.random(); return r < 0.62 ? bracketItem() : r < 0.8 ? examItem() : howManyItem(4); } },
+    // one bracket 56%, the exam style 15%, two brackets on the left and one on the right 15%, how many 14%
+    { title: 'משוואות עם סוגריים', gen: () => { const r = Math.random(); return r < 0.56 ? bracketItem() : r < 0.71 ? examItem() : r < 0.86 ? twoBracketItem() : howManyItem(4); } },
     { title: 'בעיות מילוליות', gen: () => storyMix(Math.random()) },
     // the spec's mix: a motion story 50%, minutes and hours 25%, the meeting read off a graph 10%, which equation 15%
     { title: 'שאלות תנועה', gen: () => { const r = Math.random(); return r < 0.5 ? motionItem() : r < 0.75 ? minutesItem() : r < 0.85 ? meetGraph() : tableMc(); } },
-    // the spec's mix: two fractions or x and a fraction of it 55%, a proportion 20%, x in a denominator 15%, the smallest
-    // common denominator 10%
-    { title: 'משוואות עם מכנים ופרופורציה', gen: () => { const r = Math.random(); return r < 0.55 ? denomItem() : r < 0.75 ? propItem() : r < 0.9 ? xDenItem() : lcdMc(); } },
+    // the mix: two fractions or x and a fraction of it 31%, a story with coefficients in the numerators 10%, coefficients
+    // in the numerators 14%, a proportion 15%, fractions on both sides 11%, x in a denominator 11%, the smallest common
+    // denominator 8% (the two class kinds together 25%)
+    { title: 'משוואות עם מכנים ופרופורציה', gen: () => { const r = Math.random(); return r < 0.31 ? denomItem() : r < 0.41 ? partsStory() : r < 0.55 ? numCoefItem() : r < 0.7 ? propItem() : r < 0.81 ? bothFracItem() : r < 0.92 ? xDenItem() : lcdMc(); } },
   ],
   cats: {
     'move-no-flip': 'מספר עבר לאגף השני בלי פעולה הפוכה ($x + 5 = 12$ הפך ל־$x = 17$)',

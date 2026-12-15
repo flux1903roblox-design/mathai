@@ -166,6 +166,9 @@
 }
 .help-sent { display: flex; flex-direction: column; gap: var(--s3); }
 .help-sent-line { margin: 0; font-weight: 700; font-size: var(--t-md); line-height: var(--lh-md); }
+/* the joke before practice (components/lesson/JokeSheet.jsx): the punchline in מדי's blue, rising in once */
+.joke-line { margin: 0; padding: var(--s3) var(--s4); border-radius: var(--r-m); background: var(--select-tint); color: var(--select-ink); font-weight: 700; font-size: var(--t-md); line-height: var(--lh-md); animation: t-box-in var(--duration-fast) var(--ease-smooth-out); }
+@media (prefers-reduced-motion: reduce) { .joke-line { animation: none; } }
 .answer-frac { display: inline-flex; flex-direction: column; align-items: stretch; gap: 3px; }
 .answer-frac-bar { display: block; height: 3px; border-radius: 2px; background: var(--ink); }
 .answer-partial { color: var(--brand-d); font-weight: 600; }
