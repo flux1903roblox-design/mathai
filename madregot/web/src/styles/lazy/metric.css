@@ -1,0 +1,15 @@
+/* components/Metric.jsx's own rules (v7): Bevel's metric cards, loaded with the screens that show them (the stair page,
+   the profile, the end of a lesson), out of the first load (COUNCIL2-20). */
+/* metric cards (Bevel's "Resting HR"): a small label with its icon, a hairline, a big number and a small grey unit */
+.metric { background: var(--surface); border-radius: var(--r-card); box-shadow: var(--shadow-card); display: flex; flex-direction: column; min-width: 0; padding: 0; text-decoration: none; color: var(--ink); overflow: hidden; }
+.metric-label { display: flex; align-items: center; gap: 6px; padding: 12px 16px 10px; border-bottom: 1px solid var(--rule); color: var(--ink-2); font-size: 0.9375rem; font-weight: 600; }
+.metric-label svg { flex: none; color: var(--ink-3); }
+.metric-value { display: flex; align-items: baseline; gap: 4px; padding: 12px 16px 14px; }
+.metric-num { font-size: var(--t-num); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
+.metric-unit { font-size: var(--t-unit); color: var(--ink-2); font-weight: 600; }
+.metric-status { margin-inline-start: auto; align-self: center; font-size: 0.875rem; font-weight: 700; }
+.metric.tone-good { --tone: var(--good-ink); } .metric.tone-day { --tone: var(--day-ink); } .metric.tone-week { --tone: var(--week-ink); } .metric.tone-ai { --tone: var(--ai-ink); } .metric.tone-unit { --tone: var(--c-ink, var(--brand-d)); }
+.metric-status, .metric .tone { color: var(--tone, var(--ink-2)); }
+.metric-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.metric[href] { transition: scale var(--duration-squash) var(--ease-spring); }
+.metric[href]:active { scale: var(--squash-soft); }

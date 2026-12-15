@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-type="service" data-radius="soft" data-buttons="block" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שלט: אתרים לעסקים קטנים בישראל</title>
+<meta name="description" content="דף עסק למספרות, לאינסטלטורים, לחשמלאים, למורים פרטיים ולקליניקות, מוכן תוך 3 ימי עבודה. קודם שולחים לכם אתר לדוגמה של העסק שלכם, בחינם.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="שלט: אתרים לעסקים קטנים בישראל">
+<meta property="og:description" content="דף עסק מוכן תוך 3 ימי עבודה, ואתר לדוגמה של העסק שלכם בחינם לפני שמחליטים.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#cbe4f2">
+<!-- <link rel="canonical" href="https://DOMAIN/"> : fill in once the domain is registered (see the placeholder list in <body>) -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the dealt pairing (Source Serif 4 / Libre Franklin) has no Hebrew letters: the same roles in Hebrew faces,
+     a classic serif for headings (Frank Ruhl Libre) and a plain sans for text (Assistant), with Hebrew system fallbacks -->
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400&family=Assistant:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #cbe4f2; --p-surface: #bcdcee; --p-ink: #0a0a0a; --p-muted: #44606e;
+  --p-accent: #b0298f; --p-accent-ink: #ffffff; --p-action: #b0298f; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #151616; --p-inv-ink: #cbe4f2; --p-inv-muted: #79878f;
+  --p-inv-accent: #b0298f; --p-inv-accent-ink: #ffffff; --p-inv-action: #b0298f; --p-inv-action-ink: #ffffff;
+  --font-display: "Frank Ruhl Libre", "David Libre", "Times New Roman", David, serif;
+  --font-text: "Assistant", "Arial Hebrew", Arial, "Segoe UI", sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --display-tracking-xl: -0.026em;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<!-- page CSS: the right-to-left mirror of the kit's few one-sided rules, and what sits inside the visuals
+     (the phone frame and the three example sites, drawn in HTML) -->
+<style>
+  /* right to left: the kit's one-sided rules, mirrored */
+  [dir="rtl"] .skip-link { left: auto; right: max(var(--gut), (100% - var(--container)) / 2); }
+  [dir="rtl"] .rows__value { text-align: left; }
+  [dir="rtl"] .footer .nav__logo .mark, [dir="rtl"] .nav__logo .mark { margin-right: 0; margin-left: 0.18em; }
+  @media (max-width: 1023px) {
+    [dir="rtl"] .nav:not(.is-open) .nav__actions { margin-left: 0; margin-right: auto; }
+    [dir="rtl"] :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle,
+    [dir="rtl"] .nav__toggle { margin-left: 0; margin-right: auto; }
+    [dir="rtl"] .nav:not(.is-open) .nav__actions + .nav__toggle { margin-right: 0; }
+  }
+  [dir="rtl"] .link::after { content: "\2190"; }
+  @media (hover: hover) and (pointer: fine) { [dir="rtl"] .link:hover::after { transform: translateX(-3px); } }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+
+  /* the phone: its own container, so everything inside is sized from its width */
+  .phone { container-type: inline-size; width: var(--pw, 300px); flex: none; }
+  .phone__body { position: relative; aspect-ratio: 9 / 19.5; padding: 3cqw; border-radius: 14cqw; background: #17191b; }
+  .phone__body::before { content: ""; position: absolute; z-index: 3; top: 5.4cqw; left: 50%; width: 26cqw; height: 6.6cqw; margin-left: -13cqw; border-radius: 99px; background: #17191b; }
+  .phone__screen { position: relative; height: 100%; overflow: hidden; border-radius: 11cqw; direction: rtl; text-align: right;
+                   font-family: var(--font-text); font-size: 4.2cqw; line-height: 1.45; }
+  .phone__screen p, .phone__screen ul { margin: 0; padding: 0; list-style: none; }
+
+  /* the example sites: one recipe, three trades, each in its own colours */
+  .ex { height: 100%; display: flex; flex-direction: column; gap: 5cqw; padding: 15cqw 6cqw 6cqw; background: var(--ex-bg); color: var(--ex-ink); }
+  .ex--barber { --ex-bg: #161514; --ex-ink: #f2ece1; --ex-muted: #c7bfb2; --ex-acc: #d3ab62; --ex-acc-ink: #161514; --ex-line: rgba(242,236,225,.18); --ex-card: #23211f; }
+  .ex--plumber { --ex-bg: #ffffff; --ex-ink: #10213d; --ex-muted: #475672; --ex-acc: #ffc629; --ex-acc-ink: #10213d; --ex-line: rgba(16,33,61,.14); --ex-card: #eef3fb; --ex-band: #0b3d91; }
+  .ex--tutor { --ex-bg: #f6f3ea; --ex-ink: #1d2b24; --ex-muted: #4c5a52; --ex-acc: #2c7a52; --ex-acc-ink: #ffffff; --ex-line: rgba(29,43,36,.16); --ex-card: #ebe6d7; }
+  .ex__head { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; }
+  .ex__logo { font-family: var(--font-display); font-size: 6.4cqw; line-height: 1.1; }
+  .ex__tag { flex: none; padding: 1cqw 3cqw; border: 1px solid currentColor; border-radius: 99px; font-size: 3.3cqw; font-weight: 500; }
+  .ex__kicker { font-size: 3.6cqw; color: var(--ex-muted); }
+  .ex__title { font-family: var(--font-display); font-size: 9.6cqw; line-height: 1.08; letter-spacing: -0.01em; }
+  .ex__title--sans { font-family: var(--font-text); font-weight: 500; font-size: 8.4cqw; line-height: 1.12; }
+  .ex__btns { display: grid; gap: 2.4cqw; }
+  .ex__btn { display: flex; align-items: center; justify-content: center; height: 11.5cqw; border-radius: 2.4cqw; background: var(--ex-acc); color: var(--ex-acc-ink); font-weight: 500; font-size: 4cqw; }
+  .ex__btn--line { background: none; color: var(--ex-ink); border: 1px solid var(--ex-line); }
+  .ex__h2 { font-weight: 500; font-size: 4.6cqw; margin-bottom: 2cqw !important; }
+  .ex__rows li { display: flex; justify-content: space-between; gap: 3cqw; padding: 2.2cqw 0; border-bottom: 1px solid var(--ex-line); }
+  .ex__rows li > :last-child { color: var(--ex-muted); }
+  .ex__map { position: relative; height: 30cqw; border-radius: 3cqw; background: var(--ex-card); overflow: hidden; }
+  .ex__map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ex__band { margin: -15cqw -6cqw 0; padding: 15cqw 6cqw 5cqw; background: var(--ex-band); color: #ffffff; display: grid; gap: 4cqw; }
+  .ex__call { flex: none; display: inline-flex; align-items: center; height: 9cqw; padding: 0 4cqw; border-radius: 99px; background: var(--ex-acc); color: var(--ex-acc-ink); font-weight: 500; font-size: 3.8cqw; }
+  .ex__tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4cqw; }
+  .ex__tiles li { padding: 3.2cqw; border-radius: 2.4cqw; background: var(--ex-card); font-weight: 500; font-size: 3.8cqw; line-height: 1.3; }
+  .ex__chips { display: flex; flex-wrap: wrap; gap: 2cqw; }
+  .ex__chips li { padding: 1.4cqw 3.2cqw; border-radius: 99px; border: 1px solid var(--ex-line); font-size: 3.6cqw; }
+  .ex__price { display: flex; align-items: baseline; justify-content: space-between; padding: 3.6cqw; border-radius: 2.4cqw; background: var(--ex-card); }
+  .ex__price strong { font-family: var(--font-display); font-weight: 400; font-size: 7.6cqw; }
+  .ex__q { padding: 2.4cqw 0; border-bottom: 1px solid var(--ex-line); }
+  .ex__q b { display: block; font-weight: 500; }
+
+  /* the chat: the studio's own two messages, how a free example site arrives */
+  .chat { height: 100%; display: flex; flex-direction: column; background: #e9eef0; color: #14181a; }
+  .chat__head { display: flex; align-items: center; gap: 3cqw; padding: 15cqw 5cqw 3.6cqw; background: #f7f9fa; border-bottom: 1px solid rgba(20,24,26,.1); }
+  .chat__av { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2.5 21.5V12a9.5 9.5 0 0 1 19 0v9.5h-6V12a3.5 3.5 0 0 0-7 0v9.5z'/%3E%3C/svg%3E"); flex: none; display: grid; place-items: center; width: 10cqw; height: 10cqw; border-radius: 99px; background: var(--p-ink); }
+  .chat__av::before { content: ""; width: 5cqw; height: 5cqw; background: #cbe4f2; -webkit-mask: var(--mark) center / contain no-repeat; mask: var(--mark) center / contain no-repeat; }
+  .chat__name { font-weight: 500; font-size: 4.4cqw; line-height: 1.2; }
+  .chat__sub { font-size: 3.3cqw; color: #4a5458; }
+  .chat__body { display: grid; gap: 3.2cqw; padding: 5cqw; align-content: start; }
+  .chat__msg { justify-self: start; max-width: 82%; padding: 3cqw 3.6cqw; border-radius: 4cqw 4cqw 4cqw 1cqw; background: #d8f1e2; font-size: 4cqw; line-height: 1.4; }
+  .chat__msg--card { padding: 1.6cqw; }
+  .chat__card { display: grid; gap: 0; border-radius: 3cqw; overflow: hidden; background: #ffffff; }
+  .chat__thumb { display: flex; align-items: flex-end; height: 30cqw; padding: 3cqw; background: #161514; color: #d3ab62; font-family: var(--font-display); font-size: 7cqw; line-height: 1; }
+  .chat__card p { padding: 2.4cqw 3cqw 0; font-size: 3.6cqw; }
+  .chat__card p.chat__url { padding-bottom: 2.4cqw; color: #4a5458; font-size: 3.3cqw; }
+  .chat__note { padding: 2.4cqw 2.4cqw 1.2cqw; }
+
+  /* the hero's picture: one example site in a phone, cut by the frame's foot */
+  /* every phone stands in a stage, centred, its foot cut by the frame and faded (cards.md, Edges and fades) */
+  .stage > .phone { left: 50%; transform: translateX(-50%); top: var(--s-6); }
+  .hero__media > .stage > .phone { --pw: min(360px, 64%); top: clamp(24px, 4vw, 56px); }
+  /* the examples: three tiles, each a phone in a frame, cut by the frame's foot */
+  .ex-tile { display: grid; gap: var(--s-2); align-content: start; }
+  .ex-tile > h3 { font: 500 var(--t-card)/1.3 var(--font-text); }
+  .ex-tile > .frame { --ratio: 100%; margin-top: var(--s-5); align-items: flex-start; padding: 0; }
+  .ex-tile > .frame > .stage > .phone { --pw: min(260px, 66%); }
+  @media (min-width: 1024px) { .ex-tile > p { min-height: 2lh; } }
+  @media (min-width: 640px) and (max-width: 1023px) { .ex-tile > p { min-height: 3lh; } }
+  /* a tablet keeps the three side by side (a full row, one screen), the phones taller in their frames */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #examples .grid > .ex-tile { grid-column: auto / span 4; }
+    #examples .ex-tile > .frame { --ratio: 150%; }
+    #examples .ex-tile > .frame > .stage > .phone { --pw: 76%; }
+  }
+  @media (max-width: 639px) { .ex-tile > .frame { --ratio: 80%; } }
+  /* how it works: the chat phone in the split's frame */
+  #steps .frame { --ratio: 100%; align-items: flex-start; padding-bottom: 0; }
+  #steps .frame > .stage > .phone { --pw: min(340px, 64%); top: clamp(24px, 4vw, 48px); }
+  #steps .steps { display: grid; gap: var(--s-5); margin: 0; padding: 0; list-style: none; }
+  #steps .steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2) var(--s-4); }
+  #steps .steps h3 { font: 500 var(--t-card)/1.3 var(--font-text); }
+  #steps .steps p { grid-column: 2; }
+  #steps .steps-call { margin-top: var(--s-6); }
+  @media (max-width: 639px) { #steps .frame { --ratio: 130%; } }
+  /* a tablet reads it as two screens: the steps, then the chat (the .g2 rows of layout-v4.md) */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #steps { --h: 2; }
+    #steps > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+    #steps .frame { height: 100%; }
+  }
+  /* prices: the two groups of rows */
+  #prices .rows small { display: block; margin-top: var(--s-1); font-size: var(--t-body); line-height: 1.5; font-weight: 400; color: var(--ink); }
+  #prices .group-h { font: 500 var(--t-card)/1.3 var(--font-text); margin-bottom: var(--s-4); }
+  #prices .note { margin-top: var(--s-5); max-width: 46ch; }
+  @media (min-width: 1024px) and (max-width: 1279px) { #prices .grid > .span-5 { grid-column: auto / span 6; } }
+</style>
+</head>
+<body>
+<!-- type: service (people are hired to build something)
+     deal: hero split, nav nav-centre, close close-photo dealt, re-dealt as the head row of close-word without the name
+     (no photograph to show), footer footer-visit dealt, re-dealt to footer-columns (no door to visit), rhythm space,
+     buttons block, mark arc, palette sky-sand, type source-serif set in Hebrew faces (Frank Ruhl Libre / Assistant),
+     grounds none (kind other: flat colour)
+     moments: word-highlight in #statement (pinned-chapters was dealt first and dealt again: its kit CSS keeps the
+     chapters not yet reached at opacity 0, and the brief wants the example sites as live HTML, so their words would
+     stay hidden; the three examples stand side by side instead)
+     photographs: none (the photo search could not reach Wikimedia Commons from this machine; the library holds no
+     barber, plumber or tutor): the example sites work with type and colour alone.
+
+     THE NAME: "שלט" is a working name. It appears only in: <title>, og:title (both above), the nav logo and the
+     footer logo on this page, and the same three spots in accessibility.html. Change it there.
+
+     PLACEHOLDERS TO FILL before the page goes live (search for data-fill or the capitals):
+     1. PHONE_NUMBER  the parent's mobile number, written twice per link type:
+          tel:PHONE_NUMBER      as +9725XXXXXXXX (hero, footer, accessibility.html)
+          wa.me/PHONE_NUMBER    as 9725XXXXXXXX, digits only, no + and no leading 0 (nav button, hero, close,
+                                footer, phone bar, accessibility.html)
+     2. "שם העסק הרשום" (data-fill="business-name")  the osek patur's registered business name, footer legal row
+          here and in accessibility.html
+     3. accessibility.html: the accessibility contact's name (data-fill="a11y-contact") and e-mail
+          (mailto:negishut@shelet.example, data-fill="a11y-email")
+     4. DOMAIN  the canonical link and an absolute og:image URL, once the domain is registered
+     No form on purpose: the page stores nobody's details. -->
+
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">דלגו לתוכן</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>שלט</a>
+    <nav class="nav__links" aria-label="ראשי">
+      <div class="nav__item"><a class="nav__link" href="#examples">דוגמאות</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="#prices">מחירים <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">בנייה</p>
+              <a href="#p-page">דף עסק<span>עמוד אחד, ‎₪1,200 לשלושת הלקוחות הראשונים</span></a>
+              <a href="#p-small">אתר קטן<span>עד 5 עמודים, ‎₪3,000</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">אחרי שהאתר באוויר</p>
+              <a href="#p-care">אחזקה<span>‎₪150 לחודש</span></a>
+              <a href="#p-extras">תוספות<span>פרופיל בגוגל וכרטיס QR</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#steps">תהליך</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="https://wa.me/PHONE_NUMBER?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" data-fill="phone">בקשו אתר לדוגמה</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="תפריט">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">אתרים לעסקים קטנים בישראל</h1>
+        <p class="hero__lead">דף עסק למספרות, לאינסטלטורים, לחשמלאים, למורים פרטיים ולקליניקות. קודם אתר לדוגמה של העסק שלכם, בחינם. אחר כך האתר מוכן תוך 3 ימי עבודה, ‎₪1,200 לשלושת הלקוחות הראשונים.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://wa.me/PHONE_NUMBER?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" data-fill="phone">בקשו אתר לדוגמה</a>
+          <a class="btn btn--secondary" href="tel:PHONE_NUMBER" data-fill="phone">התקשרו אלינו</a>
+        </div>
+      </div>
+      <div class="hero__media span-6 start-7" data-visual>
+        <div class="stage stage--fade-b"><div class="phone ui ui-phone" role="img" aria-label="אתר לדוגמה של מספרה בדויה, מספרת קו ישר, בטלפון: כפתור לקביעת תור בוואטסאפ, כפתור חיוג ומחירון">
+          <div class="phone__body"><div class="phone__screen">
+            <div class="ex ex--barber">
+              <div class="ex__head"><span class="ex__logo">קו ישר</span><span class="ex__tag">אתר לדוגמה</span></div>
+              <p class="ex__kicker">מספרה בתיאום מראש</p>
+              <p class="ex__title">תספורת וזקן, בלי לחכות בתור</p>
+              <div class="ex__btns"><span class="ex__btn">קביעת תור בוואטסאפ</span><span class="ex__btn ex__btn--line">חיוג למספרה</span></div>
+              <div>
+                <p class="ex__h2">מחירון</p>
+                <ul class="ex__rows"><li><span>תספורת גבר</span><span class="ltr">₪70</span></li><li><span>תספורת ילד</span><span class="ltr">₪55</span></li><li><span>עיצוב זקן</span><span class="ltr">₪40</span></li><li><span>תספורת וזקן</span><span class="ltr">₪100</span></li></ul>
+              </div>
+            </div>
+          </div></div>
+        </div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section statement" id="statement" data-moment="word-highlight" aria-label="מה יש בדף עסק">
+    <div class="wrap">
+      <p class="t-label">מה יש בדף עסק</p>
+      <p class="mo-wh__text">מחירון, שעות פתיחה, מפה וכפתור וואטסאפ בעמוד אחד, כך שלקוח חדש יודע כמה זה עולה ומתי אתם פתוחים <strong>עוד לפני שהוא מתקשר</strong>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="examples" style="--hm: 2" aria-labelledby="examples-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="examples-h">שלושה אתרים לדוגמה</h2>
+        <p>המספרה, האינסטלטור והמורה כאן בדויים. האתרים בנויים כמו שנבנה את שלכם, קודם כול לטלפון.</p>
+      </div>
+      <div class="grid grid--top">
+        <div class="ex-tile span-4">
+          <h3>מספרה עם תור בוואטסאפ</h3>
+          <p>מחירון, שעות ומפה, וכפתור שפותח וואטסאפ עם הודעה מוכנה לקביעת תור.</p>
+          <div class="frame" data-visual>
+<div class="stage stage--fade-b"><div class="phone ui ui-phone" role="img" aria-label="אתר לדוגמה של מספרה בדויה בטלפון: מחירון, שעות פתיחה ומפה">
+<div class="phone__body"><div class="phone__screen">
+<div class="ex ex--barber">
+<div class="ex__head"><span class="ex__logo">קו ישר</span><span class="ex__tag">אתר לדוגמה</span></div>
+<div>
+<p class="ex__h2">מחירון</p>
+<ul class="ex__rows"><li><span>תספורת גבר</span><span class="ltr">₪70</span></li><li><span>תספורת ילד</span><span class="ltr">₪55</span></li><li><span>עיצוב זקן</span><span class="ltr">₪40</span></li><li><span>תספורת וזקן</span><span class="ltr">₪100</span></li></ul>
+</div>
+<div>
+<p class="ex__h2">שעות פתיחה</p>
+<ul class="ex__rows"><li><span>ראשון עד חמישי</span><span class="ltr">9:00–20:00</span></li><li><span>שישי</span><span class="ltr">8:00–14:00</span></li><li><span>שבת</span><span>סגור</span></li></ul>
+</div>
+<div class="ex__map"><svg viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40h300M0 92h300M70 0v120M190 0v120M250 0l-60 120" stroke="#3a3632" stroke-width="7" fill="none"/><circle cx="190" cy="66" r="9" fill="#d3ab62"/></svg></div>
+<span class="ex__btn">קביעת תור בוואטסאפ</span>
+</div>
+</div></div>
+</div></div>
+          </div>
+        </div>
+        <div class="ex-tile span-4">
+          <h3>אינסטלטור עם כפתור חיוג</h3>
+          <p>סוגי העבודות ואזורי השירות, וכפתור חיוג בראש המסך.</p>
+          <div class="frame" data-visual>
+<div class="stage stage--fade-b"><div class="phone ui ui-phone" role="img" aria-label="אתר לדוגמה של אינסטלטור בדוי בטלפון: כפתור חיוג בראש המסך, סוגי עבודות ואזורי שירות">
+<div class="phone__body"><div class="phone__screen">
+<div class="ex ex--plumber">
+<div class="ex__band">
+<div class="ex__head"><span class="ex__logo">אינסטלטור השכונה</span><span class="ex__call">חיוג</span></div>
+<p class="ex__title ex__title--sans">סתימות, נזילות ודודי שמש</p>
+<span class="ex__tag" style="justify-self: start">אתר לדוגמה</span>
+</div>
+<div>
+<p class="ex__h2">עבודות נפוצות</p>
+<ul class="ex__tiles"><li>פתיחת סתימות</li><li>איתור נזילות</li><li>החלפת ברזים</li><li>תיקון דודי שמש</li></ul>
+</div>
+<div>
+<p class="ex__h2">אזורי שירות</p>
+<ul class="ex__chips"><li>מרכז העיר</li><li>השכונות הצפוניות</li><li>אזור התעשייה</li></ul>
+</div>
+<span class="ex__btn">שליחת תמונה של התקלה בוואטסאפ</span>
+</div>
+</div></div>
+</div></div>
+          </div>
+        </div>
+        <div class="ex-tile span-4">
+          <h3>מורה פרטי למתמטיקה</h3>
+          <p>כיתות, מחיר לשיעור, שעות פנויות ושאלות של הורים.</p>
+          <div class="frame" data-visual>
+<div class="stage stage--fade-b"><div class="phone ui ui-phone" role="img" aria-label="אתר לדוגמה של מורה פרטי למתמטיקה, בדוי, בטלפון: כיתות, מחיר לשיעור, שעות פנויות ושאלות של הורים">
+<div class="phone__body"><div class="phone__screen">
+<div class="ex ex--tutor">
+<div class="ex__head"><span class="ex__logo">מתמטיקה בגובה העיניים</span><span class="ex__tag">אתר לדוגמה</span></div>
+<p class="ex__title">שיעורים פרטיים במתמטיקה לכיתות ז׳ עד י״ב</p>
+<p class="ex__kicker">הכנה לבגרות ב־3, 4 ו־5 יחידות</p>
+<div class="ex__price"><span>שיעור של 60 דקות</span><strong class="ltr">₪160</strong></div>
+<div>
+<p class="ex__h2">שעות פנויות השבוע</p>
+<ul class="ex__chips"><li>ראשון 16:00</li><li>שלישי 17:30</li><li>רביעי 18:00</li></ul>
+</div>
+<div>
+<p class="ex__h2">שאלות של הורים</p>
+<p class="ex__q"><b>איפה השיעור?</b>בבית התלמיד או בזום.</p>
+</div>
+<span class="ex__btn">תיאום שיעור ראשון</span>
+</div>
+</div></div>
+</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="prices" aria-labelledby="prices-h">
+    <div class="wrap grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="prices-h">מחירים</h2>
+          <p>אנחנו עוסק פטור, ולכן אין מע״מ: המחיר שכתוב הוא המחיר הסופי.</p>
+        </div>
+        <h3 class="group-h">בנייה ואחזקה</h3>
+        <ul class="rows">
+          <li id="p-page"><span class="rows__name">דף עסק<small>עמוד אחד: מי אתם, שירותים, תמונות, שעות, מפה וכפתורי וואטסאפ ושיחה. מוכן תוך 3 ימי עבודה מקבלת החומרים, עם 2 סבבי שינויים. המחיר לשלושת הלקוחות הראשונים; אחר כך ‎₪1,800.</small></span><span class="rows__value ltr">₪1,200</span></li>
+          <li id="p-small"><span class="rows__name">אתר קטן<small>עד 5 עמודים, וכל מה שיש בדף עסק. מוכן תוך שבוע מקבלת החומרים, עם 2 סבבי שינויים.</small></span><span class="rows__value ltr">₪3,000</span></li>
+          <li id="p-care"><span class="rows__name">אחזקה<small>אחסון, בדיקה שהאתר עובד, עד 2 שינויים קטנים בחודש והודעה קצרה אליכם בכל חודש. ביטול בהודעה של 30 יום מראש.</small></span><span class="rows__value">‎₪150 לחודש</span></li>
+        </ul>
+      </div>
+      <div class="span-6 start-7">
+        <h3 class="group-h">תוספות</h3>
+        <ul class="rows">
+          <li id="p-extras"><span class="rows__name">סידור פרופיל העסק בגוגל</span><span class="rows__value ltr">₪300</span></li>
+          <li><span class="rows__name">כרטיס QR מודפס<small>מבקש מהלקוחות שלכם לכתוב ביקורת בגוגל.</small></span><span class="rows__value ltr">₪99</span></li>
+        </ul>
+        <p class="note">הדומיין, כתובת האתר, נרשם על שמכם, ואתם משלמים את העלות שלו.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section g2m" id="steps" aria-labelledby="steps-h">
+    <div class="wrap grid">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="steps-h">שלושה שלבים עד שהאתר באוויר</h2>
+          <p>משלמים רק אחרי שראיתם את האתר לדוגמה ואישרתם אותו.</p>
+        </div>
+        <ol class="steps">
+          <li><span class="step-num">1</span><h3>שיחה קצרה</h3><p>בטלפון או בוואטסאפ: מה העסק עושה, איפה, מתי הוא פתוח ואילו תמונות יש לכם.</p></li>
+          <li><span class="step-num">2</span><h3>אתר לדוגמה של העסק שלכם</h3><p>אנחנו בונים אותו ושולחים לכם קישור. בחינם.</p></li>
+          <li><span class="step-num">3</span><h3>אישור ותשלום של חצי</h3><p>מאשרים ומשלמים חצי מהמחיר, והאתר באוויר תוך 3 ימי עבודה.</p></li>
+        </ol>
+        <p class="steps-call"><a class="link" href="tel:PHONE_NUMBER" data-fill="phone">התקשרו אלינו</a></p>
+      </div>
+      <div class="frame frame--split span-6 start-7" data-visual>
+        <div class="stage stage--fade-b"><div class="phone ui ui-phone" role="img" aria-label="שיחת וואטסאפ בטלפון: אנחנו מבקשים את פרטי העסק ושולחים קישור לאתר לדוגמה">
+          <div class="phone__body"><div class="phone__screen">
+            <div class="chat">
+              <div class="chat__head"><span class="chat__av" aria-hidden="true"></span><span><span class="chat__name" style="display:block">סטודיו לאתרים</span><span class="chat__sub">וואטסאפ</span></span></div>
+              <div class="chat__body">
+                <p class="chat__msg">שלום! כדי להכין אתר לדוגמה, שלחו לנו את שם העסק, השירותים והמחירים, השעות ותמונות אם יש.</p>
+                <div class="chat__msg chat__msg--card">
+                  <div class="chat__card"><span class="chat__thumb">קו ישר</span><p>מספרת קו ישר: אתר לדוגמה</p><p class="chat__url">קישור לצפייה בטלפון</p></div>
+                  <p class="chat__note">הנה האתר לדוגמה. אם הוא מתאים לכם, ממשיכים משם.</p>
+                </div>
+              </div>
+            </div>
+          </div></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer closing g2m" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">אתר לדוגמה של העסק שלכם, בחינם</h2><p class="t-lead">שיחה קצרה בטלפון או בוואטסאפ, ותקבלו קישור לאתר לדוגמה של העסק שלכם.</p></div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://wa.me/PHONE_NUMBER?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" data-fill="phone">בקשו אתר לדוגמה</a>
+          <a class="btn btn--secondary" href="tel:PHONE_NUMBER" data-fill="phone">התקשרו אלינו</a>
+        </div>
+      </div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>שלט</a>
+          <p class="footer__lede">דפי עסק ואתרים קטנים לעסקים מקומיים</p>
+        </div>
+        <div class="span-2 footer__col"><h3>דוגמאות</h3><ul><li><a href="#examples">שלושה אתרים לדוגמה</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>מחירים</h3><ul><li><a href="#p-page">דף עסק</a></li><li><a href="#p-small">אתר קטן</a></li><li><a href="#p-care">אחזקה</a></li><li><a href="#p-extras">תוספות</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>תהליך</h3><ul><li><a href="#steps">שלושה שלבים</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>יצירת קשר</h3><ul><li><a href="https://wa.me/PHONE_NUMBER" data-fill="phone">וואטסאפ</a></li><li><a href="tel:PHONE_NUMBER" data-fill="phone">טלפון</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 <span data-fill="business-name">שם העסק הרשום</span>, עוסק פטור</span>
+        <a href="accessibility.html">הצהרת נגישות</a>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="פעולה מהירה">
+  <a class="btn btn--primary" href="https://wa.me/PHONE_NUMBER?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A7%D7%91%D7%9C%20%D7%90%D7%AA%D7%A8%20%D7%9C%D7%93%D7%95%D7%92%D7%9E%D7%94%20%D7%A9%D7%9C%20%D7%94%D7%A2%D7%A1%D7%A7%20%D7%A9%D7%9C%D7%99" data-fill="phone">בקשו אתר לדוגמה</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body>
+</html>

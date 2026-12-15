@@ -1,0 +1,134 @@
+{
+  "lv": 1,
+  "focus": "Present tense",
+  "titleVoc": "קָפֶה בַּבֹּקֶר",
+  "titlePlain": "קפה בבוקר",
+  "titleEn": "Coffee in the Morning",
+  "paragraphs": [
+    {
+      "voc": "דָּנָה גָּרָה בְּתֵל אָבִיב. כָּל בֹּקֶר הִיא הוֹלֶכֶת לְבֵית קָפֶה לְיַד הַבַּיִת.",
+      "plain": "דנה גרה בתל אביב. כל בוקר היא הולכת לבית קפה ליד הבית.",
+      "en": "Dana lives in Tel Aviv. Every morning she goes to a café near her home."
+    },
+    {
+      "voc": "\"בֹּקֶר טוֹב,\" אוֹמֵר יוֹסִי, הַמּוֹכֵר. \"מָה אַתְּ רוֹצָה הַיּוֹם?\"",
+      "plain": "\"בוקר טוב,\" אומר יוסי, המוכר. \"מה את רוצה היום?\"",
+      "en": "\"Good morning,\" says Yossi, the man behind the counter. \"What would you like today?\""
+    },
+    {
+      "voc": "\"קָפֶה הָפוּךְ, בְּבַקָּשָׁה,\" אוֹמֶרֶת דָּנָה. \"וְגַם עוּגָה קְטַנָּה.\"",
+      "plain": "\"קפה הפוך, בבקשה,\" אומרת דנה. \"וגם עוגה קטנה.\"",
+      "en": "\"A cappuccino, please,\" says Dana. \"And a small cake too.\""
+    },
+    {
+      "voc": "\"עִם סֻכָּר?\"",
+      "plain": "\"עם סוכר?\"",
+      "en": "\"With sugar?\""
+    },
+    {
+      "voc": "\"לֹא, תּוֹדָה. בְּלִי סֻכָּר.\"",
+      "plain": "\"לא, תודה. בלי סוכר.\"",
+      "en": "\"No, thank you. No sugar.\""
+    },
+    {
+      "voc": "דָּנָה יוֹשֶׁבֶת לְיַד הַחַלּוֹן. הִיא שׁוֹתָה קָפֶה וְקוֹרֵאת סֵפֶר. בַּחוּץ יֵשׁ שֶׁמֶשׁ, וַאֲנָשִׁים הוֹלְכִים לָעֲבוֹדָה.",
+      "plain": "דנה יושבת ליד החלון. היא שותה קפה וקוראת ספר. בחוץ יש שמש, ואנשים הולכים לעבודה.",
+      "en": "Dana sits by the window. She drinks her coffee and reads a book. Outside the sun is shining, and people are walking to work."
+    },
+    {
+      "voc": "\"כַּמָּה זֶה עוֹלֶה?\" שׁוֹאֶלֶת דָּנָה.",
+      "plain": "\"כמה זה עולה?\" שואלת דנה.",
+      "en": "\"How much is it?\" asks Dana."
+    },
+    {
+      "voc": "\"עֶשְׂרִים וּשְׁמוֹנָה שְׁקָלִים,\" אוֹמֵר יוֹסִי.",
+      "plain": "\"עשרים ושמונה שקלים,\" אומר יוסי.",
+      "en": "\"Twenty-eight shekels,\" says Yossi."
+    },
+    {
+      "voc": "דָּנָה מְשַׁלֶּמֶת וְאוֹמֶרֶת: \"תּוֹדָה, יוֹסִי. לְהִתְרָאוֹת מָחָר!\"",
+      "plain": "דנה משלמת ואומרת: \"תודה, יוסי. להתראות מחר!\"",
+      "en": "Dana pays and says: \"Thanks, Yossi. See you tomorrow!\""
+    },
+    {
+      "voc": "\"לְהִתְרָאוֹת, דָּנָה. יוֹם טוֹב!\"",
+      "plain": "\"להתראות, דנה. יום טוב!\"",
+      "en": "\"See you, Dana. Have a good day!\""
+    }
+  ],
+  "vocab": [
+    {
+      "he": "בֵּית קָפֶה",
+      "tr": "bet kafe",
+      "en": "café"
+    },
+    {
+      "he": "לְיַד",
+      "tr": "le-yad",
+      "en": "next to, near"
+    },
+    {
+      "he": "מוֹכֵר",
+      "tr": "mokher",
+      "en": "seller, shop assistant"
+    },
+    {
+      "he": "קָפֶה הָפוּךְ",
+      "tr": "kafe hafukh",
+      "en": "cappuccino (literally \"upside-down coffee\")"
+    },
+    {
+      "he": "עוּגָה",
+      "tr": "uga",
+      "en": "cake"
+    },
+    {
+      "he": "בְּלִי",
+      "tr": "bli",
+      "en": "without"
+    },
+    {
+      "he": "חַלּוֹן",
+      "tr": "khalon",
+      "en": "window"
+    },
+    {
+      "he": "בַּחוּץ",
+      "tr": "ba-khuts",
+      "en": "outside"
+    },
+    {
+      "he": "כַּמָּה זֶה עוֹלֶה?",
+      "tr": "kama ze ole?",
+      "en": "How much does it cost?"
+    },
+    {
+      "he": "מְשַׁלֶּמֶת",
+      "tr": "meshalemet",
+      "en": "pays (she)"
+    },
+    {
+      "he": "לְהִתְרָאוֹת",
+      "tr": "lehitraot",
+      "en": "see you, goodbye"
+    }
+  ],
+  "questions": [
+    {
+      "q": "איפה דנה גרה?",
+      "a": "בתל אביב."
+    },
+    {
+      "q": "מה דנה רוצה?",
+      "a": "קפה הפוך ועוגה קטנה."
+    },
+    {
+      "q": "דנה שותה קפה עם סוכר?",
+      "a": "לא, בלי סוכר."
+    },
+    {
+      "q": "כמה דנה משלמת?",
+      "a": "עשרים ושמונה שקלים."
+    }
+  ]
+}

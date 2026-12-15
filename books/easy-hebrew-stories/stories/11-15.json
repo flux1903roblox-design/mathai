@@ -1,0 +1,431 @@
+[
+  {
+    "lv": 3,
+    "focus": "Future tense, making plans",
+    "titleVoc": "מָה נַעֲשֶׂה בְּשַׁבָּת?",
+    "titlePlain": "מה נעשה בשבת?",
+    "titleEn": "What Shall We Do on Saturday?",
+    "paragraphs": [
+      {
+        "voc": "\"מָה נַעֲשֶׂה בְּשַׁבָּת?\" שָׁאֲלָה גָּלִי אֶת בֶּן הַזּוּג שֶׁלָּהּ, אִיתַי.",
+        "plain": "\"מה נעשה בשבת?\" שאלה גלי את בן הזוג שלה, איתי.",
+        "en": "\"What shall we do on Saturday?\" Gali asked her partner, Itai."
+      },
+      {
+        "voc": "\"נִסַּע לַצָּפוֹן,\" אָמַר אִיתַי. \"נָקוּם מֻקְדָּם, נְטַיֵּל לְיַד הַנַּחַל וְנֹאכַל אֲרוּחַת צָהֳרַיִם בַּטֶּבַע.\"",
+        "plain": "\"ניסע לצפון,\" אמר איתי. \"נקום מוקדם, נטייל ליד הנחל ונאכל ארוחת צהריים בטבע.\"",
+        "en": "\"We'll drive up north,\" said Itai. \"We'll get up early, walk by the stream and eat lunch outdoors.\""
+      },
+      {
+        "voc": "\"רַעְיוֹן מְצֻיָּן! אֲנִי אָכִין סָלָטִים, וְאַתָּה תִּקְנֶה פִּתּוֹת וְחוּמוּס.\"",
+        "plain": "\"רעיון מצוין! אני אכין סלטים, ואתה תקנה פיתות וחומוס.\"",
+        "en": "\"Great idea! I'll make salads, and you'll buy pitas and hummus.\""
+      },
+      {
+        "voc": "\"וּמִי יָבִיא אֶת הַקָּפֶה?\" שָׁאַל אִיתַי.",
+        "plain": "\"ומי יביא את הקפה?\" שאל איתי.",
+        "en": "\"And who will bring the coffee?\" asked Itai."
+      },
+      {
+        "voc": "\"אֲנִי אָבִיא,\" אָמְרָה גָּלִי. \"בְּלִי קָפֶה אֲנִי לֹא אָקוּם.\"",
+        "plain": "\"אני אביא,\" אמרה גלי. \"בלי קפה אני לא אקום.\"",
+        "en": "\"I will,\" said Gali. \"Without coffee I won't get up.\""
+      },
+      {
+        "voc": "בְּיוֹם שִׁשִּׁי בָּעֶרֶב גָּלִי בָּדְקָה אֶת הַתַּחֲזִית בַּטֶּלֶפוֹן. \"אוֹי. מָחָר יֵרֵד גֶּשֶׁם כָּל הַיּוֹם.\"",
+        "plain": "ביום שישי בערב גלי בדקה את התחזית בטלפון. \"אוי. מחר ירד גשם כל היום.\"",
+        "en": "On Friday evening Gali checked the forecast on her phone. \"Oh no. Tomorrow it will rain all day.\""
+      },
+      {
+        "voc": "\"אָז מָה נַעֲשֶׂה?\" שָׁאַל אִיתַי.",
+        "plain": "\"אז מה נעשה?\" שאל איתי.",
+        "en": "\"So what shall we do?\" asked Itai."
+      },
+      {
+        "voc": "גָּלִי חָשְׁבָה רֶגַע. \"נִשָּׁאֵר בַּבַּיִת. נָכִין אֲרוּחַת בֹּקֶר גְּדוֹלָה, נִרְאֶה סֶרֶט וְנִשְׁתֶּה אֶת הַקָּפֶה עַל הַסַּפָּה.\"",
+        "plain": "גלי חשבה רגע. \"נישאר בבית. נכין ארוחת בוקר גדולה, נראה סרט ונשתה את הקפה על הספה.\"",
+        "en": "Gali thought for a moment. \"We'll stay at home. We'll make a big breakfast, watch a film and drink our coffee on the sofa.\""
+      },
+      {
+        "voc": "\"וּמָה עִם הַטִּיּוּל?\"",
+        "plain": "\"ומה עם הטיול?\"",
+        "en": "\"And what about the trip?\""
+      },
+      {
+        "voc": "\"הַנַּחַל לֹא יִבְרַח. נִסַּע בַּשַּׁבָּת הַבָּאָה, אִם תִּהְיֶה שֶׁמֶשׁ.\"",
+        "plain": "\"הנחל לא יברח. ניסע בשבת הבאה, אם תהיה שמש.\"",
+        "en": "\"The stream won't run away. We'll go next Saturday, if it's sunny.\""
+      },
+      {
+        "voc": "בְּשַׁבָּת בַּבֹּקֶר יָרַד גֶּשֶׁם חָזָק. גָּלִי וְאִיתַי יָשְׁבוּ עַל הַסַּפָּה עִם קָפֶה, וְהָיוּ מְרֻצִּים מְאֹד.",
+        "plain": "בשבת בבוקר ירד גשם חזק. גלי ואיתי ישבו על הספה עם קפה, והיו מרוצים מאוד.",
+        "en": "On Saturday morning it rained hard. Gali and Itai sat on the sofa with their coffee, and they were very pleased."
+      }
+    ],
+    "vocab": [
+      { "he": "נַעֲשֶׂה", "tr": "na'ase", "en": "we will do" },
+      { "he": "בֶּן זוּג", "tr": "ben zug", "en": "partner (m.)" },
+      { "he": "צָפוֹן", "tr": "tsafon", "en": "north" },
+      { "he": "נְטַיֵּל", "tr": "netayel", "en": "we will walk, hike" },
+      { "he": "נַחַל", "tr": "nakhal", "en": "stream" },
+      { "he": "טֶבַע", "tr": "teva", "en": "nature" },
+      { "he": "רַעְיוֹן", "tr": "ra'ayon", "en": "idea" },
+      { "he": "מְצֻיָּן", "tr": "metsuyan", "en": "excellent" },
+      { "he": "אָבִיא", "tr": "avi", "en": "I will bring" },
+      { "he": "תַּחֲזִית", "tr": "takhazit", "en": "forecast" },
+      { "he": "יֵרֵד גֶּשֶׁם", "tr": "yered geshem", "en": "it will rain" },
+      { "he": "נִשָּׁאֵר", "tr": "nisha'er", "en": "we will stay" },
+      { "he": "יִבְרַח", "tr": "yivrakh", "en": "will run away (he, it)" },
+      { "he": "מְרֻצִּים", "tr": "merutsim", "en": "pleased, happy (pl.)" }
+    ],
+    "questions": [
+      { "q": "לאן גלי ואיתי רוצים לנסוע?", "a": "לצפון." },
+      { "q": "מי יביא את הקפה?", "a": "גלי." },
+      { "q": "למה הם לא נוסעים בשבת?", "a": "כי יורד גשם." },
+      { "q": "מה הם עושים בשבת?", "a": "הם נשארים בבית ושותים קפה על הספה." }
+    ]
+  },
+  {
+    "lv": 3,
+    "focus": "Future tense and past tense",
+    "titleVoc": "מְסִבַּת הַפְתָּעָה",
+    "titlePlain": "מסיבת הפתעה",
+    "titleEn": "The Surprise Party",
+    "paragraphs": [
+      {
+        "voc": "בְּיוֹם שְׁלִישִׁי הַבָּא שִׁירָה תִּהְיֶה בַּת שְׁלוֹשִׁים. הַחֲבֵרִים שֶׁלָּהּ מְתַכְנְנִים מְסִבַּת הַפְתָּעָה.",
+        "plain": "ביום שלישי הבא שירה תהיה בת שלושים. החברים שלה מתכננים מסיבת הפתעה.",
+        "en": "Next Tuesday Shira will be thirty. Her friends are planning a surprise party."
+      },
+      {
+        "voc": "\"אֲנִי אַזְמִין אֶת כֻּלָּם,\" כָּתְבָה מִיכַל בַּקְּבוּצָה שֶׁל הַחֲבֵרִים. \"נִפָּגֵשׁ אֶצְלִי בְּשֶׁבַע.\"",
+        "plain": "\"אני אזמין את כולם,\" כתבה מיכל בקבוצה של החברים. \"ניפגש אצלי בשבע.\"",
+        "en": "\"I'll invite everyone,\" Michal wrote in the friends' group chat. \"We'll meet at my place at seven.\""
+      },
+      {
+        "voc": "\"אֲנִי אָכִין עוּגַת שׁוֹקוֹלָד,\" כָּתַב עֲמִית.",
+        "plain": "\"אני אכין עוגת שוקולד,\" כתב עמית.",
+        "en": "\"I'll make a chocolate cake,\" wrote Amit."
+      },
+      {
+        "voc": "\"וַאֲנִי אָבִיא בָּלוֹנִים וּמוּזִיקָה,\" כָּתְבָה הִלָּה. \"אֲבָל אֵיךְ שִׁירָה תַּגִּיעַ?\"",
+        "plain": "\"ואני אביא בלונים ומוזיקה,\" כתבה הילה. \"אבל איך שירה תגיע?\"",
+        "en": "\"And I'll bring balloons and music,\" wrote Hila. \"But how will Shira get there?\""
+      },
+      {
+        "voc": "\"אֲנִי אַגִּיד לָהּ שֶׁאֲנַחְנוּ הוֹלְכוֹת לְסֶרֶט,\" עָנְתָה מִיכַל. \"הִיא לֹא תֵּדַע כְּלוּם.\"",
+        "plain": "\"אני אגיד לה שאנחנו הולכות לסרט,\" ענתה מיכל. \"היא לא תדע כלום.\"",
+        "en": "\"I'll tell her we're going to see a film,\" answered Michal. \"She won't know a thing.\""
+      },
+      {
+        "voc": "בְּיוֹם שְׁלִישִׁי בְּשֶׁבַע כֻּלָּם חִכּוּ בַּסָּלוֹן שֶׁל מִיכַל. הָאוֹר הָיָה כָּבוּי, וְאַף אֶחָד לֹא דִּבֵּר.",
+        "plain": "ביום שלישי בשבע כולם חיכו בסלון של מיכל. האור היה כבוי, ואף אחד לא דיבר.",
+        "en": "On Tuesday at seven everyone was waiting in Michal's living room. The light was off, and nobody spoke."
+      },
+      {
+        "voc": "הַדֶּלֶת נִפְתְּחָה. \"הַפְתָּעָה!\" צָעֲקוּ כֻּלָּם.",
+        "plain": "הדלת נפתחה. \"הפתעה!\" צעקו כולם.",
+        "en": "The door opened. \"Surprise!\" everyone shouted."
+      },
+      {
+        "voc": "אֲבָל בַּדֶּלֶת לֹא עָמְדָה שִׁירָה. עָמַד שָׁם שְׁלִיחַ פִּיצָה, וְהוּא נִבְהַל מְאֹד.",
+        "plain": "אבל בדלת לא עמדה שירה. עמד שם שליח פיצה, והוא נבהל מאוד.",
+        "en": "But it wasn't Shira standing in the doorway. It was a pizza delivery man, and he got a real fright."
+      },
+      {
+        "voc": "חָמֵשׁ דַּקּוֹת אַחַר כָּךְ שִׁירָה הִגִּיעָה. \"הַפְתָּעָה!\" צָעֲקוּ כֻּלָּם שׁוּב, קְצָת פָּחוֹת חָזָק.",
+        "plain": "חמש דקות אחר כך שירה הגיעה. \"הפתעה!\" צעקו כולם שוב, קצת פחות חזק.",
+        "en": "Five minutes later Shira arrived. \"Surprise!\" everyone shouted again, a little less loudly."
+      },
+      {
+        "voc": "שִׁירָה צָחֲקָה וּבָכְתָה. \"אַתֶּם הַחֲבֵרִים הֲכִי טוֹבִים בָּעוֹלָם,\" הִיא אָמְרָה. \"וְיֵשׁ גַּם פִּיצָה!\"",
+        "plain": "שירה צחקה ובכתה. \"אתם החברים הכי טובים בעולם,\" היא אמרה. \"ויש גם פיצה!\"",
+        "en": "Shira laughed and cried. \"You are the best friends in the world,\" she said. \"And there's pizza too!\""
+      }
+    ],
+    "vocab": [
+      { "he": "מְסִבַּת הַפְתָּעָה", "tr": "mesibat hafta'a", "en": "surprise party" },
+      { "he": "מְתַכְנְנִים", "tr": "metakhnenim", "en": "are planning (they)" },
+      { "he": "אַזְמִין", "tr": "azmin", "en": "I will invite" },
+      { "he": "קְבוּצָה", "tr": "kvutsa", "en": "group" },
+      { "he": "נִפָּגֵשׁ", "tr": "nipagesh", "en": "we will meet" },
+      { "he": "אֶצְלִי", "tr": "etsli", "en": "at my place" },
+      { "he": "בָּלוֹנִים", "tr": "balonim", "en": "balloons" },
+      { "he": "תֵּדַע", "tr": "teda", "en": "she will know" },
+      { "he": "כָּבוּי", "tr": "kavuy", "en": "off (a light)" },
+      { "he": "אַף אֶחָד", "tr": "af ekhad", "en": "no one" },
+      { "he": "נִפְתְּחָה", "tr": "niftekha", "en": "opened (she, it)" },
+      { "he": "שָׁלִיחַ", "tr": "shaliakh", "en": "delivery person, courier" },
+      { "he": "נִבְהַל", "tr": "nivhal", "en": "got a fright (he)" },
+      { "he": "בָּכְתָה", "tr": "bakhta", "en": "cried (she)" },
+      { "he": "בָּעוֹלָם", "tr": "ba-olam", "en": "in the world" }
+    ],
+    "questions": [
+      { "q": "בת כמה שירה תהיה?", "a": "בת שלושים." },
+      { "q": "מה עמית יכין?", "a": "עוגת שוקולד." },
+      { "q": "מי עמד בדלת בפעם הראשונה?", "a": "שליח פיצה." },
+      { "q": "מה שירה אמרה לחברים שלה?", "a": "שהם החברים הכי טובים בעולם." }
+    ]
+  },
+  {
+    "lv": 3,
+    "focus": "Mixed tenses, offices and paperwork",
+    "titleVoc": "בַּבַּנְק",
+    "titlePlain": "בבנק",
+    "titleEn": "At the Bank",
+    "paragraphs": [
+      {
+        "voc": "אָלֶכְּס עָלָה לְיִשְׂרָאֵל לִפְנֵי שְׁלוֹשָׁה חֳדָשִׁים. הַיּוֹם הוּא רוֹצֶה לִפְתֹּחַ חֶשְׁבּוֹן בַּנְק.",
+        "plain": "אלכס עלה לישראל לפני שלושה חודשים. היום הוא רוצה לפתוח חשבון בנק.",
+        "en": "Alex moved to Israel three months ago. Today he wants to open a bank account."
+      },
+      {
+        "voc": "הוּא נִכְנָס לַבַּנְק וְלוֹקֵחַ מִסְפָּר: שִׁבְעִים וּשְׁתַּיִם. עַל הַמָּסָךְ כָּתוּב: אַרְבָּעִים וְאַחַת.",
+        "plain": "הוא נכנס לבנק ולוקח מספר: שבעים ושתיים. על המסך כתוב: ארבעים ואחת.",
+        "en": "He walks into the bank and takes a number: seventy-two. The screen says: forty-one."
+      },
+      {
+        "voc": "הוּא יוֹשֵׁב וּמְחַכֶּה. הוּא קוֹרֵא אֶת כָּל הַהוֹדָעוֹת בַּטֶּלֶפוֹן, וְאַחַר כָּךְ מְתַרְגֵּל מִלִּים בְּעִבְרִית.",
+        "plain": "הוא יושב ומחכה. הוא קורא את כל ההודעות בטלפון, ואחר כך מתרגל מילים בעברית.",
+        "en": "He sits and waits. He reads all the messages on his phone, and then he practises Hebrew words."
+      },
+      {
+        "voc": "אַחֲרֵי שָׁעָה הַפְּקִידָה קוֹרֵאת: \"שִׁבְעִים וּשְׁתַּיִם!\"",
+        "plain": "אחרי שעה הפקידה קוראת: \"שבעים ושתיים!\"",
+        "en": "After an hour the clerk calls out: \"Seventy-two!\""
+      },
+      {
+        "voc": "\"שָׁלוֹם, אֲנִי רוֹצֶה לִפְתֹּחַ חֶשְׁבּוֹן,\" אוֹמֵר אָלֶכְּס בְּעִבְרִית אִטִּית.",
+        "plain": "\"שלום, אני רוצה לפתוח חשבון,\" אומר אלכס בעברית איטית.",
+        "en": "\"Hello, I'd like to open an account,\" says Alex in slow Hebrew."
+      },
+      {
+        "voc": "\"בְּשִׂמְחָה. יֵשׁ לְךָ תְּעוּדַת זֶהוּת?\"",
+        "plain": "\"בשמחה. יש לך תעודת זהות?\"",
+        "en": "\"With pleasure. Do you have an ID card?\""
+      },
+      {
+        "voc": "\"כֵּן, הִנֵּה.\"",
+        "plain": "\"כן, הנה.\"",
+        "en": "\"Yes, here it is.\""
+      },
+      {
+        "voc": "\"וְיֵשׁ לְךָ אִשּׁוּר מֵהָעֲבוֹדָה?\"",
+        "plain": "\"ויש לך אישור מהעבודה?\"",
+        "en": "\"And do you have a letter from your employer?\""
+      },
+      {
+        "voc": "\"אִשּׁוּר מֵהָעֲבוֹדָה? לֹא יָדַעְתִּי שֶׁצָּרִיךְ.\"",
+        "plain": "\"אישור מהעבודה? לא ידעתי שצריך.\"",
+        "en": "\"A letter from my employer? I didn't know I needed one.\""
+      },
+      {
+        "voc": "\"בְּלִי אִשּׁוּר אִי אֶפְשָׁר, מִצְטַעֶרֶת. תָּבִיא אוֹתוֹ מָחָר, וַאֲנִי אֶפְתַּח לְךָ חֶשְׁבּוֹן בְּחָמֵשׁ דַּקּוֹת.\"",
+        "plain": "\"בלי אישור אי אפשר, מצטערת. תביא אותו מחר, ואני אפתח לך חשבון בחמש דקות.\"",
+        "en": "\"Without it I can't, sorry. Bring it tomorrow, and I'll open your account in five minutes.\""
+      },
+      {
+        "voc": "אָלֶכְּס נֶאֱנָח. אֲבָל אָז הַפְּקִידָה מְחַיֶּכֶת: \"וְדֶרֶךְ אַגַּב, הָעִבְרִית שֶׁלְּךָ מְצֻיֶּנֶת. מָתַי עָלִיתָ?\"",
+        "plain": "אלכס נאנח. אבל אז הפקידה מחייכת: \"ודרך אגב, העברית שלך מצוינת. מתי עלית?\"",
+        "en": "Alex sighs. But then the clerk smiles: \"By the way, your Hebrew is excellent. When did you move here?\""
+      },
+      {
+        "voc": "אָלֶכְּס יוֹצֵא מֵהַבַּנְק בְּלִי חֶשְׁבּוֹן, אֲבָל עִם חִיּוּךְ. מָחָר הוּא יַחֲזֹר, עִם אִשּׁוּר וְעִם סֵפֶר.",
+        "plain": "אלכס יוצא מהבנק בלי חשבון, אבל עם חיוך. מחר הוא יחזור, עם אישור ועם ספר.",
+        "en": "Alex leaves the bank without an account, but with a smile. Tomorrow he will come back, with the letter and with a book."
+      }
+    ],
+    "vocab": [
+      { "he": "עָלָה לְיִשְׂרָאֵל", "tr": "ala le-yisra'el", "en": "moved to Israel, immigrated (he)" },
+      { "he": "חֶשְׁבּוֹן בַּנְק", "tr": "kheshbon bank", "en": "bank account" },
+      { "he": "מָסָךְ", "tr": "masakh", "en": "screen" },
+      { "he": "הוֹדָעוֹת", "tr": "hoda'ot", "en": "messages" },
+      { "he": "מְתַרְגֵּל", "tr": "metargel", "en": "practises (he)" },
+      { "he": "פְּקִידָה", "tr": "pkida", "en": "clerk (f.)" },
+      { "he": "אִטִּית", "tr": "itit", "en": "slow (f.)" },
+      { "he": "בְּשִׂמְחָה", "tr": "be-simkha", "en": "with pleasure, gladly" },
+      { "he": "תְּעוּדַת זֶהוּת", "tr": "te'udat zehut", "en": "ID card" },
+      { "he": "אִשּׁוּר", "tr": "ishur", "en": "confirmation letter, approval" },
+      { "he": "אִי אֶפְשָׁר", "tr": "i efshar", "en": "it's not possible" },
+      { "he": "מִצְטַעֶרֶת", "tr": "mitsta'eret", "en": "sorry (said by a woman)" },
+      { "he": "נֶאֱנָח", "tr": "ne'enakh", "en": "sighs (he)" },
+      { "he": "דֶּרֶךְ אַגַּב", "tr": "derekh agav", "en": "by the way" },
+      { "he": "יַחֲזֹר", "tr": "yakhazor", "en": "he will come back" }
+    ],
+    "questions": [
+      { "q": "מתי אלכס עלה לישראל?", "a": "לפני שלושה חודשים." },
+      { "q": "איזה מספר אלכס לוקח?", "a": "שבעים ושתיים." },
+      { "q": "מה חסר לאלכס?", "a": "אישור מהעבודה." },
+      { "q": "מה הפקידה אומרת על העברית של אלכס?", "a": "שהיא מצוינת." }
+    ]
+  },
+  {
+    "lv": 3,
+    "focus": "Mixed tenses, neighbours",
+    "titleVoc": "הַשָּׁכֵן הֶחָדָשׁ",
+    "titlePlain": "השכן החדש",
+    "titleEn": "The New Neighbour",
+    "paragraphs": [
+      {
+        "voc": "לִפְנֵי שְׁבוּעַיִם שָׁכֵן חָדָשׁ עָבַר לַדִּירָה מֵעַל רוּתִי.",
+        "plain": "לפני שבועיים שכן חדש עבר לדירה מעל רותי.",
+        "en": "Two weeks ago a new neighbour moved into the apartment above Ruti."
+      },
+      {
+        "voc": "כָּל לַיְלָה, בְּשָׁעָה אַחַת עֶשְׂרֵה, רוּתִי שָׁמְעָה רַעַשׁ מוּזָר: בּוּם, בּוּם, בּוּם.",
+        "plain": "כל לילה, בשעה אחת עשרה, רותי שמעה רעש מוזר: בום, בום, בום.",
+        "en": "Every night at eleven o'clock Ruti heard a strange noise: boom, boom, boom."
+      },
+      {
+        "voc": "הִיא לֹא הִצְלִיחָה לִישֹׁן. בַּלַּיְלָה הָרִאשׁוֹן הִיא חִכְּתָה. בַּלַּיְלָה הַשֵּׁנִי הִיא שָׂמָה אָזְנִיּוֹת. בַּלַּיְלָה הַשְּׁלִישִׁי הִיא כָּעֲסָה.",
+        "plain": "היא לא הצליחה לישון. בלילה הראשון היא חיכתה. בלילה השני היא שמה אוזניות. בלילה השלישי היא כעסה.",
+        "en": "She couldn't sleep. On the first night she waited. On the second night she put on headphones. On the third night she got angry."
+      },
+      {
+        "voc": "\"מָחָר אֲנִי אֲדַבֵּר אִתּוֹ,\" הִיא אָמְרָה לְעַצְמָהּ.",
+        "plain": "\"מחר אני אדבר איתו,\" היא אמרה לעצמה.",
+        "en": "\"Tomorrow I'll talk to him,\" she said to herself."
+      },
+      {
+        "voc": "בַּבֹּקֶר הִיא עָלְתָה בַּמַּדְרֵגוֹת וְדָפְקָה עַל הַדֶּלֶת. בָּחוּר צָעִיר פָּתַח.",
+        "plain": "בבוקר היא עלתה במדרגות ודפקה על הדלת. בחור צעיר פתח.",
+        "en": "In the morning she went up the stairs and knocked on the door. A young man opened it."
+      },
+      {
+        "voc": "\"שָׁלוֹם, אֲנִי רוּתִי, הַשְּׁכֵנָה מִלְּמַטָּה. כָּל לַיְלָה אֲנִי שׁוֹמַעַת רַעַשׁ. מָה אַתָּה עוֹשֶׂה שָׁם?\"",
+        "plain": "\"שלום, אני רותי, השכנה מלמטה. כל לילה אני שומעת רעש. מה אתה עושה שם?\"",
+        "en": "\"Hello, I'm Ruti, your downstairs neighbour. Every night I hear a noise. What are you doing up there?\""
+      },
+      {
+        "voc": "הַבָּחוּר הִסְמִיק. \"סְלִיחָה! אֲנִי מְתוֹפֵף. בַּיּוֹם אֲנִי עוֹבֵד, אָז אֲנִי מִתְאַמֵּן רַק בַּלַּיְלָה. לֹא יָדַעְתִּי שֶׁשּׁוֹמְעִים.\"",
+        "plain": "הבחור הסמיק. \"סליחה! אני מתופף. ביום אני עובד, אז אני מתאמן רק בלילה. לא ידעתי ששומעים.\"",
+        "en": "The young man blushed. \"I'm sorry! I'm a drummer. I work during the day, so I only practise at night. I didn't know you could hear it.\""
+      },
+      {
+        "voc": "\"שׁוֹמְעִים הַכֹּל,\" אָמְרָה רוּתִי.",
+        "plain": "\"שומעים הכול,\" אמרה רותי.",
+        "en": "\"You can hear everything,\" said Ruti."
+      },
+      {
+        "voc": "\"מֵעַכְשָׁו אֲנִי אֶתְאַמֵּן עִם אָזְנִיּוֹת, אֲנִי מַבְטִיחַ. וְאוּלַי תָּבוֹאִי לַהוֹפָעָה שֶׁלָּנוּ בְּיוֹם חֲמִישִׁי? הַכַּרְטִיס עָלַי.\"",
+        "plain": "\"מעכשיו אני אתאמן עם אוזניות, אני מבטיח. ואולי תבואי להופעה שלנו ביום חמישי? הכרטיס עליי.\"",
+        "en": "\"From now on I'll practise with headphones, I promise. And maybe you'll come to our show on Thursday? The ticket is on me.\""
+      },
+      {
+        "voc": "בְּיוֹם חֲמִישִׁי רוּתִי יָשְׁבָה בַּשּׁוּרָה הָרִאשׁוֹנָה. בּוּם, בּוּם, בּוּם. הַפַּעַם הִיא דַּוְקָא נֶהֶנְתָה.",
+        "plain": "ביום חמישי רותי ישבה בשורה הראשונה. בום, בום, בום. הפעם היא דווקא נהנתה.",
+        "en": "On Thursday Ruti sat in the front row. Boom, boom, boom. This time she actually enjoyed it."
+      }
+    ],
+    "vocab": [
+      { "he": "שָׁכֵן", "tr": "shakhen", "en": "neighbour (m.)" },
+      { "he": "מֵעַל", "tr": "me'al", "en": "above" },
+      { "he": "רַעַשׁ", "tr": "ra'ash", "en": "noise" },
+      { "he": "מוּזָר", "tr": "muzar", "en": "strange" },
+      { "he": "הִצְלִיחָה", "tr": "hitslikha", "en": "managed, succeeded (she)" },
+      { "he": "אָזְנִיּוֹת", "tr": "ozniyot", "en": "headphones" },
+      { "he": "כָּעֲסָה", "tr": "ka'asa", "en": "got angry (she)" },
+      { "he": "מַדְרֵגוֹת", "tr": "madregot", "en": "stairs" },
+      { "he": "מִלְּמַטָּה", "tr": "mi-lemata", "en": "from downstairs, from below" },
+      { "he": "הִסְמִיק", "tr": "hismik", "en": "blushed (he)" },
+      { "he": "מְתוֹפֵף", "tr": "metofef", "en": "drummer" },
+      { "he": "מִתְאַמֵּן", "tr": "mit'amen", "en": "practises, trains (he)" },
+      { "he": "מַבְטִיחַ", "tr": "mavtiakh", "en": "promises (he)" },
+      { "he": "הוֹפָעָה", "tr": "hofa'a", "en": "show, concert" },
+      { "he": "נֶהֶנְתָה", "tr": "nehenta", "en": "enjoyed (she)" }
+    ],
+    "questions": [
+      { "q": "מתי השכן החדש עבר לדירה?", "a": "לפני שבועיים." },
+      { "q": "למה רותי לא הצליחה לישון?", "a": "כי היא שמעה רעש כל לילה." },
+      { "q": "מה השכן עושה בלילה?", "a": "הוא מתופף, והוא מתאמן בלילה." },
+      { "q": "לאן רותי הלכה ביום חמישי?", "a": "להופעה של השכן." }
+    ]
+  },
+  {
+    "lv": 3,
+    "focus": "Past, present and future together",
+    "titleVoc": "מִכְתָּב לְסַבְתָּא",
+    "titlePlain": "מכתב לסבתא",
+    "titleEn": "A Letter to Grandma",
+    "paragraphs": [
+      {
+        "voc": "סַבְתָּא יְקָרָה,",
+        "plain": "סבתא יקרה,",
+        "en": "Dear Grandma,"
+      },
+      {
+        "voc": "מָה שְׁלוֹמֵךְ? אֲנִי כּוֹתֶבֶת לָךְ מֵהַמִּרְפֶּסֶת שֶׁלִּי בְּחֵיפָה. מִכָּאן אֲנִי רוֹאָה אֶת הַיָּם.",
+        "plain": "מה שלומך? אני כותבת לך מהמרפסת שלי בחיפה. מכאן אני רואה את הים.",
+        "en": "How are you? I'm writing to you from my balcony in Haifa. From here I can see the sea."
+      },
+      {
+        "voc": "קָשֶׁה לְהַאֲמִין, אֲבָל אֲנִי כְּבָר שָׁנָה בְּיִשְׂרָאֵל. כְּשֶׁהִגַּעְתִּי, יָדַעְתִּי רַק שָׁלוֹשׁ מִלִּים: שָׁלוֹם, תּוֹדָה וְחוּמוּס.",
+        "plain": "קשה להאמין, אבל אני כבר שנה בישראל. כשהגעתי, ידעתי רק שלוש מילים: שלום, תודה וחומוס.",
+        "en": "It's hard to believe, but I have been in Israel for a year already. When I arrived, I knew only three words: shalom, toda and hummus."
+      },
+      {
+        "voc": "בֶּחֳדָשִׁים הָרִאשׁוֹנִים הָיָה לִי קָשֶׁה. לֹא הֵבַנְתִּי אֶת הָאֲנָשִׁים בַּסּוּפֶּר, וְטָעִיתִי בָּאוֹטוֹבּוּסִים כִּמְעַט כָּל יוֹם.",
+        "plain": "בחודשים הראשונים היה לי קשה. לא הבנתי את האנשים בסופר, וטעיתי באוטובוסים כמעט כל יום.",
+        "en": "The first months were hard for me. I didn't understand the people at the supermarket, and I took the wrong bus almost every day."
+      },
+      {
+        "voc": "אֲבָל לָמַדְתִּי. הָלַכְתִּי לְאֻלְפָּן, דִּבַּרְתִּי עִם הַשְּׁכֵנִים וְקָרָאתִי סִפּוּרִים קְצָרִים בְּעִבְרִית.",
+        "plain": "אבל למדתי. הלכתי לאולפן, דיברתי עם השכנים וקראתי סיפורים קצרים בעברית.",
+        "en": "But I learned. I went to ulpan, talked to my neighbours and read short stories in Hebrew."
+      },
+      {
+        "voc": "הַיּוֹם אֲנִי עוֹבֶדֶת בְּבֵית קָפֶה קָטָן. אֲנִי מְדַבֶּרֶת עִבְרִית עִם הַלָּקוֹחוֹת, וְהֵם כְּבָר לֹא עוֹנִים לִי בְּאַנְגְּלִית!",
+        "plain": "היום אני עובדת בבית קפה קטן. אני מדברת עברית עם הלקוחות, והם כבר לא עונים לי באנגלית!",
+        "en": "Today I work in a small café. I speak Hebrew with the customers, and they no longer answer me in English!"
+      },
+      {
+        "voc": "בַּקַּיִץ אֲנִי אָבוֹא לְבַקֵּר אוֹתָךְ. אֲנִי אֲבַשֵּׁל לָךְ שַׁקְשׁוּקָה וַאֲלַמֵּד אוֹתָךְ כַּמָּה מִלִּים.",
+        "plain": "בקיץ אני אבוא לבקר אותך. אני אבשל לך שקשוקה ואלמד אותך כמה מילים.",
+        "en": "In the summer I will come to visit you. I'll cook you shakshuka and teach you a few words."
+      },
+      {
+        "voc": "וְאוּלַי בַּשָּׁנָה הַבָּאָה אַתְּ תָּבוֹאִי אֵלַי? אֲנִי אַרְאֶה לָךְ אֶת הַשּׁוּק, אֶת הַיָּם וְאֶת כָּל הַמְּקוֹמוֹת שֶׁאֲנִי אוֹהֶבֶת.",
+        "plain": "ואולי בשנה הבאה את תבואי אליי? אני אראה לך את השוק, את הים ואת כל המקומות שאני אוהבת.",
+        "en": "And maybe next year you will come to me? I'll show you the market, the sea and all the places I love."
+      },
+      {
+        "voc": "אֲנִי מִתְגַּעְגַּעַת אֵלַיִךְ מְאֹד.",
+        "plain": "אני מתגעגעת אלייך מאוד.",
+        "en": "I miss you very much."
+      },
+      {
+        "voc": "נְשִׁיקוֹת,",
+        "plain": "נשיקות,",
+        "en": "Kisses,"
+      },
+      {
+        "voc": "אָנָה",
+        "plain": "אנה",
+        "en": "Anna"
+      }
+    ],
+    "vocab": [
+      { "he": "סַבְתָּא", "tr": "savta", "en": "grandma" },
+      { "he": "יְקָרָה", "tr": "yekara", "en": "dear (f.)" },
+      { "he": "מָה שְׁלוֹמֵךְ?", "tr": "ma shlomekh?", "en": "how are you? (said to a woman)" },
+      { "he": "לְהַאֲמִין", "tr": "leha'amin", "en": "to believe" },
+      { "he": "כְּשֶׁהִגַּעְתִּי", "tr": "kshe-higa'ti", "en": "when I arrived" },
+      { "he": "הֵבַנְתִּי", "tr": "hevanti", "en": "I understood" },
+      { "he": "טָעִיתִי", "tr": "ta'iti", "en": "I made a mistake" },
+      { "he": "כִּמְעַט", "tr": "kim'at", "en": "almost" },
+      { "he": "אֻלְפָּן", "tr": "ulpan", "en": "Hebrew school for newcomers" },
+      { "he": "לָקוֹחוֹת", "tr": "lakokhot", "en": "customers" },
+      { "he": "לְבַקֵּר", "tr": "levaker", "en": "to visit" },
+      { "he": "אֲבַשֵּׁל", "tr": "avashel", "en": "I will cook" },
+      { "he": "מְקוֹמוֹת", "tr": "mekomot", "en": "places" },
+      { "he": "מִתְגַּעְגַּעַת", "tr": "mitga'aga'at", "en": "miss (said by a woman)" },
+      { "he": "נְשִׁיקוֹת", "tr": "neshikot", "en": "kisses" }
+    ],
+    "questions": [
+      { "q": "איפה אנה גרה?", "a": "בחיפה." },
+      { "q": "כמה מילים אנה ידעה כשהגיעה לישראל?", "a": "שלוש מילים." },
+      { "q": "איפה אנה עובדת היום?", "a": "בבית קפה קטן." },
+      { "q": "מתי אנה תבוא לבקר את סבתא?", "a": "בקיץ." }
+    ]
+  }
+]

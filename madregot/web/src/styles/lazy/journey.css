@@ -1,0 +1,82 @@
+/* Journey.jsx's own rules (STUDENT-15; v7, Bevel's detail screen): loaded with the screen, out of the first load. A soft
+   wash in the unit's tint at the top fading into the page, the stair's name, one big ring on a white disc (the stages
+   done of five, the stair's status inside), two metric cards, מדי's insight with the next step and its black pill, the
+   last mastery check as a row, then the stages as a timeline in one white card. Only Journey.jsx uses these classes. */
+.journey-page { position: relative; }
+.journey-page::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 460px; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 70% at 50% 0%, var(--c-tint), transparent 70%), linear-gradient(180deg, var(--c-tint), transparent);
+}
+/* the header: the unit and the stair over the ring; it drifts up and fades a little as the page scrolls (where the
+   browser has scroll-driven animations; elsewhere it simply scrolls) */
+.journey-head { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: var(--s2) 0 var(--s2); text-align: center; background: none; border: 0; box-shadow: none; }
+@supports (animation-timeline: scroll()) {
+  .journey-ring { animation-name: ring-drift; animation-timing-function: var(--ease-out); animation-fill-mode: both; animation-timeline: scroll(root); animation-range: 0 360px; }
+}
+@keyframes ring-drift { to { transform: translateY(36px) scale(0.94); opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .journey-ring { animation: none; } }
+/* it leans toward a hovering mouse or pen, up to 8° (lib/tilt.js; ux-motion 10) */
+.journey-head { transition: transform var(--duration-quick) var(--ease-out); }
+.journey-head.is-tilting { transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); }
+.journey-head .emblem { width: 48px; height: 48px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-card); }
+.journey-head .emblem svg { width: 34px; height: 34px; }
+.journey-topic { margin: 6px 0 0; font-size: 0.9375rem; font-weight: 600; color: var(--c-ink); }
+.journey-title { margin: 0; font-size: 1.625rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
+.journey-ring { margin-top: var(--s4); }
+.journey-ring .ring-num { font-size: 2.75rem; color: var(--good-ink); }
+.journey-ring .ring-unit { font-size: 1.125rem; color: var(--good-ink); }
+.mastery-chip { display: block; max-width: 128px; margin: 4px 0 0; padding: 0; font-size: 0.9375rem; line-height: 1.3; font-weight: 600; color: var(--ink-2); background: none; text-wrap: balance; }
+.mastery-chip.ms-mastered { color: var(--good-ink); }
+.mastery-chip.ms-needs-review { color: var(--day-ink); }
+.mastery-chip.ms-needs-support { color: var(--bad-ink); }
+.journey-page .metric-pair { margin-top: var(--s2); }
+
+/* the next step: מדי's insight card with a thin blue-violet edge (Bevel's), its button the black pill */
+.jclimb { display: flex; flex-direction: column; gap: var(--s2); padding: 16px 18px; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--select) 28%, transparent), var(--shadow-card); }
+.jclimb-label { margin: 0; color: var(--ink); }
+.jclimb-next { display: flex; flex-direction: column; gap: var(--s1); margin-top: var(--s2); }
+.journey-check { display: flex; align-items: center; gap: 12px; min-height: 60px; margin: 0; padding: 0 18px; border-radius: 20px; background: var(--card-bg); box-shadow: var(--shadow-card); font-weight: 600; }
+.journey-check svg { color: var(--ink-2); flex: none; }
+.journey-check span { flex: 1; }
+.journey-check b { font-weight: 600; color: var(--ink-2); }
+.journey-work { display: flex; align-items: center; gap: var(--s2); margin: 0; color: var(--ink-2); }
+
+/* the stages: a timeline in one white card, a line joining their marks */
+.journey-list-title { margin: var(--s3) 2px 0; }
+.journey-stages { position: relative; list-style: none; margin: 0; padding: 4px 0; display: flex; flex-direction: column; border-radius: 20px; background: var(--card-bg); box-shadow: var(--shadow-card); }
+.journey-stages::before { content: ""; position: absolute; inset-block: 34px; inset-inline-start: 37px; width: 2px; border-radius: 2px; background: var(--rule); }
+.jstage { position: relative; display: flex; align-items: center; gap: var(--s3); padding: 12px 16px; }
+.jstage + .jstage::after { content: ""; position: absolute; inset-block-start: 0; inset-inline: 72px 16px; height: 1px; background: var(--rule); }
+.jstage.disabled { opacity: 0.6; }
+.jstage-icon { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--track); color: var(--ink-2); }
+.jstage.done .jstage-icon { background: var(--good); color: var(--on-good); }
+.jstage.going .jstage-icon { background: var(--surface); color: var(--good-ink); box-shadow: inset 0 0 0 2px var(--good); }
+.jstage.current .jstage-icon { background: var(--action); color: var(--on-action); }
+.jstage-text { flex: 1; min-width: 0; }
+.jstage-title { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 600; }
+.jstage-sub { margin: 2px 0 0; font-size: 0.875rem; line-height: 1.4286; color: var(--ink-2); }
+.jstage .level-badge { padding: 1px 8px; border-radius: 999px; background: var(--select-tint); color: var(--select-ink); font-size: 0.8125rem; font-weight: 700; }
+.jstage .btn { flex: none; min-height: 40px; padding-inline: 14px; }
+
+/* the challenge cards */
+.journey-challenges { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.jchallenge { display: flex; align-items: center; gap: var(--s3); padding: 12px 16px; border-radius: 20px; background: var(--card-bg); box-shadow: var(--shadow-card); }
+.jchallenge-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--week-tint); color: var(--week-ink); }
+.jchallenge.locked .jchallenge-icon { background: var(--track); color: var(--ink-2); }
+.jchallenge.solved .jchallenge-icon { background: var(--good); color: var(--on-good); }
+.jchallenge-text { flex: 1; min-width: 0; }
+.jchallenge-title { margin: 0; font-weight: 600; color: var(--ink); }
+.jchallenge-sub { margin: 2px 0 0; font-size: 0.875rem; line-height: 1.4286; color: var(--ink-2); overflow-wrap: anywhere; }
+.jchallenge .btn { flex: none; min-height: 44px; }
+
+/* what the stair teaches, what still confuses, how mastery is known */
+.journey-goals { display: flex; flex-direction: column; gap: var(--s2); }
+.journey-goals .plain-list { margin: 0; padding: 16px 18px 16px 18px; padding-inline-start: 36px; border-radius: 20px; background: var(--card-bg); box-shadow: var(--shadow-card); }
+.journey-words { margin: 0; color: var(--ink-2); }
+.journey-miscon .mc-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+.journey-miscon .mc-row p { margin: 0; }
+.journey-rules { padding: 4px 18px; border-radius: 20px; background: var(--card-bg); box-shadow: var(--shadow-card); }
+.journey-rules summary { min-height: 52px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
+.journey-wip { display: flex; align-items: center; gap: var(--s3); padding: var(--s3) var(--s4); border-radius: 20px; background: var(--day-tint); color: var(--day-ink); }
+.journey-wip p { margin: 0; }
+@media (max-width: 340px) { .journey-title { font-size: 1.375rem; } }

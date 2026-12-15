@@ -1,0 +1,317 @@
+[
+  {
+    "lv": 1,
+    "focus": "Present tense, asking the way",
+    "titleVoc": "בָּאוֹטוֹבּוּס",
+    "titlePlain": "באוטובוס",
+    "titleEn": "On the Bus",
+    "paragraphs": [
+      {
+        "voc": "נֹעָה עוֹמֶדֶת בַּתַּחֲנָה. הִיא רוֹצָה לִנְסֹעַ לַתַּחֲנָה הַמֶּרְכָּזִית.",
+        "plain": "נועה עומדת בתחנה. היא רוצה לנסוע לתחנה המרכזית.",
+        "en": "Noa is standing at the bus stop. She wants to go to the central station."
+      },
+      {
+        "voc": "אוֹטוֹבּוּס מִסְפָּר חָמֵשׁ מַגִּיעַ. נֹעָה עוֹלָה וְשׁוֹאֶלֶת אֶת הַנֶּהָג: \"סְלִיחָה, אַתָּה נוֹסֵעַ לַתַּחֲנָה הַמֶּרְכָּזִית?\"",
+        "plain": "אוטובוס מספר חמש מגיע. נועה עולה ושואלת את הנהג: \"סליחה, אתה נוסע לתחנה המרכזית?\"",
+        "en": "Bus number five arrives. Noa gets on and asks the driver: \"Excuse me, are you going to the central station?\""
+      },
+      {
+        "voc": "\"לֹא,\" אוֹמֵר הַנֶּהָג. \"אֲנִי נוֹסֵעַ לַיָּם. אַתְּ צְרִיכָה אוֹטוֹבּוּס מִסְפָּר שְׁמוֹנֶה.\"",
+        "plain": "\"לא,\" אומר הנהג. \"אני נוסע לים. את צריכה אוטובוס מספר שמונה.\"",
+        "en": "\"No,\" says the driver. \"I'm going to the beach. You need bus number eight.\""
+      },
+      {
+        "voc": "\"אוֹי. אֵיפֹה הַתַּחֲנָה שֶׁל מִסְפָּר שְׁמוֹנֶה?\"",
+        "plain": "\"אוי. איפה התחנה של מספר שמונה?\"",
+        "en": "\"Oh no. Where is the stop for number eight?\""
+      },
+      {
+        "voc": "אִשָּׁה מְבֻגֶּרֶת בָּאוֹטוֹבּוּס שׁוֹמַעַת. \"בּוֹאִי אִתִּי,\" הִיא אוֹמֶרֶת. \"גַּם אֲנִי יוֹרֶדֶת כָּאן. הַתַּחֲנָה שֶׁלָּךְ מִמּוּל, לְיַד הַבַּנְק.\"",
+        "plain": "אישה מבוגרת באוטובוס שומעת. \"בואי איתי,\" היא אומרת. \"גם אני יורדת כאן. התחנה שלך ממול, ליד הבנק.\"",
+        "en": "An older woman on the bus hears her. \"Come with me,\" she says. \"I'm getting off here too. Your stop is across the street, next to the bank.\""
+      },
+      {
+        "voc": "נֹעָה יוֹרֶדֶת עִם הָאִשָּׁה. הֵן חוֹצוֹת אֶת הַכְּבִישׁ.",
+        "plain": "נועה יורדת עם האישה. הן חוצות את הכביש.",
+        "en": "Noa gets off with the woman. They cross the road."
+      },
+      {
+        "voc": "\"תּוֹדָה רַבָּה!\" אוֹמֶרֶת נֹעָה. \"אַתְּ מְאֹד נֶחְמָדָה.\"",
+        "plain": "\"תודה רבה!\" אומרת נועה. \"את מאוד נחמדה.\"",
+        "en": "\"Thank you so much!\" says Noa. \"You are very kind.\""
+      },
+      {
+        "voc": "\"אֵין בְּעַד מָה, מֹתֶק. הִנֵּה, הָאוֹטוֹבּוּס שֶׁלָּךְ בָּא!\"",
+        "plain": "\"אין בעד מה, מותק. הנה, האוטובוס שלך בא!\"",
+        "en": "\"You're welcome, sweetie. Look, here comes your bus!\""
+      },
+      {
+        "voc": "נֹעָה רָצָה לַתַּחֲנָה וְעוֹלָה עַל אוֹטוֹבּוּס מִסְפָּר שְׁמוֹנֶה. עַכְשָׁו הִיא בַּדֶּרֶךְ הַנְּכוֹנָה.",
+        "plain": "נועה רצה לתחנה ועולה על אוטובוס מספר שמונה. עכשיו היא בדרך הנכונה.",
+        "en": "Noa runs to the stop and gets on bus number eight. Now she is on the right track."
+      }
+    ],
+    "vocab": [
+      { "he": "תַּחֲנָה", "tr": "takhana", "en": "stop, station" },
+      { "he": "לִנְסֹעַ", "tr": "linso'a", "en": "to travel, to go (by vehicle)" },
+      { "he": "נֶהָג", "tr": "nehag", "en": "driver" },
+      { "he": "מַגִּיעַ", "tr": "magi'a", "en": "arrives (he, it)" },
+      { "he": "עוֹלָה", "tr": "ola", "en": "gets on, goes up (she)" },
+      { "he": "יוֹרֶדֶת", "tr": "yoredet", "en": "gets off, goes down (she)" },
+      { "he": "צְרִיכָה", "tr": "tsrikha", "en": "needs (she)" },
+      { "he": "מִמּוּל", "tr": "mimul", "en": "across the street, opposite" },
+      { "he": "כְּבִישׁ", "tr": "kvish", "en": "road" },
+      { "he": "נֶחְמָדָה", "tr": "nekhmada", "en": "nice, kind (f.)" },
+      { "he": "אֵין בְּעַד מָה", "tr": "en be'ad ma", "en": "you're welcome" },
+      { "he": "הַדֶּרֶךְ הַנְּכוֹנָה", "tr": "ha-derekh ha-nekhona", "en": "the right way" }
+    ],
+    "questions": [
+      { "q": "לאן נועה רוצה לנסוע?", "a": "לתחנה המרכזית." },
+      { "q": "לאן נוסע אוטובוס מספר חמש?", "a": "לים." },
+      { "q": "מי עוזרת לנועה?", "a": "אישה מבוגרת באוטובוס." },
+      { "q": "איפה התחנה של אוטובוס מספר שמונה?", "a": "ממול, ליד הבנק." }
+    ]
+  },
+  {
+    "lv": 1,
+    "focus": "Present tense, shopping and prices",
+    "titleVoc": "בַּשּׁוּק",
+    "titlePlain": "בשוק",
+    "titleEn": "At the Market",
+    "paragraphs": [
+      {
+        "voc": "יוֹם שִׁשִּׁי בַּבֹּקֶר. בַּשּׁוּק יֵשׁ הַרְבֵּה אֲנָשִׁים וְהַרְבֵּה רַעַשׁ.",
+        "plain": "יום שישי בבוקר. בשוק יש הרבה אנשים והרבה רעש.",
+        "en": "Friday morning. The market is full of people and noise."
+      },
+      {
+        "voc": "מִיכָאֵל עוֹמֵד לְיַד דּוּכָן שֶׁל יְרָקוֹת. \"כַּמָּה עוֹלוֹת הָעַגְבָנִיּוֹת?\" הוּא שׁוֹאֵל.",
+        "plain": "מיכאל עומד ליד דוכן של ירקות. \"כמה עולות העגבניות?\" הוא שואל.",
+        "en": "Michael is standing at a vegetable stall. \"How much are the tomatoes?\" he asks."
+      },
+      {
+        "voc": "\"שְׁמוֹנָה שְׁקָלִים לְקִילוֹ,\" אוֹמֵר הַמּוֹכֵר. \"הֵן מְתוּקוֹת כְּמוֹ דְּבַשׁ! קַח, תִּטְעַם.\"",
+        "plain": "\"שמונה שקלים לקילו,\" אומר המוכר. \"הן מתוקות כמו דבש! קח, תטעם.\"",
+        "en": "\"Eight shekels a kilo,\" says the seller. \"They're as sweet as honey! Here, have a taste.\""
+      },
+      {
+        "voc": "מִיכָאֵל טוֹעֵם עַגְבָנִיָּה קְטַנָּה. \"בֶּאֱמֶת טָעִים! אֲנִי רוֹצֶה קִילוֹ עַגְבָנִיּוֹת וּשְׁנֵי קִילוֹ מְלָפְפוֹנִים.\"",
+        "plain": "מיכאל טועם עגבנייה קטנה. \"באמת טעים! אני רוצה קילו עגבניות ושני קילו מלפפונים.\"",
+        "en": "Michael tastes a small tomato. \"That really is good! I'd like a kilo of tomatoes and two kilos of cucumbers.\""
+      },
+      {
+        "voc": "\"מָה עוֹד? יֵשׁ לִי גַּם תּוּתִים טְרִיִּים.\"",
+        "plain": "\"מה עוד? יש לי גם תותים טריים.\"",
+        "en": "\"Anything else? I've got fresh strawberries too.\""
+      },
+      {
+        "voc": "\"לֹא, תּוֹדָה. רַק יְרָקוֹת הַיּוֹם.\"",
+        "plain": "\"לא, תודה. רק ירקות היום.\"",
+        "en": "\"No, thanks. Just vegetables today.\""
+      },
+      {
+        "voc": "הַמּוֹכֵר שָׂם אֶת הַיְּרָקוֹת בְּשַׂקִּית. \"עֶשְׂרִים שְׁקָלִים בְּסַךְ הַכֹּל.\"",
+        "plain": "המוכר שם את הירקות בשקית. \"עשרים שקלים בסך הכול.\"",
+        "en": "The seller puts the vegetables in a bag. \"Twenty shekels altogether.\""
+      },
+      {
+        "voc": "מִיכָאֵל נוֹתֵן לוֹ שְׁטָר שֶׁל חֲמִשִּׁים. הַמּוֹכֵר נוֹתֵן לוֹ עֹדֶף, וְשָׂם בַּשַּׂקִּית גַּם לִימוֹן אֶחָד.",
+        "plain": "מיכאל נותן לו שטר של חמישים. המוכר נותן לו עודף, ושם בשקית גם לימון אחד.",
+        "en": "Michael gives him a fifty-shekel note. The seller gives him his change and drops one lemon into the bag as well."
+      },
+      {
+        "voc": "\"זֹאת מַתָּנָה,\" הוּא אוֹמֵר. \"שַׁבַּת שָׁלוֹם!\"",
+        "plain": "\"זאת מתנה,\" הוא אומר. \"שבת שלום!\"",
+        "en": "\"That's a gift,\" he says. \"Shabbat shalom!\""
+      },
+      {
+        "voc": "\"שַׁבַּת שָׁלוֹם!\" אוֹמֵר מִיכָאֵל, וְהוֹלֵךְ הַבַּיְתָה עִם שַׂקִּית כְּבֵדָה וְחִיּוּךְ גָּדוֹל.",
+        "plain": "\"שבת שלום!\" אומר מיכאל, והולך הביתה עם שקית כבדה וחיוך גדול.",
+        "en": "\"Shabbat shalom!\" says Michael, and he walks home with a heavy bag and a big smile."
+      }
+    ],
+    "vocab": [
+      { "he": "דּוּכָן", "tr": "dukhan", "en": "stall" },
+      { "he": "יְרָקוֹת", "tr": "yerakot", "en": "vegetables" },
+      { "he": "עַגְבָנִיָּה", "tr": "agvaniya", "en": "tomato" },
+      { "he": "מְלָפְפוֹן", "tr": "melafefon", "en": "cucumber" },
+      { "he": "מְתוּקוֹת", "tr": "metukot", "en": "sweet (f. pl.)" },
+      { "he": "דְּבַשׁ", "tr": "dvash", "en": "honey" },
+      { "he": "תִּטְעַם", "tr": "tit'am", "en": "have a taste (said to a man)" },
+      { "he": "טְרִיִּים", "tr": "triyim", "en": "fresh (m. pl.)" },
+      { "he": "שַׂקִּית", "tr": "sakit", "en": "bag" },
+      { "he": "בְּסַךְ הַכֹּל", "tr": "be-sakh ha-kol", "en": "altogether, in total" },
+      { "he": "עֹדֶף", "tr": "odef", "en": "change (money)" },
+      { "he": "מַתָּנָה", "tr": "matana", "en": "gift" },
+      { "he": "חִיּוּךְ", "tr": "khiyukh", "en": "smile" }
+    ],
+    "questions": [
+      { "q": "איזה יום היום?", "a": "יום שישי." },
+      { "q": "כמה עולות העגבניות?", "a": "שמונה שקלים לקילו." },
+      { "q": "מה מיכאל קונה?", "a": "קילו עגבניות ושני קילו מלפפונים." },
+      { "q": "מה המוכר נותן למיכאל במתנה?", "a": "לימון אחד." }
+    ]
+  },
+  {
+    "lv": 1,
+    "focus": "Present tense, family and food",
+    "titleVoc": "אֲרוּחַת שִׁשִּׁי",
+    "titlePlain": "ארוחת שישי",
+    "titleEn": "Friday Night Dinner",
+    "paragraphs": [
+      {
+        "voc": "הַיּוֹם יוֹם שִׁשִּׁי. שָׂרָה מַזְמִינָה אֶת הֶחָבֵר הֶחָדָשׁ שֶׁלָּהּ, דָּנִיֵּאל, לַאֲרוּחַת עֶרֶב עִם הַמִּשְׁפָּחָה.",
+        "plain": "היום יום שישי. שרה מזמינה את החבר החדש שלה, דניאל, לארוחת ערב עם המשפחה.",
+        "en": "Today is Friday. Sarah invites her new boyfriend, Daniel, to dinner with her family."
+      },
+      {
+        "voc": "דָּנִיֵּאל מֵבִיא פְּרָחִים. \"שַׁבַּת שָׁלוֹם! אֲנִי דָּנִיֵּאל.\"",
+        "plain": "דניאל מביא פרחים. \"שבת שלום! אני דניאל.\"",
+        "en": "Daniel brings flowers. \"Shabbat shalom! I'm Daniel.\""
+      },
+      {
+        "voc": "\"בָּרוּךְ הַבָּא!\" אוֹמֶרֶת אִמָּא שֶׁל שָׂרָה. \"אֲנִי רָחֵל, וְזֶה בַּעֲלִי, אָבִי.\"",
+        "plain": "\"ברוך הבא!\" אומרת אימא של שרה. \"אני רחל, וזה בעלי, אבי.\"",
+        "en": "\"Welcome!\" says Sarah's mother. \"I'm Rachel, and this is my husband, Avi.\""
+      },
+      {
+        "voc": "\"וְזֶה אָח שֶׁלִּי, עֹמֶר,\" אוֹמֶרֶת שָׂרָה. \"הוּא בֶּן שֵׁשׁ עֶשְׂרֵה וְהוּא אוֹהֵב רַק כַּדּוּרֶגֶל.\"",
+        "plain": "\"וזה אח שלי, עומר,\" אומרת שרה. \"הוא בן שש עשרה והוא אוהב רק כדורגל.\"",
+        "en": "\"And this is my brother, Omer,\" says Sarah. \"He's sixteen and the only thing he likes is football.\""
+      },
+      {
+        "voc": "כֻּלָּם יוֹשְׁבִים לְיַד הַשֻּׁלְחָן. יֵשׁ חַלָּה, מְרַק עוֹף, אֹרֶז וְסָלָט.",
+        "plain": "כולם יושבים ליד השולחן. יש חלה, מרק עוף, אורז וסלט.",
+        "en": "Everyone sits down at the table. There is challah, chicken soup, rice and salad."
+      },
+      {
+        "voc": "\"דָּנִיֵּאל, אַתָּה אוֹהֵב אֹכֶל חָרִיף?\" שׁוֹאֵל אָבִי.",
+        "plain": "\"דניאל, אתה אוהב אוכל חריף?\" שואל אבי.",
+        "en": "\"Daniel, do you like spicy food?\" asks Avi."
+      },
+      {
+        "voc": "\"כֵּן, מְאֹד,\" אוֹמֵר דָּנִיֵּאל. אֲבָל זֶה לֹא נָכוֹן. הוּא לֹא אוֹהֵב אֹכֶל חָרִיף.",
+        "plain": "\"כן, מאוד,\" אומר דניאל. אבל זה לא נכון. הוא לא אוהב אוכל חריף.",
+        "en": "\"Yes, very much,\" says Daniel. But that isn't true. He does not like spicy food."
+      },
+      {
+        "voc": "אָבִי שָׂם עַל הַצַּלַּחַת שֶׁל דָּנִיֵּאל הַרְבֵּה סְחוּג. דָּנִיֵּאל אוֹכֵל, וְהַפָּנִים שֶׁלּוֹ אֲדֻמּוֹת.",
+        "plain": "אבי שם על הצלחת של דניאל הרבה סחוג. דניאל אוכל, והפנים שלו אדומות.",
+        "en": "Avi puts a lot of skhug on Daniel's plate. Daniel eats, and his face turns red."
+      },
+      {
+        "voc": "\"מַיִם, בְּבַקָּשָׁה,\" הוּא אוֹמֵר בְּשֶׁקֶט.",
+        "plain": "\"מים, בבקשה,\" הוא אומר בשקט.",
+        "en": "\"Water, please,\" he says quietly."
+      },
+      {
+        "voc": "שָׂרָה צוֹחֶקֶת. \"אַבָּא, מַסְפִּיק! בַּפַּעַם הַבָּאָה, דָּנִיֵּאל, תַּגִּיד אֶת הָאֱמֶת.\"",
+        "plain": "שרה צוחקת. \"אבא, מספיק! בפעם הבאה, דניאל, תגיד את האמת.\"",
+        "en": "Sarah laughs. \"Dad, that's enough! Next time, Daniel, tell the truth.\""
+      }
+    ],
+    "vocab": [
+      { "he": "מַזְמִינָה", "tr": "mazmina", "en": "invites (she)" },
+      { "he": "אֲרוּחַת עֶרֶב", "tr": "arukhat erev", "en": "dinner" },
+      { "he": "מִשְׁפָּחָה", "tr": "mishpakha", "en": "family" },
+      { "he": "פְּרָחִים", "tr": "prakhim", "en": "flowers" },
+      { "he": "בָּרוּךְ הַבָּא", "tr": "barukh ha-ba", "en": "welcome (said to a man)" },
+      { "he": "בַּעֲלִי", "tr": "ba'ali", "en": "my husband" },
+      { "he": "אָח", "tr": "akh", "en": "brother" },
+      { "he": "כֻּלָּם", "tr": "kulam", "en": "everyone" },
+      { "he": "שֻׁלְחָן", "tr": "shulkhan", "en": "table" },
+      { "he": "חָרִיף", "tr": "kharif", "en": "spicy" },
+      { "he": "צַלַּחַת", "tr": "tsalakhat", "en": "plate" },
+      { "he": "סְחוּג", "tr": "skhug", "en": "a hot chilli paste" },
+      { "he": "הָאֱמֶת", "tr": "ha-emet", "en": "the truth" }
+    ],
+    "questions": [
+      { "q": "את מי שרה מזמינה לארוחה?", "a": "את דניאל, החבר החדש שלה." },
+      { "q": "מה דניאל מביא?", "a": "פרחים." },
+      { "q": "מה עומר אוהב?", "a": "כדורגל." },
+      { "q": "דניאל אוהב אוכל חריף?", "a": "לא." }
+    ]
+  },
+  {
+    "lv": 1,
+    "focus": "Present tense, where things are",
+    "titleVoc": "אֵיפֹה הַמַּפְתְּחוֹת?",
+    "titlePlain": "איפה המפתחות?",
+    "titleEn": "Where Are the Keys?",
+    "paragraphs": [
+      {
+        "voc": "שֶׁבַע וָחֵצִי בַּבֹּקֶר. יָעֵל צְרִיכָה לָצֵאת לָעֲבוֹדָה, אֲבָל הִיא לֹא מוֹצֵאת אֶת הַמַּפְתְּחוֹת.",
+        "plain": "שבע וחצי בבוקר. יעל צריכה לצאת לעבודה, אבל היא לא מוצאת את המפתחות.",
+        "en": "Half past seven in the morning. Yael needs to leave for work, but she can't find her keys."
+      },
+      {
+        "voc": "\"גִּיל, אֵיפֹה הַמַּפְתְּחוֹת שֶׁלִּי?\" הִיא שׁוֹאֶלֶת אֶת בַּעֲלָהּ.",
+        "plain": "\"גיל, איפה המפתחות שלי?\" היא שואלת את בעלה.",
+        "en": "\"Gil, where are my keys?\" she asks her husband."
+      },
+      {
+        "voc": "\"אוּלַי עַל הַשֻּׁלְחָן בַּמִּטְבָּח?\" אוֹמֵר גִּיל.",
+        "plain": "\"אולי על השולחן במטבח?\" אומר גיל.",
+        "en": "\"Maybe on the table in the kitchen?\" says Gil."
+      },
+      {
+        "voc": "יָעֵל מִסְתַּכֶּלֶת. עַל הַשֻּׁלְחָן יֵשׁ כּוֹס קָפֶה, עִתּוֹן וְטֶלֶפוֹן. אֵין מַפְתְּחוֹת.",
+        "plain": "יעל מסתכלת. על השולחן יש כוס קפה, עיתון וטלפון. אין מפתחות.",
+        "en": "Yael looks. On the table there is a cup of coffee, a newspaper and a phone. No keys."
+      },
+      {
+        "voc": "\"אוּלַי בַּתִּיק שֶׁלָּךְ?\"",
+        "plain": "\"אולי בתיק שלך?\"",
+        "en": "\"Maybe in your bag?\""
+      },
+      {
+        "voc": "יָעֵל פּוֹתַחַת אֶת הַתִּיק. בַּתִּיק יֵשׁ אַרְנָק, מִשְׁקְפֵי שֶׁמֶשׁ וְתַפּוּחַ. אֵין מַפְתְּחוֹת.",
+        "plain": "יעל פותחת את התיק. בתיק יש ארנק, משקפי שמש ותפוח. אין מפתחות.",
+        "en": "Yael opens the bag. In the bag there is a wallet, sunglasses and an apple. No keys."
+      },
+      {
+        "voc": "הִיא מְחַפֶּשֶׂת מִתַּחַת לַסַּפָּה, לְיַד הַדֶּלֶת וּבְתוֹךְ הַמְּעִיל. כְּלוּם!",
+        "plain": "היא מחפשת מתחת לספה, ליד הדלת ובתוך המעיל. כלום!",
+        "en": "She looks under the sofa, by the door and inside her coat. Nothing!"
+      },
+      {
+        "voc": "\"אֲנִי מְאַחֶרֶת!\" הִיא אוֹמֶרֶת. \"אֵיפֹה הֵם?\"",
+        "plain": "\"אני מאחרת!\" היא אומרת. \"איפה הם?\"",
+        "en": "\"I'm late!\" she says. \"Where are they?\""
+      },
+      {
+        "voc": "גִּיל מִסְתַּכֵּל עָלֶיהָ וּמְחַיֵּךְ. \"יָעֵל, מָה יֵשׁ לָךְ בַּיָּד?\"",
+        "plain": "גיל מסתכל עליה ומחייך. \"יעל, מה יש לך ביד?\"",
+        "en": "Gil looks at her and smiles. \"Yael, what's that in your hand?\""
+      },
+      {
+        "voc": "יָעֵל מִסְתַּכֶּלֶת עַל הַיָּד שֶׁלָּהּ. הַמַּפְתְּחוֹת שָׁם. \"אוֹי,\" הִיא אוֹמֶרֶת וְצוֹחֶקֶת. \"אֲנִי צְרִיכָה עוֹד קָפֶה.\"",
+        "plain": "יעל מסתכלת על היד שלה. המפתחות שם. \"אוי,\" היא אומרת וצוחקת. \"אני צריכה עוד קפה.\"",
+        "en": "Yael looks at her hand. The keys are there. \"Oh,\" she says, laughing. \"I need another coffee.\""
+      }
+    ],
+    "vocab": [
+      { "he": "מַפְתְּחוֹת", "tr": "maftekhot", "en": "keys" },
+      { "he": "לָצֵאת", "tr": "latset", "en": "to leave, to go out" },
+      { "he": "מוֹצֵאת", "tr": "motset", "en": "finds (she)" },
+      { "he": "אוּלַי", "tr": "ulay", "en": "maybe" },
+      { "he": "מִסְתַּכֶּלֶת", "tr": "mistakelet", "en": "looks (she)" },
+      { "he": "תִּיק", "tr": "tik", "en": "bag" },
+      { "he": "אַרְנָק", "tr": "arnak", "en": "wallet" },
+      { "he": "מִשְׁקְפֵי שֶׁמֶשׁ", "tr": "mishkefey shemesh", "en": "sunglasses" },
+      { "he": "מִתַּחַת לְ", "tr": "mitakhat le-", "en": "under" },
+      { "he": "בְּתוֹךְ", "tr": "be-tokh", "en": "inside" },
+      { "he": "מְעִיל", "tr": "me'il", "en": "coat" },
+      { "he": "כְּלוּם", "tr": "klum", "en": "nothing" },
+      { "he": "מְאַחֶרֶת", "tr": "me'akheret", "en": "is late (she)" },
+      { "he": "יָד", "tr": "yad", "en": "hand" }
+    ],
+    "questions": [
+      { "q": "מה יעל לא מוצאת?", "a": "את המפתחות." },
+      { "q": "מה יש על השולחן?", "a": "כוס קפה, עיתון וטלפון." },
+      { "q": "מה יש בתיק?", "a": "ארנק, משקפי שמש ותפוח." },
+      { "q": "איפה המפתחות?", "a": "ביד של יעל." }
+    ]
+  }
+]

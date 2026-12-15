@@ -1,0 +1,16 @@
+/* Topic.jsx's own rules, out of the first-load stylesheets (COUNCIL2-20). Topic.jsx imports this file, so they load
+   with it. A rule is here only when the classes it needs are written by it, or by parts only it
+   loads (src/styles/lazy.test.js), and it keeps the order it had. */
+.level-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--rule); }
+.level-num { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--rule-strong); font-weight: 800; color: var(--ink-2); }
+.guide-words { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+.guide-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s2); }
+.guide-card { padding: var(--s3) var(--s4); line-height: 1.6; }
+
+/* v7 (Bevel): the unit's guide opens on a soft wash in the unit's tint, its emblem on a round white tile, the name large */
+.guide-banner, .unit-head.guide-banner { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--s4) var(--s4) var(--s5); border-radius: 26px; text-align: center;
+  background: linear-gradient(180deg, var(--c-tint), var(--card-bg)); color: var(--ink); box-shadow: var(--shadow-card); }
+.guide-banner .emblem { width: 64px; height: 64px; border-radius: 50%; background: var(--surface); box-shadow: var(--shadow-card); }
+.guide-banner .unit-title { font-size: 1.5rem; color: var(--ink); }
+.guide-banner .unit-label { color: var(--ink-2); }
+.guide-card { padding: 14px 16px; }
