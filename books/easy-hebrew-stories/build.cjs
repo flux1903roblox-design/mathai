@@ -15,7 +15,12 @@ const stories = fs
     const d = JSON.parse(fs.readFileSync(path.join(dir, 'stories', f), 'utf8'));
     return Array.isArray(d) ? d : [d];
   });
-const font = fs.readFileSync(path.join(dir, 'fonts', 'FrankRuhlLibre.ttf')).toString('base64');
+// Static weights cut from the variable FrankRuhlLibre.ttf (same outlines and spacing).
+// Chromium writes variable fonts into the PDF as Type 3 fonts, which print shops dislike;
+// static files are embedded as ordinary TrueType subsets.
+const fontFile = (name) => fs.readFileSync(path.join(dir, 'fonts', name)).toString('base64');
+const fontRegular = fontFile('FrankRuhlLibre-Regular.ttf');
+const fontBold = fontFile('FrankRuhlLibre-Bold.ttf');
 
 // ---------- checks on the text ----------
 const MARKS = /[֑-ׇ]/;
@@ -211,7 +216,8 @@ const wordsHtml = chunks(words, WORDS_PER_PAGE, WORDS_FIRST_PAGE)
   .join('');
 
 const css = `
-@font-face { font-family: "Frank Ruhl Libre"; src: url(data:font/ttf;base64,${font}) format("truetype"); font-weight: 300 900; }
+@font-face { font-family: "Frank Ruhl Libre"; src: url(data:font/ttf;base64,${fontRegular}) format("truetype"); font-weight: 400; }
+@font-face { font-family: "Frank Ruhl Libre"; src: url(data:font/ttf;base64,${fontBold}) format("truetype"); font-weight: 700; }
 @page {
   size: 6in 9in; margin: 0.8in 0.7in 0.85in 0.7in;
   @bottom-center { content: counter(page); font-family: "Frank Ruhl Libre", serif; font-size: 9pt; color: #555; }
@@ -222,7 +228,7 @@ html { font-family: "Frank Ruhl Libre", serif; color: #111; }
 body { margin: 0; font-size: 10.5pt; line-height: 1.5; }
 section { break-after: page; }
 section:last-of-type { break-after: auto; }
-section.cover, section.rights { page: bare; }
+section.cover, section.rights, section.blank { page: bare; }
 .he { font-family: "Frank Ruhl Libre", serif; text-align: right; }
 .meta { font-size: 8.5pt; letter-spacing: 0.02em; color: #555; margin: 0 0 8pt; }
 h2 { font-size: 17pt; font-weight: 700; margin: 0 0 12pt; }
@@ -286,14 +292,20 @@ table.wl td.tr { width: 24%; }
 table.wl td.no { width: 22pt; text-align: left; color: #555; }
 `;
 
+const WORD_PAGES = chunks(words, WORDS_PER_PAGE, WORDS_FIRST_PAGE).length;
 const buildHtml = (split) => {
   const L = layout(split);
+  // KDP prints on both sides of each sheet and pads an odd page count with a blank page.
+  // Adding that blank page here keeps the PDF's page count equal to the printed one,
+  // which is the count the cover's spine width is calculated from.
+  const lastPage = L.wordsPage + WORD_PAGES - 1;
+  const endBlank = lastPage % 2 ? section('blank', '&nbsp;') : '';
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><style>${css}</style></head>
 <body>
 ${section(
   'cover',
-  `<div class="he-big" lang="he">סִפּוּרִים בְּעִבְרִית קַלָּה</div>
+  `<div class="he-big" lang="he">סִפּוּרִים קַלִּים</div>
   <h1>${esc(book.title)}</h1>
   <p class="sub">${esc(book.subtitle)}</p>
   <p class="tag">${esc(book.tagline)}</p>
@@ -317,6 +329,7 @@ ${section(
 ${L.levels.map(levelHtml).join('\n')}
 ${answersHtml}
 ${wordsHtml}
+${endBlank}
 </body></html>`;
 };
 
@@ -359,7 +372,7 @@ const fitSections = async (pg, html) => {
   }
   if (process.argv.includes('--html')) fs.writeFileSync(path.join(outDir, 'book.html'), html);
 
-  const out = path.join(outDir, 'easy-hebrew-stories-draft.pdf');
+  const out = path.join(outDir, 'easy-hebrew-stories-interior.pdf');
   await pg.pdf({ path: out, preferCSSPageSize: true, printBackground: true });
   await browser.close();
 
@@ -372,7 +385,19 @@ const fitSections = async (pg, html) => {
   if (shrunk.length) console.log('shrunk to fit:', shrunk.map((f) => `p${f.i} ${f.cls} x${f.z}`).join(', '));
   if (overflow.length) console.log('STILL TOO LONG:', overflow.map((f) => `p${f.i} ${f.cls} ${f.natural}px`).join(', '));
   if (pages !== fit.length) console.log('PAGE COUNT MISMATCH: contents page numbers are wrong');
+  // KDP paperback checks: 6 x 9 in pages, every font embedded, no Type 3 fonts.
+  // (The @page margins above, 0.7 in at the sides and 0.8/0.85 in top and bottom, are well
+  // over KDP's minimum of 0.375 in inside and 0.25 in outside for 24 to 150 pages.)
+  const kdp = [];
+  const boxes = pdf.match(/\/MediaBox\s*\[[^\]]*\]/g) || [];
+  if (boxes.length !== pages || boxes.some((b) => b.replace(/\s+/g, ' ') !== '/MediaBox [0 0 432 648]')) kdp.push('a page is not 6 x 9 in');
+  if (/\/Subtype\s*\/Type3/.test(pdf)) kdp.push('Type 3 font in the PDF');
+  const fontDicts = (pdf.match(/\/Type\s*\/FontDescriptor/g) || []).length;
+  const fontFiles = (pdf.match(/\/FontFile[23]?\s/g) || []).length;
+  if (fontFiles < fontDicts) kdp.push(`${fontDicts - fontFiles} font(s) not embedded`);
+  if (pages < 24 || pages > 828) kdp.push(`${pages} pages is outside KDP's 24 to 828`);
+  console.log(kdp.length ? 'KDP CHECKS:\n' + kdp.join('\n') : `KDP checks: ok (6 x 9 in, ${fontFiles} fonts embedded, ${pages} pages)`);
   console.log(problems.length ? 'TEXT CHECKS:\n' + problems.join('\n') : 'text checks: ok');
   console.log('wrote', out);
-  if (overflow.length || pages !== fit.length || problems.length) process.exitCode = 1;
+  if (overflow.length || pages !== fit.length || problems.length || kdp.length) process.exitCode = 1;
 })();
