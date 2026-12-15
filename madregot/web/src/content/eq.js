@@ -688,11 +688,6 @@ export function bracketFrom(p) {
 // −4(2x + 1) opened as −8x + 4 (minus-bracket, as bracketBugs names it for a negative a; its words are a minus before
 // brackets, so the same slip on (2x − 1)(−3), written after, is left unnamed); and the last line's, −8x = 8
 // (lastStepBugs).
-/** A sum of terms ([[3, ''], [-2, 'x']]) with v put in for x, in the order written: 3 - 2 \cdot (-1). */
-const sumAt = (terms, v) => terms.map(([k, t], i) => {
-  const body = t ? (abs(k) === 1 ? T(v, true) : `${abs(k)} \\cdot ${T(v, true)}`) : `${abs(k)}`;
-  return i === 0 ? `${k < 0 ? '-' : ''}${body}` : `${k < 0 ? '-' : '+'} ${body}`;
-}).join(' ');
 /**
  * (q1 + p1x)·m1 + (p2x + q2)(m2) = m3(p3x + q3) + e, with x first in the first bracket unless `o` (the class's
  * (3 − 2x)·5). Lk, Lc and Rk, Rc are the two sides collected; D = Lk − Rk is the coefficient the separation leaves.
@@ -721,18 +716,20 @@ function twoBracketItem() {
   const plusE = `${e < 0 ? '-' : '+'} ${abs(e)}`;
   const display = `(${sumTex(b1)}) \\cdot ${m1} + (${sumTex(b2)})(${m2}) = ${T(m3)}(${sumTex(b3)}) ${plusE}`;
   const times = (b, m) => b.map(([k, t]) => [k * m, t]);
-  const opened = `${sumTex([...times(b1, m1), ...times(b2, m2)])} = ${sumTex([...times(b3, m3), [e, '']])}`;
+  const openedL = sumTex([...times(b1, m1), ...times(b2, m2)]); const openedR = sumTex([...times(b3, m3), [e, '']]);
+  // each bracket's value at x, for a check short enough for a 320 phone
+  const val = (b) => b.reduce((s, [k, t]) => s + k * (t ? x : 1), 0);
   const L = Lk * x + Lc;
   return {
     key: `eq4t:${o}:${q1}:${p1}:${m1}:${p2}:${q2}:${m2}:${m3}:${p3}:${q3}:${e}`, text: 'פתרו את המשוואה.', display, form: 'num', answer: x,
     hint: 'קודם כפל: המספר שלפני הסוגריים או אחריהם כופל כל איבר בתוכם, עם הסימן שלו. אחר כך כינוס איברים, הפרדת איברים וחילוק.',
     solution: [
-      `קודם כפל (פותחים סוגריים): $${opened}$`,
+      `קודם כפל (פותחים סוגריים): באגף שמאל $${openedL}$, ובאגף ימין $${openedR}$`,
       `כינוס איברים: $${linTex(Lk, Lc)} = ${linTex(Rk, Rc)}$`,
       `הפרדת איברים ($x$־ים לאגף שמאל, מספרים לאגף ימין): $${sumTex([[Lk, 'x'], [-Rk, 'x']])} = ${sumTex([[Rc, ''], [-Lc, '']].filter(([v]) => v))}$`,
       line('מכנסים', `${linTex(D, 0)} = ${T(D * x)}`, divOp(D)),
       line(D < 0 ? `מחלקים במספר שלילי, ב־$${D}$` : `מחלקים ב־$${D}$`, `x = ${T(x)}`),
-      `בדיקה: באגף שמאל $(${sumAt(b1, x)}) \\cdot ${m1} + (${sumAt(b2, x)})(${m2}) = ${T(L)}$, ובאגף ימין $${T(m3)}(${sumAt(b3, x)}) ${plusE} = ${T(L)}$.`,
+      `בדיקה: מציבים $x = ${T(x)}$ בכל סוגריים. באגף שמאל $(${T(val(b1))}) \\cdot ${m1} = ${T(val(b1) * m1)}$ ו־$(${T(val(b2))})(${m2}) = ${T(val(b2) * m2)}$, יחד $${T(L)}$. באגף ימין $${T(m3)}(${T(val(b3))}) ${plusE} = ${T(L)}$.`,
     ],
     diag: diagOf(x, p.bugs),
   };
@@ -1575,7 +1572,7 @@ function numCoefItem() {
       `שלב 2: כופלים כל איבר ב־$${L}$ ומצמצמים כבר לפני הכפל: $${reduceX(n1, d1, L)}$, $${reduceX(n2, d2, L)}$, $${T(c)} \\cdot ${L} = ${T(c * L)}$`,
       `שלב 3: פותרים: $${sumTex([[(n1 * L) / d1, 'x'], [(n2 * L) / d2, 'x']])} = ${T(c * L)}$, ומכנסים: $${K === 1 ? `x = ${T(x)}` : opMark(`${linTex(K, 0)} = ${T(c * L)}`, divOp(K))}$`,
       ...(K === 1 ? [] : [line(`מחלקים ב־$${T(K)}$`, `x = ${T(x)}`)]),
-      `בדיקה: $${joinFrac(fracAt(n1, d1, x), fracAt(n2, d2, x))} = ${T(t1)} ${t2 < 0 ? '-' : '+'} ${T(abs(t2))} = ${T(c)}$`,
+      `בדיקה: $${fracAt(n1, d1, x)} = ${T(t1)}$ ו־$${fracAt(n2, d2, x)} = ${T(t2)}$, ויחד $${T(t1)} ${t2 < 0 ? '-' : '+'} ${T(abs(t2))} = ${T(c)}$`,
     ],
     diag: diagOf(x, bugs),
   };
@@ -1700,8 +1697,8 @@ function partsStory() {
       `שלב 3: פותרים: $${sumTex(q ? [[L, 'x'], [-A, 'x'], [-B, 'x']] : [[A, 'x'], [B, 'x']])} = ${c * L}$, ומכנסים: $${opMark(`${K}x = ${c * L}`, divOp(K))}$`,
       line(`מחלקים ב־$${K}$`, `x = ${x}`),
       q
-        ? `בדיקה בסיפור: שני החלקים הם $${fracAt(n1, d1, x)} + ${fracAt(n2, d2, x)} = ${v1} + ${v2} = ${v1 + v2}$, ונשארו $${x} - ${v1 + v2} = ${c}$ ${C.unit}, כמו בשאלה.`
-        : `בדיקה בסיפור: $${fracAt(n1, d1, x)} + ${fracAt(n2, d2, x)} = ${v1} + ${v2} = ${c}$ ${C.unit}, כמו בשאלה.`,
+        ? `בדיקה בסיפור: $${fracAt(n1, d1, x)} = ${v1}$ ו־$${fracAt(n2, d2, x)} = ${v2}$, יחד $${v1} + ${v2} = ${v1 + v2}$, ונשארו $${x} - ${v1 + v2} = ${c}$ ${C.unit}, כמו בשאלה.`
+        : `בדיקה בסיפור: $${fracAt(n1, d1, x)} = ${v1}$ ו־$${fracAt(n2, d2, x)} = ${v2}$, ויחד $${v1} + ${v2} = ${c}$ ${C.unit}, כמו בשאלה.`,
       C.say(x),
     ],
     diag: diagOf(x, bugs), tries: triesOf(bugs),
